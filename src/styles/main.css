@@ -436,7 +436,9 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .ab--rect { border-radius: 10px; }
 
 /* ---------- field notes ---------- */
-.sum-i, .ab-i { display: block; color: inherit; }
+.sum-i, .ab-i, .band-i, .art-fig { display: block; color: inherit; }
+.iscroll-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; font-size: 15px; color: inherit; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: gap .4s var(--settle); }
+.iscroll-go:hover { gap: 14px; }
 .nhero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--b); color: #F4F6F2; display: flex; align-items: flex-end; }
 .nhero-ph { position: absolute; inset: 0; will-change: transform; }
 .nhero-ph .pic { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
