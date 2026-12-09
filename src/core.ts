@@ -44,22 +44,29 @@ export const stopScroll = () => lenis?.stop();
 export const startScroll = () => lenis?.start();
 
 /* ---------- nav: frost, hide on fast scroll down, progress, colour over dark areas ---------- */
+// Runs on every scroll frame, so it never reads layout: the scroll range is measured once per
+// ScrollTrigger refresh (load, resize, accordions) and each write happens only when its value changes.
 const navEl = () => $('#nav')!;
-let lastY = 0;
+let lastY = 0, range = 0, solid: boolean | null = null, prog = '';
+let navCache: { nav: HTMLElement; bar: HTMLElement } | null = null;
+const measureRange = () => { range = document.documentElement.scrollHeight - window.innerHeight; };
 function onScroll() {
-  const nav = navEl(); const y = scrollState.y;
-  nav.classList.toggle('is-solid', y > 60);
+  if (!navCache) { navCache = { nav: navEl(), bar: $('#navProg')! }; measureRange(); }
+  const { nav, bar } = navCache; const y = scrollState.y;
+  const s = y > 60;
+  if (s !== solid) { solid = s; nav.classList.toggle('is-solid', s); }
   if (!document.body.classList.contains('menu-on')) {
     if (y > lastY + 6 && y > 420) nav.classList.add('is-hidden');
     else if (y < lastY - 6) nav.classList.remove('is-hidden');
   }
   lastY = y;
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  ($('#navProg') as HTMLElement).style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+  const p = `scaleX(${range > 0 ? Math.min(1, y / range).toFixed(4) : 0})`;
+  if (p !== prog) { prog = p; bar.style.transform = p; }
 }
 
 export function initNav() {
   const nav = navEl();
+  ScrollTrigger.addEventListener('refresh', () => { measureRange(); onScroll(); });
   // nav text turns light while it sits over a dark, full-bleed area
   $$('[data-nav="dark"]').forEach((el) => {
     ScrollTrigger.create({ trigger: el, start: 'top top+=36', end: 'bottom top+=36', toggleClass: { targets: nav, className: 'on-dark' } });
@@ -109,7 +116,7 @@ export function initTheme() {
   const root = document.documentElement; const b = $('#themeBtn')!;
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : mq('(prefers-color-scheme: dark)'));
   const paint = () => {
-    b.innerHTML = `<i class="ph-i ph ph-${isDark() ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
+    b.classList.toggle('is-dark', isDark());
     b.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
   };
   paint();

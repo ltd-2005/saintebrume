@@ -16,6 +16,8 @@
   (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
   setTimeout(function(){if(!d.classList.contains('ready'))d.classList.add('ready','failsafe')},4000)})();
 </script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2">
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body data-page="home">
@@ -30,8 +32,8 @@
   </a>
   <p class="nav-here"><span>01</span> The park</p>
   <div class="nav-r">
-    <button class="icon-btn mag" id="themeBtn" type="button" aria-label="Switch theme"><i class="ph-i ph ph-moon" aria-hidden="true"></i></button>
-    <a class="btn mag btn--solid nav-cta" href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><i class="ph-i ph ph-ticket" aria-hidden="true"></i></a>
+    <button class="icon-btn mag" id="themeBtn" type="button" aria-label="Switch theme"><svg class="ph-i ph-moon i-moon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><svg class="ph-i ph-sun i-sun" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
+    <a class="btn mag btn--solid nav-cta" href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><svg class="ph-i ph-ticket " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></svg></a>
     <button class="menu-btn mag" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open chapters"><span class="menu-l" data-roll="Chapters">Chapters</span><span class="menu-i" aria-hidden="true"><i></i><i></i></span></button>
   </div>
   <i class="nav-prog" id="navProg" aria-hidden="true"></i>
@@ -87,7 +89,7 @@
   </div>
   <div class="hero-foot wrap">
     <p class="hero-sub">A Saintebrume National Park report with the Observatoire de la Côte d’Opale. What 2,400 residents and visitors told us about the coast in 2026.</p>
-    <a class="hero-down" href="#s1" aria-label="Start reading"><i class="ph-i ph ph-arrow-down" aria-hidden="true"></i></a>
+    <a class="hero-down" href="#s1" aria-label="Start reading"><svg class="ph-i ph-arrow-down " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a>
   </div>
 </section>
 
@@ -113,17 +115,17 @@
     <ol class="stat-list"><li class="stat" id="stat-stay">
       <p class="stat-big"><span class="stat-n"><span class="sr">72%</span><span aria-hidden="true"><span data-count="72">72</span><i>%</i></span></span></p>
       <p class="stat-t" data-r="up">of people who live beside the park say it is the reason they stay.</p>
-      <button type="button" class="share" data-share="stat-stay"><i class="ph-i ph ph-share-network" aria-hidden="true"></i><span data-roll="Share">Share</span></button>
+      <button type="button" class="share" data-share="stat-stay"><svg class="ph-i ph-share-network " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-roll="Share">Share</span></button>
       <i class="stat-rule" aria-hidden="true"></i>
     </li><li class="stat" id="stat-twice">
       <p class="stat-big"><span class="stat-n"><span class="sr">2x</span><span aria-hidden="true"><span data-count="2">2</span><i>x</i></span></span></p>
       <p class="stat-t" data-r="up">Residents who walk in the park weekly are twice as likely to say their life is going well.</p>
-      <button type="button" class="share" data-share="stat-twice"><i class="ph-i ph ph-share-network" aria-hidden="true"></i><span data-roll="Share">Share</span></button>
+      <button type="button" class="share" data-share="stat-twice"><svg class="ph-i ph-share-network " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-roll="Share">Share</span></button>
       <i class="stat-rule" aria-hidden="true"></i>
     </li><li class="stat" id="stat-invest">
       <p class="stat-big"><span class="stat-n"><span class="sr">8 in 10</span><span aria-hidden="true"><span data-count="8">8</span><i> in 10</i></span></span></p>
       <p class="stat-t" data-r="up">agree that money spent on the coast is money spent on their village.</p>
-      <button type="button" class="share" data-share="stat-invest"><i class="ph-i ph ph-share-network" aria-hidden="true"></i><span data-roll="Share">Share</span></button>
+      <button type="button" class="share" data-share="stat-invest"><svg class="ph-i ph-share-network " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg><span data-roll="Share">Share</span></button>
       <i class="stat-rule" aria-hidden="true"></i>
     </li></ol>
   </div>
@@ -197,7 +199,7 @@
       <div class="acc"><div class="acc-i is-open"><button type="button" class="acc-b" aria-expanded="true"><span class="acc-n">01</span><span class="acc-t">Give the shore room</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Move paths and car parks inland before the sea does it for us. The cliff path has moved three times since 1983.</p></div></div></div><div class="acc-i "><button type="button" class="acc-b" aria-expanded="false"><span class="acc-n">02</span><span class="acc-t">Let water back in</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Raise the water in the meadows each winter and reopen old sea walls where farming no longer pays.</p></div></div></div><div class="acc-i "><button type="button" class="acc-b" aria-expanded="false"><span class="acc-n">03</span><span class="acc-t">Graze, do not mow</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Sheep and cattle keep the grass at the height that flowers and nesting birds need.</p></div></div></div></div>
     </div>
     <div class="summary" data-dim><div class="sum-i sum-0" data-speed="-8"><figure class="pic " style="--a:#E9ECE6;--b:#8FA3A4;--r:3/4" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Cliff top in May</span></figure></div><div class="sum-i sum-1" data-speed="6"><figure class="pic " style="--a:#EDE6CF;--b:#B9A574;--r:4/5" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Dune slack in June</span></figure></div><div class="sum-i sum-2" data-speed="-12"><figure class="pic " style="--a:#DCE3DA;--b:#6F8463;--r:1/1" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Marsh at high tide</span></figure></div><div class="sum-i sum-3" data-speed="10"><figure class="pic " style="--a:#E2E7D8;--b:#7F8F5E;--r:4/5" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Meadow in flood</span></figure></div><div class="sum-i sum-4" data-speed="-4"><figure class="pic " style="--a:#D7E2E2;--b:#4F7577;--r:3/4" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Bay at sunrise</span></figure></div><div class="sum-i sum-5" data-speed="8"><figure class="pic " style="--a:#E2E5DF;--b:#7D8A80;--r:1/1" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">The old mill</span></figure></div></div>
-    <div class="prog-more" data-r="up"><a class="btn mag  " href="areas.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Learn more">Learn more</span><i class="ph-i ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="prog-more" data-r="up"><a class="btn mag  " href="areas.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Learn more">Learn more</span><svg class="ph-i ph-arrow-up-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
   </div>
 </section><section class="sec prog" id="wildlife" data-chapter="The wildlife">
   <div class="wrap">
@@ -229,7 +231,7 @@
       <div class="acc"><div class="acc-i is-open"><button type="button" class="acc-b" aria-expanded="true"><span class="acc-n">01</span><span class="acc-t">Count everything</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Rangers and volunteers run 40 counts a year. The numbers decide where people can walk and when.</p></div></div></div><div class="acc-i "><button type="button" class="acc-b" aria-expanded="false"><span class="acc-n">02</span><span class="acc-t">Close, then open</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Nesting beaches and pupping banks close for a season and reopen when the young have left.</p></div></div></div><div class="acc-i "><button type="button" class="acc-b" aria-expanded="false"><span class="acc-n">03</span><span class="acc-t">Watch without disturbing</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Hides, telescopes and nest cameras put visitors close without anyone stepping onto the sand.</p></div></div></div></div>
     </div>
     <div class="summary" data-dim><div class="sum-i sum-0" data-speed="-8"><figure class="pic " style="--a:#D9DDDA;--b:#6E7472;--r:3/4" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Grey seal pup</span></figure></div><div class="sum-i sum-1" data-speed="6"><figure class="pic " style="--a:#E6ECEA;--b:#7E918C;--r:4/5" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Avocet on a nest</span></figure></div><div class="sum-i sum-2" data-speed="-12"><figure class="pic " style="--a:#EDEFEA;--b:#8A9A9C;--r:1/1" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Kittiwake ledge</span></figure></div><div class="sum-i sum-3" data-speed="10"><figure class="pic " style="--a:#E8E2D2;--b:#9A8762;--r:4/5" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Brown hares boxing</span></figure></div><div class="sum-i sum-4" data-speed="-4"><figure class="pic " style="--a:#F0EDE2;--b:#B9AC86;--r:3/4" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Little tern with a fish</span></figure></div><div class="sum-i sum-5" data-speed="8"><figure class="pic " style="--a:#E5E2D4;--b:#8D8361;--r:1/1" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Bittern in the reeds</span></figure></div></div>
-    <div class="prog-more" data-r="up"><a class="btn mag  " href="wildlife.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Learn more">Learn more</span><i class="ph-i ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="prog-more" data-r="up"><a class="btn mag  " href="wildlife.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Learn more">Learn more</span><svg class="ph-i ph-arrow-up-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
   </div>
 </section><section class="sec prog" id="stories" data-chapter="The people">
   <div class="wrap">
@@ -261,7 +263,7 @@
       <div class="acc"><div class="acc-i is-open"><button type="button" class="acc-b" aria-expanded="true"><span class="acc-n">01</span><span class="acc-t">Rules made locally</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Each winter the park, the communes and the graziers agree the year’s rota in an open meeting.</p></div></div></div><div class="acc-i "><button type="button" class="acc-b" aria-expanded="false"><span class="acc-n">02</span><span class="acc-t">Work that stays</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Guides, wardens and shepherds are hired from the four villages first.</p></div></div></div><div class="acc-i "><button type="button" class="acc-b" aria-expanded="false"><span class="acc-n">03</span><span class="acc-t">Stories kept</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>Memories of the bay are recorded and kept in the archive at the Maison du Parc.</p></div></div></div></div>
     </div>
     <div class="summary" data-dim><div class="sum-i sum-0" data-speed="-8"><figure class="pic " style="--a:#E4E7DD;--b:#7F8B6A;--r:3/4" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Shepherd at dawn</span></figure></div><div class="sum-i sum-1" data-speed="6"><figure class="pic " style="--a:#E8E3D3;--b:#A0926A;--r:4/5" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Shrimp nets drying</span></figure></div><div class="sum-i sum-2" data-speed="-12"><figure class="pic " style="--a:#D9E0E0;--b:#5E7476;--r:1/1" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Ranger on a quad</span></figure></div><div class="sum-i sum-3" data-speed="10"><figure class="pic " style="--a:#E6E3D5;--b:#857A58;--r:4/5" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Count sheet and pencil</span></figure></div><div class="sum-i sum-4" data-speed="-4"><figure class="pic " style="--a:#E2E6E3;--b:#7A8A88;--r:3/4" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">School trip at the hide</span></figure></div><div class="sum-i sum-5" data-speed="8"><figure class="pic " style="--a:#E6E2D3;--b:#8D8566;--r:1/1" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Fisher’s hands</span></figure></div></div>
-    <div class="prog-more" data-r="up"><a class="btn mag  " href="stories.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Learn more">Learn more</span><i class="ph-i ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="prog-more" data-r="up"><a class="btn mag  " href="stories.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Learn more">Learn more</span><svg class="ph-i ph-arrow-up-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
   </div>
 </section>
 
@@ -269,7 +271,7 @@
   <div class="wrap meet-in">
     <h2 class="h2 h2--big"  data-split>Meeting the <em>tide</em></h2>
     <p class="lead" data-r="up">The sea will keep rising and the cliff will keep falling. A coast that is allowed to move is the cheapest and surest defence the villages have, and the park exists to keep that choice open for the next forty years.</p>
-    <div data-r="up"><a class="btn mag  " href="about.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="About us">About us</span><i class="ph-i ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div data-r="up"><a class="btn mag  " href="about.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="About us">About us</span><svg class="ph-i ph-arrow-up-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
   </div>
 </section>
 <section class="sec quote" data-chapter="In their words">
@@ -282,7 +284,7 @@
 <section class="sec closing" data-chapter="What comes next">
   <div class="wrap closing-in">
     <h2 class="h2 h2--big"  data-split>Come and see it at <em>low tide</em></h2>
-    <div class="closing-b" data-r="up"><a class="btn mag  " href="areas.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Read the chapters">Read the chapters</span><i class="ph-i ph ph-arrow-up-right" aria-hidden="true"></i></a><a class="btn mag btn--solid " href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><i class="ph-i ph ph-ticket" aria-hidden="true"></i></a></div>
+    <div class="closing-b" data-r="up"><a class="btn mag  " href="areas.html"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Read the chapters">Read the chapters</span><svg class="ph-i ph-arrow-up-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a class="btn mag btn--solid " href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><svg class="ph-i ph-ticket " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></svg></a></div>
   </div>
 </section>
 <section class="sec related" data-chapter="Explore related content">
@@ -292,17 +294,17 @@
       <div class="rcard-ph"><div class="pic " style="--a:#E9ECE6;--b:#8FA3A4;--r:4/3" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Five landscapes, one moving shore</span></div></div>
       <p class="rcard-n">02 <span>Areas</span></p>
       <h3 class="rcard-t">Five landscapes, one moving shore</h3>
-      <span class="rcard-go"><i class="ph-i ph ph-arrow-right" aria-hidden="true"></i></span>
+      <span class="rcard-go"><svg class="ph-i ph-arrow-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
     </a><a class="rcard tilt" href="wildlife.html" data-r="up">
       <div class="rcard-ph"><div class="pic " style="--a:#EEF0EA;--b:#9BA98A;--r:4/3" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">Living alongside the wild</span></div></div>
       <p class="rcard-n">03 <span>Wildlife</span></p>
       <h3 class="rcard-t">Living alongside the wild</h3>
-      <span class="rcard-go"><i class="ph-i ph ph-arrow-right" aria-hidden="true"></i></span>
+      <span class="rcard-go"><svg class="ph-i ph-arrow-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
     </a><a class="rcard tilt" href="stories.html" data-r="up">
       <div class="rcard-ph"><div class="pic " style="--a:#E6E2D3;--b:#8D8566;--r:4/3" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">The people who know the bay</span></div></div>
       <p class="rcard-n">04 <span>Stories</span></p>
       <h3 class="rcard-t">The people who know the bay</h3>
-      <span class="rcard-go"><i class="ph-i ph ph-arrow-right" aria-hidden="true"></i></span>
+      <span class="rcard-go"><svg class="ph-i ph-arrow-right " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
     </a></div>
   </div>
 </section>
@@ -314,7 +316,7 @@
     <div class="foot-grid">
       <div><h3>Chapters</h3><a href="index.html" class="foot-a"><span>01</span> <span data-roll="The park">The park</span></a><a href="areas.html" class="foot-a"><span>02</span> <span data-roll="Areas">Areas</span></a><a href="wildlife.html" class="foot-a"><span>03</span> <span data-roll="Wildlife">Wildlife</span></a><a href="stories.html" class="foot-a"><span>04</span> <span data-roll="Stories">Stories</span></a><a href="about.html" class="foot-a"><span>05</span> <span data-roll="About">About</span></a><a href="visit.html" class="foot-a"><span>06</span> <span data-roll="Visit">Visit</span></a></div>
       <div><h3>Visit</h3><p>Maison du Parc<br>2 rue des Mollières<br>62180 Hautvent, France</p><p>Open every day, free to walk.</p></div>
-      <div><h3>Contact</h3><p>accueil@saintebrume-parc.fr<br>+33 3 21 00 48 17</p><a class="btn mag btn--solid btn--light" href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><i class="ph-i ph ph-ticket" aria-hidden="true"></i></a></div>
+      <div><h3>Contact</h3><p>accueil@saintebrume-parc.fr<br>+33 3 21 00 48 17</p><a class="btn mag btn--solid btn--light" href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><svg class="ph-i ph-ticket " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></svg></a></div>
     </div>
     <div class="foot-fine"><span>© 2026 Saintebrume National Park. Saintebrume is a fictional park: all places, people and figures are invented.</span><span>50°36′ N, 1°36′ E</span></div>
   </div>

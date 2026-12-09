@@ -11,7 +11,6 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/figtree/wght.css';
 @import '@fontsource-variable/spline-sans-mono/wght.css';
-@import '@phosphor-icons/web/regular';
 
 :root {
   --chalk: #F2F3EF;
@@ -106,6 +105,10 @@ main > .sec:last-child, main > section:last-child { padding-bottom: var(--sec); 
   min-height: 52px; padding: 0 24px; border-radius: 99px; border: 1px solid currentColor;
   font-weight: 600; font-size: 16px; white-space: nowrap; transition: color .45s var(--settle), border-color .45s var(--settle), scale .25s var(--settle);
 }
+/* inline SVG icons: same box as the Phosphor font glyph they replace (1em square, 1/16 em below the baseline) */
+.ph-i { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.0625em; fill: currentColor; overflow: visible; }
+#themeBtn .i-sun, #themeBtn.is-dark .i-moon { display: none; }
+#themeBtn.is-dark .i-sun { display: inline-block; }
 .btn .ph-i { font-size: 18px; transition: transform .5s var(--settle); }
 .btn:hover .ph-i { transform: rotate(-45deg); }
 .btn .ph-ticket, .btn:hover .ph-ticket { transform: none; }
@@ -125,6 +128,8 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 
 /* ---------- placeholders ---------- */
 .pic { position: relative; display: block; overflow: hidden; aspect-ratio: var(--r, 4/5); border-radius: var(--r-photo); background: var(--a); isolation: isolate; }
+/* will-change stays: these frames scale and drift on scroll, and without their own layer the gradient
+   repaints every frame (measured: long frames on a 4x-throttled scroll went from ~80 to ~270 without it) */
 .ph-img {
   position: absolute; inset: -9%; display: block; will-change: transform;
   background:
@@ -697,3 +702,24 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .stat.in .stat-rule { transform: scaleX(1); }
 .lr-copy .h3 { font-size: clamp(36px, 3.6vw, 64px); }
 @media (max-width: 767px) { .hf .ph-cap { display: none; } }
+
+/* ---------- phones and touch screens (desktop untouched) ---------- */
+/* the drawn outlines around shaped photos sit a little outside the photo; never let them widen the page.
+   body already clips, but body overflow is handed to the viewport unless html sets its own */
+html { overflow-x: clip; }
+@media (hover: none), (max-width: 600px) {
+  /* backdrop blur repaints every scroll frame on phones: use a near-solid fill instead */
+  .nav.is-solid { background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .cart-in { background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .iscroll-card { background: rgb(12 28 32 / .82); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-dim]:has(> :hover) > :not(:hover) { filter: none; opacity: 1; }
+}
+
+/* ---------- real photos (built by tools/make-photos.py): tint, then blurred preview, then the photo fades in ---------- */
+.pic.has-photo { background: var(--tint); }
+.has-photo > .ph-img { background: var(--tint) var(--blur) center / cover no-repeat; }
+.has-photo > .ph-cap { display: none; }
+.ph-img picture { display: contents; }
+.ph-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.js:not(.failsafe) .ph-photo { opacity: 0; transition: opacity .5s var(--quiet); }
+.js .ph-photo.ok { opacity: 1; }
