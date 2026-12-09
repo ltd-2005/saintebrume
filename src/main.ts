@@ -1,0 +1,36 @@
+import './styles/main.css';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initNav, initScroll, initTheme, initTransitions, introVeil } from './core';
+import { counters, lightText, reveals, splitHeadings } from './reveal';
+import { cursorTag, depth, magnetic, previewList, rollLabels, tilt } from './pointer';
+import * as S from './sections';
+
+async function boot() {
+  initScroll();
+  initTheme();
+  rollLabels();
+  const heroIntro = S.hero();
+  // wait for fonts (capped) before splitting and measuring text
+  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]);
+  splitHeadings();
+  lightText();
+  reveals();
+  counters();
+  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.chapterIndex(); S.menuPreview();
+  S.share(); S.accordions(); S.filters(); S.tickets(); S.forms(); S.months();
+  magnetic(); tilt(); depth(); previewList(); cursorTag();
+  initNav();
+  initTransitions();
+  document.documentElement.classList.add('ready');
+  ScrollTrigger.refresh();
+  await introVeil();
+  heroIntro?.();
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+boot().catch((err) => {
+  console.error(err);
+  document.documentElement.classList.add('ready', 'failsafe');
+  gsap.set('#veil', { display: 'none' });
+});
