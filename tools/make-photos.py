@@ -3,6 +3,7 @@
 usage: python3 tools/make-photos.py <folder with originals> [--force]
 
 Name each original after its slot in PHOTOS.md (for example grey-seal-pup.jpg or .png/.webp/.tif).
+A leading number is ignored, so the numbered names from docs/image-prompts.md (76-grey-seal-pup.jpg) work too.
 For every original this writes public/photos/<slot>-<hash>-<width>.avif and .webp at up to four
 widths (never wider than the original), and records the slot in public/photos/photos.json with its
 aspect ratio, average colour and a ~24 px blurred preview that the page paints before the photo arrives.
@@ -11,7 +12,7 @@ The file name carries a hash of the original, so a replaced photo never shows st
 Then run `npm run gen` (or build) and the placeholders with a photo switch over by themselves.
 needs: pip install pillow numpy   (Pillow 11.2+ writes AVIF; older Pillow also needs pillow-avif-plugin)
 """
-import base64, hashlib, io, json, os, sys
+import base64, hashlib, io, json, os, re, sys
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
@@ -48,7 +49,7 @@ def best(im, ext):
     return data, q
 
 def build(path, manifest, force):
-    slot = os.path.splitext(os.path.basename(path))[0].lower()
+    slot = re.sub(r"^\d+-", "", os.path.splitext(os.path.basename(path))[0].lower())  # 12-grey-seal.jpg -> grey-seal
     raw = open(path, "rb").read()
     file = f"{slot}-{hashlib.sha1(raw).hexdigest()[:6]}"
     if not force and manifest.get(slot, {}).get("file") == file:
