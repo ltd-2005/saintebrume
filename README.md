@@ -47,6 +47,6 @@ The build uses relative paths, so it works at `username.github.io/repo-name/` wi
 
 ## Stack
 
-Vite, TypeScript, GSAP (ScrollTrigger, SplitText, Flip) and Lenis for smooth scrolling. Fonts are self-hosted: Newsreader (display serif, italic for emphasis), Figtree (body) and Spline Sans Mono (small labels). The layout follows the chaptered report style of opportunity.waltonfamilyfoundation.org. Icons are Phosphor.
+Vite, TypeScript, GSAP (ScrollTrigger, SplitText, Flip) and Lenis for smooth scrolling. Fonts are self-hosted: Newsreader (display serif, bold for emphasis, no italics), Figtree (body) and Spline Sans Mono (small labels). The layout follows the chaptered report style of opportunity.waltonfamilyfoundation.org. Icons are Phosphor.
 
 Motion respects "reduce motion": every effect has a still version, and the page stays readable without JavaScript.
