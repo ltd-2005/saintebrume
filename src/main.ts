@@ -7,10 +7,12 @@ import { cursorTag, depth, magnetic, previewList, rollLabels, tilt } from './poi
 import * as S from './sections';
 import { loadAhead, watchPhotos } from './photos';
 import { notePages } from './fieldnotes';
+import { scrollbar } from './scrollbar';
 
 async function boot() {
   watchPhotos();
   initScroll();
+  scrollbar();
   initTheme();
   rollLabels();
   const heroIntro = S.hero();
