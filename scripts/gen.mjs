@@ -7,7 +7,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { notes } from '../src/notes.mjs';
 import { site, areas, animals, groups, stories, people, timeline, seasons, trails, tickets, faqs, months, survey, chapters, home } from '../src/data.mjs';
+const noteHref = (l) => { const n = notes.find((x) => x.l === l); return n ? `notes/${n.slug}.html` : ''; };
+const WILD_SUMMARY = ['grey-seal', 'pied-avocet', 'kittiwake', 'brown-hare', 'little-tern', 'eurasian-bittern'];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bySlug = (list, s) => list.find((x) => x.slug === s);
@@ -403,7 +406,7 @@ ${home.programs.map((g, gi) => `<section class="sec prog" id="${g.key}" data-cha
       <h3 class="h3" data-r="up">How the park works</h3>
       <div class="acc">${g.pillars.map(([t, p], i) => `<div class="acc-i ${i === 0 ? 'is-open' : ''}"><button type="button" class="acc-b" aria-expanded="${i === 0}"><span class="acc-n">${String(i + 1).padStart(2, '0')}</span><span class="acc-t">${esc(t)}</span><span class="acc-x" aria-hidden="true"></span></button><div class="acc-p"><div><p>${esc(p)}</p></div></div></div>`).join('')}</div>
     </div>
-    <div class="summary" data-dim>${g.summary.map((p, i) => `<div class="sum-i sum-${i}" data-speed="${[-8, 6, -12, 10, -4, 8][i]}">${php(p, { r: ['3/4', '4/5', '1/1', '4/5', '3/4', '1/1'][i] })}</div>`).join('')}</div>
+    <div class="summary" data-dim>${g.summary.map((p, i) => `<a class="sum-i sum-${i}" href="${g.key === 'wildlife' ? `wildlife/${WILD_SUMMARY[i]}.html` : noteHref(p.l)}" aria-label="${esc(p.l)}" data-speed="${[-8, 6, -12, 10, -4, 8][i]}">${php(p, { r: ['3/4', '4/5', '1/1', '4/5', '3/4', '1/1'][i] })}</a>`).join('')}</div>
     <div class="prog-more" data-r="up">${btn(g.href, 'Learn more')}</div>
   </div>
 </section>`).join('')}
@@ -418,7 +421,7 @@ ${home.programs.map((g, gi) => `<section class="sec prog" id="${g.key}" data-cha
 </section>
 ${quote(home.quote)}
 ${tmq(['Give the shore room', 'Keep people close', 'Let the tide decide'], { dir: -1, off: 5, cls: 'tmq--sm' })}
-<section class="about-band" aria-label="From the park archive"><div class="about-track" data-marquee>${[...home.about, ...home.about].map((p, i) => { const k = i % home.about.length; return `<div class="ab-i ab-${k}" data-tilt-box ${i >= home.about.length ? 'aria-hidden="true"' : ''}>${php(p, { r: AB[k].r, cls: `tilt ab-card ab--${AB[k].s}`, tag: 'div' })}</div>`; }).join('')}</div></section>
+<section class="about-band" aria-label="From the park archive"><div class="about-track" data-marquee>${[...home.about, ...home.about].map((p, i) => { const k = i % home.about.length; return `<a class="ab-i ab-${k}" href="${noteHref(p.l)}" data-tilt-box ${i >= home.about.length ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(p.l)}"`}>${php(p, { r: AB[k].r, cls: `tilt ab-card ab--${AB[k].s}`, tag: 'div' })}</a>`; }).join('')}</div></section>
 </div>
 ${closing('Come and see it at <em>low tide</em>', b, { more: 'areas.html', moreLabel: 'Read the chapters' })}
 ${related(b, 'home')}`;
@@ -660,11 +663,111 @@ ${related(b, 'visit')}`;
 
 /* ---------- run ---------- */
 homePage();
+
+/* ---------- field notes: one in-depth page per place, group or memory photo ---------- */
+
+
+function noteScene(n) {
+  const g = n.gallery.map((l) => ({ l, c: n.c }));
+  if (n.scene === 'aperture') return `<section class="nscene nsc-ap" data-nscene="aperture" data-chapter="${esc(n.gallery[0])}" aria-label="${esc(n.gallery[0])}">
+  <div class="nsc-ap-pin">
+    <div class="nsc-ap-hole">${php(g[0], { r: 'auto', tag: 'div' })}</div>
+    <p class="nsc-ap-t h2 h2--light">${esc(n.gallery[0])}</p>
+  </div>
+</section>`;
+  if (n.scene === 'tide') return `<section class="nscene nsc-tide" data-nscene="tide" data-chapter="With the tide">
+  <div class="wrap nsc-tide-in">
+    <div class="nsc-tide-ph">${g.map((p, k) => `<div class="nsc-bob nsc-bob-${k}" data-bob="${k}">${php(p, { r: ['4/5', '1/1', '3/4', '4/5'][k], tag: 'div' })}</div>`).join('')}</div>
+  </div>
+  <svg class="nsc-water" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d=""/><path class="w2" d=""/></svg>
+</section>`;
+  if (n.scene === 'deck') return `<section class="nscene nsc-deck" data-nscene="deck" data-chapter="From the box">
+  <div class="nsc-deck-pin">
+    <div class="nsc-deck-cards">${g.map((p, k) => `<figure class="nsc-card" style="--k:${k}">${php(p, { r: '4/5', tag: 'div' })}<figcaption>${esc(p.l)}</figcaption></figure>`).join('')}</div>
+    <p class="nsc-deck-t">Scroll to spread the box out</p>
+  </div>
+</section>`;
+  if (n.scene === 'film') return `<section class="nscene nsc-film" data-nscene="film" data-chapter="Contact sheet">
+  <div class="nsc-film-pin">
+    <div class="nsc-film-track">${g.map((p, k) => `<figure class="nsc-frame"><span class="nsc-frame-n">${String(k + 1).padStart(2, '0')}</span>${php(p, { r: '3/2', tag: 'div' })}<figcaption>${esc(p.l)}</figcaption></figure>`).join('')}</div>
+    <i class="nsc-film-bar" aria-hidden="true"><i></i></i>
+  </div>
+</section>`;
+  const tl = n.timeline || n.facts.map(([y, s, t]) => [String(y) + s, t]);
+  return `<section class="sec nsc-ledger" data-nscene="ledger" data-chapter="Year by year">
+  <div class="wrap nsc-ledger-in">
+    ${split('Year by <em>year</em>', 'h2', 'h2')}
+    <ol class="nsc-tl"><i class="nsc-tl-line" aria-hidden="true"></i>${tl.map(([y, t], k) => `<li class="nsc-tl-i"><span class="nsc-tl-y">${esc(y)}</span><span class="nsc-tl-t">${esc(t)}</span>${k % 2 === 0 && g[k / 2] ? `<span class="nsc-tl-ph">${php(g[k / 2], { r: '4/3', tag: 'span' })}</span>` : ''}</li>`).join('')}</ol>
+  </div>
+</section>`;
+}
+
+function notePage(n, i) {
+  const b = '../';
+  const same = notes.filter((x) => x.kind === n.kind && x.slug !== n.slug);
+  const pick = [1, 2, 3].map((k) => same[(i + k) % same.length]).filter((x, k, a) => a.indexOf(x) === k);
+  const area = areas.find((a) => a.slug === n.area);
+  const story = n.story && stories.find((s) => s.slug === n.story);
+  const body = `
+<section class="nhero" data-chapter="${esc(n.l)}" style="--a:${n.c[0]};--b:${n.c[1]}">
+  <div class="nhero-ph" data-nhero>${php(n, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>
+  <div class="nhero-scrim" aria-hidden="true"></div>
+  <div class="wrap nhero-in">
+    <p class="nhero-k" data-r="up"><span>${esc(n.kind)}</span><span>${esc(n.where)}</span><span>${esc(n.when)}</span></p>
+    ${split(n.title, 'h1', 'h1 nhero-t')}
+  </div>
+</section>
+<section class="sec nlead" data-chapter="The story">
+  <div class="wrap nlead-in">
+    <p class="nlead-p" data-light>${esc(n.lead)}</p>
+  </div>
+</section>
+<section class="sec nbody" data-chapter="${esc(n.where)}">
+  <div class="wrap nbody-in">
+    <div class="nbody-media">${shaped({ l: n.gallery[1], c: n.c }, ['arch', 'leaf', 'circle', 'pebble', 'seed'][i % 5], { r: '4/5' })}</div>
+    <div class="nbody-copy">${n.body.map((p, k) => `<p ${k === 0 ? 'class="nbody-first"' : ''} data-r="up">${esc(p)}</p>`).join('')}</div>
+  </div>
+</section>
+<section class="sec" data-chapter="In figures"><div class="wrap">${statRow(n.facts.map(([v, s, l]) => [`${v}${s}`, l]))}</div></section>
+${noteScene(n)}
+${quote({ q: n.quote[0], by: n.quote[1], role: n.quote[2] })}
+<section class="sec nwhere" data-chapter="Find it">
+  <div class="wrap nwhere-in">
+    <p class="nwhere-k" data-r="up">Where to find it</p>
+    <p class="nwhere-t h2" data-r="up">${esc(n.where)}</p>
+    <div class="nwhere-b" data-r="up">${area ? btn(`../areas/${area.slug}.html`, `Explore ${area.name}`) : ''}${story ? btn(`../stories/${story.slug}.html`, `Read “${story.title}”`) : ''}${btn('../notes.html', 'All field notes')}</div>
+  </div>
+</section>
+${closing('Come and see it <em>yourself</em>', b, { more: '../visit.html', moreLabel: 'Plan a visit', mq: { w: [n.l, n.where, n.when], off: i * 2 + 3, dir: i % 2 ? -1 : 1 } })}
+${related(b, 'stories', pick.map((o) => ({ href: `${o.slug}.html`, n: o.kind, t: o.l, s: o.where, c: o.c })))}`;
+  layout({ file: `notes/${n.slug}.html`, title: `${n.l} | ${site.full}`, desc: n.lead, page: 'note', body, depth: 1, active: 'stories', chapterLabel: n.l });
+}
+
+function notesIndex() {
+  const kinds = [['Place', 'Places'], ['People', 'People'], ['Memory', 'Memories']];
+  const body = `
+${chapterHead({ n: 'Field notes', title: 'Every photo has a <em>story</em>', sub: 'Places, people and memories from the park, each told in full.', p: { l: 'Archive table with photographs', c: ['#E6E3D5', '#857A58'] } })}
+${kinds.map(([k, label]) => `<section class="sec nidx" data-chapter="${label}">
+  <div class="wrap">
+    <div class="sec-head">${split(`${label}`, 'h2', 'h2')}</div>
+    <div class="nidx-grid">${notes.filter((x) => x.kind === k).map((x, j) => `<a class="nidx-i tilt" href="notes/${x.slug}.html" data-r="up">
+      ${php(x, { r: ['4/5', '1/1', '3/4'][j % 3], tag: 'div' })}
+      <span class="nidx-w">${esc(x.where)}, ${esc(x.when)}</span>
+      <span class="nidx-t">${esc(x.l)}</span>
+    </a>`).join('')}</div>
+  </div>
+</section>`).join('')}
+${closing('Hear it from them, <em>out there</em>', '', { more: 'stories.html', moreLabel: 'Read the stories', mq: { w: ['Places', 'People', 'Memories'], off: 11 } })}
+${related('', 'stories')}`;
+  layout({ file: 'notes.html', title: `Field notes | ${site.full}`, desc: 'Places, people and memories from Saintebrume National Park, each told in full.', page: 'notes', body, active: 'stories', chapterLabel: 'Field notes' });
+}
+
 areasIndex(); areas.forEach(areaPage);
+notesIndex(); notes.forEach(notePage);
 wildlifeIndex(); animals.forEach(animalPage);
 storiesIndex(); stories.forEach(storyPage);
 about(); visit();
-console.log(`Generated ${4 + 1 + 1 + areas.length + animals.length + stories.length} pages`);
+console.log(`Generated ${4 + 1 + 1 + areas.length + animals.length + stories.length + 1 + notes.length} pages`);
 
 // The photo list: one row per slot. Name each original after its slot (e.g. grey-seal-pup.jpg) and run
 // `python3 tools/make-photos.py <folder>`; see README.
