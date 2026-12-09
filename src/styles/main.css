@@ -339,9 +339,10 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .prog-pillars .h3 { grid-column: 1 / 5; }
 .prog-pillars .acc { grid-column: 6 / 13; }
 .summary { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); margin-top: clamp(80px, 10vw, 170px); align-items: start; }
-.sum-i { transition: filter .6s var(--quiet), opacity .6s var(--quiet); }
-.sum-i .pic { transition: scale .9s var(--settle); }
-.sum-i:hover .pic { scale: .97; }
+.sum-i { position: relative; z-index: 1; transition: filter .6s var(--quiet), opacity .6s var(--quiet), z-index 0s .9s; }
+.sum-i:hover { z-index: 3; transition: filter .6s var(--quiet), opacity .6s var(--quiet), z-index 0s; }
+.sum-i .pic { transition: scale .9s cubic-bezier(.22, 1, .36, 1); }
+.sum-i:hover .pic { scale: 1.2; }
 .sum-i:hover .ph-img { scale: 1.12; }
 .sum-0 { grid-column: 1 / 4; margin-top: 12vw; }
 .sum-1 { grid-column: 4 / 8; }
@@ -608,7 +609,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 95; translate: -50% 0; max-width: min(92vw, 520px); padding: 16px 22px; border-radius: 16px; background: var(--fg); color: var(--bg); font-size: 15.5px; transform: translateY(160%); visibility: hidden; transition: transform .7s var(--architect), visibility 0s .7s; }
 .toast.is-on { transform: none; visibility: visible; transition: transform .7s var(--architect); }
 .cursor-tag { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: none; }
-.cursor-tag span { display: grid; place-items: center; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 99px; background: var(--rose); color: #fff; font: 600 14px var(--f-b); transform: scale(0); transition: transform .5s var(--settle); }
+.cursor-tag span { display: grid; place-items: center; height: 46px; padding: 0 22px; white-space: nowrap; translate: -50% -50%; border-radius: 999px; background: var(--rose); color: #fff; font: 600 14px var(--f-b); transform: scale(0); transition: transform .5s var(--settle); }
 .cursor-tag.is-on span { transform: scale(1); }
 
 /* ---------- responsive ---------- */
