@@ -217,7 +217,7 @@ export function accordions() {
       $('.acc-b', it)!.addEventListener('click', () => {
         const willOpen = !it.classList.contains('is-open');
         items.forEach((x) => { const on = x === it && willOpen; x.classList.toggle('is-open', on); $('.acc-b', x)!.setAttribute('aria-expanded', String(on)); });
-        setTimeout(() => ScrollTrigger.refresh(), 850);
+        setTimeout(() => ScrollTrigger.refresh(), 380);
       });
     });
   });
@@ -262,7 +262,7 @@ export function tickets() {
       const open = !t.classList.contains('is-open');
       tix.forEach((x) => { const on = x === t && open; x.classList.toggle('is-open', on); $('.tk-head', x)!.setAttribute('aria-expanded', String(on)); });
       if (open) { const s = $('[data-shape]', t); if (s && !s.classList.contains('is-drawn')) setTimeout(() => s.classList.add('is-drawn'), 300); }
-      setTimeout(() => ScrollTrigger.refresh(), 900);
+      setTimeout(() => ScrollTrigger.refresh(), 400);
     });
     $$<HTMLButtonElement>('.step button', t).forEach((b) => b.addEventListener('click', () => {
       const q = qty.get(t.dataset.id!)!; const k = b.dataset.k as 'a' | 'c';
