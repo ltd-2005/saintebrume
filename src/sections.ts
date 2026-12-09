@@ -297,3 +297,12 @@ export function forms() {
 export function months() {
   $$('.cal').forEach((c) => { $$('li', c).forEach((li, i) => li.style.setProperty('--i', String(i))); onView(c, () => c.classList.add('in')); });
 }
+
+// Dark chapter: while a [data-deep] zone fills the middle of the screen the whole page eases into the dark palette.
+export function deepZones() {
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLElement>('[data-deep]').forEach((z) => ScrollTrigger.create({
+    trigger: z, start: 'top 55%', end: 'bottom 45%',
+    onToggle: (t) => root.classList.toggle('is-deep', t.isActive),
+  }));
+}
