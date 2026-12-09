@@ -19,7 +19,7 @@ export function rollLabels() {
 }
 
 export function magnetic() {
-  $$('.btn, .icon-btn, .chip').forEach((b) => {
+  $$('.icon-btn, .chip').forEach((b) => {
     b.addEventListener('pointerenter', (e) => {
       const r = b.getBoundingClientRect();
       b.style.setProperty('--x', `${e.clientX - r.left}px`); b.style.setProperty('--y', `${e.clientY - r.top}px`);
@@ -30,7 +30,8 @@ export function magnetic() {
     });
   });
   if (!env.fine || env.reduce) return;
-  $$('.mag').forEach((b) => {
+  // pill buttons (.btn) no longer follow the pointer; only icon and menu buttons do
+  $$('.mag:not(.btn)').forEach((b) => {
     const xTo = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3.out' });
     const yTo = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3.out' });
     b.addEventListener('pointermove', (e) => {
