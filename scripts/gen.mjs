@@ -216,7 +216,7 @@ function imgScroll(steps, { head = 'Take a <em>closer</em> look', label = 'A clo
   <div class="iscroll-media" aria-hidden="true">${steps.map((s, i) => `<div class="iscroll-ph ${i === 0 ? 'is-on' : ''}" data-step="${i}">${php(s.p, { r: 'auto', tag: 'div' })}</div>`).join('')}<div class="iscroll-scrim"></div></div>
   <div class="iscroll-steps">
     <div class="iscroll-step iscroll-step--head">${split(head, 'h2', 'h2 h2--light')}</div>
-    ${steps.map((s, i) => `<div class="iscroll-step" data-step="${i}"><div class="iscroll-card">${s.n != null ? num(s.n, { pre: s.pre, suf: s.suf }) : ''}${s.h ? `<h3 class="h3">${s.h}</h3>` : ''}<p>${s.t}</p></div></div>`).join('')}
+    ${steps.map((s, i) => `<div class="iscroll-step" data-step="${i}"><div class="iscroll-card">${s.n != null ? num(s.n, { pre: s.pre, suf: s.suf }) : ''}${s.h ? `<h3 class="h3">${s.h}</h3>` : ''}<p>${s.t}</p>${s.href ? `<a class="iscroll-go" href="${s.href}">Open the photo story ${icon('arrow-right')}</a>` : ''}</div></div>`).join('')}
   </div>
 </section>`;
 }
@@ -265,9 +265,9 @@ function quote({ q, by, role }) {
 }
 
 // Full-bleed row of photos moving at different speeds.
-function band(items) {
+function band(items, b = '') {
   return `<section class="band" data-chapter="Along the shore" aria-label="Photographs">
-  <div class="band-row">${items.slice(0, 5).map((p, i) => `<div class="band-i" data-speed="${[-14, 10, -6, 16, -10][i]}">${php(p, { r: ['3/4', '4/5', '1/1', '3/4', '4/5'][i] })}</div>`).join('')}</div>
+  <div class="band-row">${items.slice(0, 5).map((p, i) => (noteHref(p.l) ? `<a class="band-i" href="${b}${noteHref(p.l)}" aria-label="${esc(p.l)}" data-speed="${[-14, 10, -6, 16, -10][i]}">${php(p, { r: ['3/4', '4/5', '1/1', '3/4', '4/5'][i] })}</a>` : `<div class="band-i" data-speed="${[-14, 10, -6, 16, -10][i]}">${php(p, { r: ['3/4', '4/5', '1/1', '3/4', '4/5'][i] })}</div>`)).join('')}</div>
 </section>`;
 }
 
@@ -440,7 +440,7 @@ ${lefty(areas.map((a, i) => ({ p: { l: a.gallery[0], c: a.c }, k: `${String(i + 
 ${dataPoint({ p: { l: 'Silt layers in a marsh creek', c: ['#DCE3DA', '#6F8463'] }, n: 14, suf: ' cm', t: 'The Vergny marsh has risen 14 centimetres since the sea wall was opened in 2014, faster than the sea.', lead: 'The marsh is <em>winning</em>' })}
 ${quote({ q: 'The marsh came back faster than any of our models said it would.', by: 'Margaux Leclercq', role: 'Coastal engineer' })}
 ${band(areas.map((a) => ({ l: a.gallery[1], c: a.c })))}
-${imgScroll(areas.slice(0, 3).map((a) => ({ p: { l: a.gallery[3], c: a.c }, n: +a.facts[0][0].replace(/,/g, ''), h: esc(a.name), t: esc(a.facts[0][1]) + '. ' + esc(a.intro.split('. ')[0]) + '.' })), { head: 'Measured, every <em>season</em>', label: 'Measured every season' })}
+${imgScroll(areas.slice(0, 3).map((a) => ({ href: noteHref(a.gallery[3]), p: { l: a.gallery[3], c: a.c }, n: +a.facts[0][0].replace(/,/g, ''), h: esc(a.name), t: esc(a.facts[0][1]) + '. ' + esc(a.intro.split('. ')[0]) + '.' })), { head: 'Measured, every <em>season</em>', label: 'Measured every season' })}
 ${closing('When the shore can move, the <em>villages</em> stay', b, { more: 'wildlife.html', moreLabel: 'Meet the wildlife', mq: { w: areas.map((a) => a.name), off: 2 } })}
 ${related(b, 'areas')}`;
   layout({ file: 'areas.html', title: `Areas | ${site.full}`, desc: 'Chalk cliffs, dunes, salt marsh, wet meadows and a tidal bay: the five landscapes of Saintebrume National Park.', page: 'areas', body, active: 'areas' });
@@ -457,10 +457,10 @@ function areaPage(a, i) {
 ${chapterHead({ n: `${chap('areas').n}.${i + 1}`, meta: a.kind, title: `${esc(n0)} <em>${esc(restName.join(' '))}</em>`, sub: a.tagline, p: { l: a.gallery[0], c: a.c } })}
 ${intro(esc(a.intro.split('. ')[0]) + '.', [esc(a.intro.split('. ').slice(1).join('. ')), ...a.body.map(esc)], { label: 'About this landscape' })}
 <section class="sec" data-chapter="In figures"><div class="wrap">${statRow(a.facts)}</div></section>
-${imgScroll(a.highlights.map((h, k) => ({ p: { l: a.gallery[k + 1], c: a.c }, h: esc(h.t), t: esc(h.p) })), { head: 'Three places to <em>stand</em>', label: 'Three places to stand' })}
+${imgScroll(a.highlights.map((h, k) => ({ p: { l: a.gallery[k + 1], c: a.c }, h: esc(h.t), t: esc(h.p), href: '../' + noteHref(a.gallery[k + 1]) })), { head: 'Three places to <em>stand</em>', label: 'Three places to stand' })}
 ${dataPoint({ p: { l: a.gallery[4], c: a.c }, n: +a.facts[2][0].replace(/,/g, ''), t: esc(a.facts[2][1]).replace(/^./, (m) => m.toUpperCase()) + ' in ' + esc(a.name) + '.', shape: ['seed', 'circle', 'arch', 'pebble', 'leaf'][i], lead: 'By the <em>numbers</em>' })}
 ${q ? quote({ q: q[1], by: q[2], role: story.role }) : ''}
-${band(a.gallery.map((l) => ({ l, c: a.c })).slice(1).concat([{ l: a.gallery[0], c: a.c }]))}
+${band(a.gallery.map((l) => ({ l, c: a.c })).slice(1).concat([{ l: a.gallery[0], c: a.c }]), b)}
 ${lefty(sp.map((s) => ({ p: { l: s.name, c: s.c }, k: s.group, h: esc(s.name), t: esc(s.short), href: `../wildlife/${s.slug}.html`, cta: `Meet the ${s.name.toLowerCase()}` })), { head: 'Who lives <em>here</em>', label: 'Who lives here' })}
 ${closing(`Walk the <em>${esc(a.trail)}</em>`, b, { more: '../visit.html#walk', moreLabel: 'See the trails', mq: { w: [a.name, a.kind, a.trail, 'Open every day'], off: i * 4 + 1 } })}
 ${related(b, 'areas', others.slice(0, 3).map((o) => ({ href: `${o.slug}.html`, n: o.kind, t: o.name, s: '', c: o.c })))}`;
@@ -558,7 +558,7 @@ function storyPage(s) {
   const last = words.pop();
   const art = s.body.map((x) => {
     if (x[0] === 'p') return `<p data-r="up">${esc(x[1])}</p>`;
-    if (x[0] === 'img') return `<div class="art-fig">${shaped({ l: x[1], c: x[2] }, shapeOrder[shapeI++ % 5], { r: '3/2' })}</div>`;
+    if (x[0] === 'img') return `<a class="art-fig" href="../${noteHref(x[1])}" aria-label="${esc(x[1])}">${shaped({ l: x[1], c: x[2] }, shapeOrder[shapeI++ % 5], { r: '3/2' })}</a>`;
     if (x[0] === 'quote') return `<blockquote class="art-q"><p data-light>${esc(x[1])}</p><footer>${esc(x[2])}</footer></blockquote>`;
     return '';
   }).join('');
@@ -750,7 +750,7 @@ ${chapterHead({ n: 'Field notes', title: 'Every photo has a <em>story</em>', sub
 ${kinds.map(([k, label]) => `<section class="sec nidx" data-chapter="${label}">
   <div class="wrap">
     <div class="sec-head">${split(`${label}`, 'h2', 'h2')}</div>
-    <div class="nidx-grid">${notes.filter((x) => x.kind === k).map((x, j) => `<a class="nidx-i tilt" href="notes/${x.slug}.html" data-r="up">
+    <div class="nidx-grid">${notes.filter((x) => x.kind === k && !x.auto).map((x, j) => `<a class="nidx-i tilt" href="notes/${x.slug}.html" data-r="up">
       ${php(x, { r: ['4/5', '1/1', '3/4'][j % 3], tag: 'div' })}
       <span class="nidx-w">${esc(x.where)}, ${esc(x.when)}</span>
       <span class="nidx-t">${esc(x.l)}</span>
@@ -761,6 +761,45 @@ ${closing('Hear it from them, <em>out there</em>', '', { more: 'stories.html', m
 ${related('', 'stories')}`;
   layout({ file: 'notes.html', title: `Field notes | ${site.full}`, desc: 'Places, people and memories from Saintebrume National Park, each told in full.', page: 'notes', body, active: 'stories', chapterLabel: 'Field notes' });
 }
+
+
+// Photo stories built from the landscape and story pages, so every photo in their rows opens a page of its own.
+const SCENES = ['aperture', 'tide', 'deck', 'film', 'ledger'];
+const slugify = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const emLast = (t) => { const w = esc(t).split(' '); const l = w.pop(); return `${w.join(' ')} <em>${l}</em>`; };
+const rot = (arr, k) => arr.map((_, j) => arr[(j + k) % arr.length]);
+const known = new Set(notes.map((n) => n.l));
+areas.forEach((a, ai) => {
+  const story = stories.find((s) => s.body.some((x) => x[0] === 'quote' && a.intro.includes(s.author.split(' ')[0]))) || stories[ai % stories.length];
+  const q = story.body.find((x) => x[0] === 'quote');
+  a.gallery.forEach((l, k) => {
+    if (known.has(l)) return; known.add(l);
+    const hl = a.highlights[k - 1];
+    const lead = hl ? `${hl.t}. ${hl.p}` : k === 0 ? a.tagline : `${a.facts[2][0]} ${a.facts[2][1]} in ${a.name}. ${a.intro.split('. ')[0]}.`;
+    const facts = rot(a.facts, k).slice(0, 3).map(([v, t]) => [v, '', t]);
+    notes.push({ auto: true, slug: slugify(l), l, c: a.c, kind: 'Place', where: a.name, when: a.kind, scene: SCENES[(ai + k) % 5], title: emLast(l), area: a.slug, story: story.slug,
+      lead, body: rot([a.intro, ...a.body], k).slice(0, 3),
+      quote: q ? [q[1], q[2], story.role] : [a.tagline, site.full, 'Park guide'], facts,
+      gallery: rot(a.gallery.filter((x) => x !== l), k) });
+  });
+});
+stories.forEach((s, si) => {
+  const imgs = s.body.filter((x) => x[0] === 'img');
+  const ps = s.body.filter((x) => x[0] === 'p').map((x) => x[1]);
+  const q = s.body.find((x) => x[0] === 'quote');
+  const area = areas.find((a) => s.body.some((x) => x[0] === 'p' && x[1].includes(a.name.split(' ').pop()))) || areas[si % areas.length];
+  imgs.forEach((im, k) => {
+    const l = im[1];
+    if (known.has(l)) return; known.add(l);
+    const at = s.body.indexOf(im);
+    const after = s.body.slice(at + 1).find((x) => x[0] === 'p');
+    const more = stories.filter((o) => o !== s).map((o) => o.body.find((x) => x[0] === 'img')[1]);
+    notes.push({ auto: true, slug: slugify(l), l, c: im[2], kind: 'Memory', where: s.title, when: s.date, scene: SCENES[(si + k + 2) % 5], title: emLast(l), area: area.slug, story: s.slug,
+      lead: after ? after[1] : s.excerpt, body: rot(ps, k).slice(0, 3),
+      quote: q ? [q[1], q[2], s.role] : [s.excerpt, s.author, s.role], facts: [[s.read, ' min', 'to read the full story'], [s.body.length, '', 'parts in the story'], [new Date(s.date).getFullYear() || 2026, '', 'the year it was written']],
+      gallery: [...imgs.map((x) => x[1]).filter((x) => x !== l), ...rot(more, si)].slice(0, 4) });
+  });
+});
 
 areasIndex(); areas.forEach(areaPage);
 notesIndex(); notes.forEach(notePage);
