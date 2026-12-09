@@ -157,19 +157,50 @@ export function drift() {
   $$('.stat').forEach((s) => onView(s, () => s.classList.add('in')));
 }
 
-/* ---------- archive photos sliding sideways, faster when you scroll ---------- */
+/* ---------- marquees: archive photos and text strips, faster when you scroll ---------- */
 export function marquee() {
-  const t = $('[data-marquee]'); if (!t || env.reduce) return;
-  let x = 0, vis = false, slow = 1, half = t.scrollWidth / 2;
-  new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(t);
-  new ResizeObserver(() => { half = t.scrollWidth / 2; }).observe(t);
-  t.addEventListener('pointerenter', () => { slow = 0.25; });
-  t.addEventListener('pointerleave', () => { slow = 1; });
-  gsap.ticker.add((_t, dt) => {
-    if (!vis) return;
-    x -= (Math.min(dt, 50) * 0.045 + Math.abs(scrollState.v) * 0.35) * slow * (scrollState.dir || 1);
-    if (x < -half) x += half; if (x > 0) x -= half;
-    t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  if (env.reduce) return;
+  $$('[data-marquee]').forEach((t) => {
+    const dir = +(t.dataset.dir || 1);
+    const parts = t.dataset.tmq !== undefined ? 4 : 2;
+    let x = 0, vis = false, slow = 1, half = t.scrollWidth / parts;
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(t);
+    new ResizeObserver(() => { half = t.scrollWidth / parts; }).observe(t);
+    t.addEventListener('pointerenter', () => { slow = 0.3; });
+    t.addEventListener('pointerleave', () => { slow = 1; });
+    if (dir < 0) x = -half;
+    gsap.ticker.add((_t, dt) => {
+      if (!vis) return;
+      x -= (Math.min(dt, 50) * 0.045 + Math.abs(scrollState.v) * 0.35) * slow * (scrollState.dir || 1) * dir;
+      if (half > 0) x = (((x % half) + half) % half) - half;
+      t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    });
+  });
+  // words near the pointer swell to a heavier weight and take the accent colour, then ease back
+  if (!env.fine) return;
+  $$('[data-tmq]').forEach((t) => {
+    const ws = $$('.tw', t); const k = ws.map(() => 0);
+    let px = -1e4, py = -1e4, on = false, idle = 0;
+    t.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; on = true; idle = 0; });
+    t.addEventListener('pointerleave', () => { on = false; });
+    gsap.ticker.add(() => {
+      if (!on && idle > 90) return;
+      idle++;
+      ws.forEach((w, i) => {
+        let target = 0;
+        if (on) {
+          const r = w.getBoundingClientRect();
+          if (r.right > -50 && r.left < innerWidth + 50) {
+            const d = Math.hypot(px - (r.left + r.width / 2), (py - (r.top + r.height / 2)) * 1.6);
+            target = Math.max(0, 1 - d / 320);
+          }
+        }
+        if (k[i] === target) return;
+        const nk = k[i] + (target - k[i]) * 0.12;
+        k[i] = Math.abs(nk - target) < 0.003 ? target : nk;
+        w.style.setProperty('--k', k[i].toFixed(3));
+      });
+    });
   });
 }
 

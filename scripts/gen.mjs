@@ -242,6 +242,14 @@ function rich(html) {
   }).join('');
 }
 
+// Text marquee: big words with photo pills between them; words thicken and take the accent colour near the pointer.
+const MQ_POOL = [...home.trail1, ...home.trail3, ...home.about, ...home.circles];
+function tmq(words, { dir = 1, label = '', off = 0, cls = '' } = {}) {
+  const ph = (k) => MQ_POOL[(off + k * 3) % MQ_POOL.length];
+  const group = words.map((w, k) => `<span class="tmq-t">${w.split(' ').map((x) => `<span class="tw">${esc(x)}</span>`).join(' ')}</span><div class="tpill">${php(ph(k), { r: 'auto', tag: 'div' })}</div>`).join('');
+  return `<section class="tmq ${cls}" aria-label="${esc(label || words.join(', '))}"><div class="tmq-track" data-marquee data-dir="${dir}" data-tmq aria-hidden="true">${[0, 1, 2, 3].map(() => `<div class="tmq-g">${group}</div>`).join('')}</div></section>`;
+}
+
 const bigHead = (h, label = '') => `<section class="sec bighead" data-chapter="${esc(label || h.replace(/<[^>]+>/g, '').slice(0, 40))}"><div class="wrap"><h2 class="h2 h2--big" data-light>${h}</h2></div></section>`;
 
 function quote({ q, by, role }) {
@@ -270,8 +278,8 @@ function scatter(items, text, label = 'Out in the park') {
 </section>`;
 }
 
-function closing(h, b, { more = '', moreLabel = 'Learn more' } = {}) {
-  return `<section class="sec closing" data-chapter="What comes next">
+function closing(h, b, { more = '', moreLabel = 'Learn more', mq = null } = {}) {
+  return `${mq ? tmq(mq.w, mq) : ''}<section class="sec closing" data-chapter="What comes next">
   <div class="wrap closing-in">
     ${split(h, 'h2', 'h2 h2--big')}
     <div class="closing-b" data-r="up">${more ? btn(more, moreLabel) : ''}${btn(b + 'visit.html#tickets', ticketLabel, { solid: true, ic: 'ticket' })}</div>
@@ -356,6 +364,7 @@ ${trailSection({ h: 'What does a wild coast <em>give</em> back?', label: 'What d
   </div>
 </section>
 
+${tmq(['Chalk cliff', 'Dune', 'Salt marsh', 'Wet meadow', 'Bay'], { label: 'Five landscapes: chalk cliff, dune, salt marsh, wet meadow, bay', off: 0 })}
 <section class="cine" data-chapter="A closer look" data-nav="dark">
   <div class="cine-pin">
     <div class="cine-frame">${home.cine.map((p, i) => `<div class="cine-ph cine-ph-${i}">${php(p, { r: 'auto', tag: 'div' })}</div>`).join('')}<div class="cine-scrim"></div></div>
@@ -408,6 +417,7 @@ ${home.programs.map((g, gi) => `<section class="sec prog" id="${g.key}" data-cha
   </div>
 </section>
 ${quote(home.quote)}
+${tmq(['Give the shore room', 'Keep people close', 'Let the tide decide'], { dir: -1, off: 5, cls: 'tmq--sm' })}
 <section class="about-band" aria-label="From the park archive"><div class="about-track" data-marquee>${[...home.about, ...home.about].map((p, i) => { const k = i % home.about.length; return `<div class="ab-i ab-${k}" data-tilt-box ${i >= home.about.length ? 'aria-hidden="true"' : ''}>${php(p, { r: AB[k].r, cls: `tilt ab-card ab--${AB[k].s}`, tag: 'div' })}</div>`; }).join('')}</div></section>
 </div>
 ${closing('Come and see it at <em>low tide</em>', b, { more: 'areas.html', moreLabel: 'Read the chapters' })}
@@ -428,7 +438,7 @@ ${dataPoint({ p: { l: 'Silt layers in a marsh creek', c: ['#DCE3DA', '#6F8463'] 
 ${quote({ q: 'The marsh came back faster than any of our models said it would.', by: 'Margaux Leclercq', role: 'Coastal engineer' })}
 ${band(areas.map((a) => ({ l: a.gallery[1], c: a.c })))}
 ${imgScroll(areas.slice(0, 3).map((a) => ({ p: { l: a.gallery[3], c: a.c }, n: +a.facts[0][0].replace(/,/g, ''), h: esc(a.name), t: esc(a.facts[0][1]) + '. ' + esc(a.intro.split('. ')[0]) + '.' })), { head: 'Measured, every <em>season</em>', label: 'Measured every season' })}
-${closing('When the shore can move, the <em>villages</em> stay', b, { more: 'wildlife.html', moreLabel: 'Meet the wildlife' })}
+${closing('When the shore can move, the <em>villages</em> stay', b, { more: 'wildlife.html', moreLabel: 'Meet the wildlife', mq: { w: areas.map((a) => a.name), off: 2 } })}
 ${related(b, 'areas')}`;
   layout({ file: 'areas.html', title: `Areas | ${site.full}`, desc: 'Chalk cliffs, dunes, salt marsh, wet meadows and a tidal bay: the five landscapes of Saintebrume National Park.', page: 'areas', body, active: 'areas' });
 }
@@ -449,7 +459,7 @@ ${dataPoint({ p: { l: a.gallery[4], c: a.c }, n: +a.facts[2][0].replace(/,/g, ''
 ${q ? quote({ q: q[1], by: q[2], role: story.role }) : ''}
 ${band(a.gallery.map((l) => ({ l, c: a.c })).slice(1).concat([{ l: a.gallery[0], c: a.c }]))}
 ${lefty(sp.map((s) => ({ p: { l: s.name, c: s.c }, k: s.group, h: esc(s.name), t: esc(s.short), href: `../wildlife/${s.slug}.html`, cta: `Meet the ${s.name.toLowerCase()}` })), { head: 'Who lives <em>here</em>', label: 'Who lives here' })}
-${closing(`Walk the <em>${esc(a.trail)}</em>`, b, { more: '../visit.html#walk', moreLabel: 'See the trails' })}
+${closing(`Walk the <em>${esc(a.trail)}</em>`, b, { more: '../visit.html#walk', moreLabel: 'See the trails', mq: { w: [a.name, a.kind, a.trail, 'Open every day'], off: i * 4 + 1 } })}
 ${related(b, 'areas', others.slice(0, 3).map((o) => ({ href: `${o.slug}.html`, n: o.kind, t: o.name, s: '', c: o.c })))}`;
   layout({ file: `areas/${a.slug}.html`, title: `${a.name} | ${site.full}`, desc: a.tagline, page: 'area', body, depth: 1, active: 'areas', chapterLabel: a.name });
 }
@@ -482,7 +492,7 @@ ${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, nat
 ${dataPoint({ p: { l: 'Harbour seal pup on a bank', c: ['#D5DEDD', '#5B6B6B'] }, n: 823, t: 'seals counted on the banks in August 2026. In 1983 there were eleven.', shape: 'circle', lead: 'The seal <em>count</em>' })}
 ${quote({ q: 'You learn every pup by its markings. By February you are worried about them like they were your own.', by: 'Yanis Bourdon', role: 'Marine ranger' })}
 ${scatter([{ l: 'Avocet chick on a lagoon island', c: ['#E6ECEA', '#7E918C'] }, { l: 'Hare in the wet meadow', c: ['#E8E2D2', '#9A8762'] }, { l: 'Kittiwakes over the cap', c: ['#EDEFEA', '#8A9A9C'] }, { l: 'Natterjack at night', c: ['#E9E4CF', '#8C865C'] }], 'Closed beaches and quiet banks are not there to keep you out. They are why you can see a seal pup at 300 metres, or hear a bittern from the boardwalk.')}
-${closing('See them with a <em>warden</em>', b, { more: 'stories.html', moreLabel: 'Read the stories' })}
+${closing('See them with a <em>warden</em>', b, { more: 'stories.html', moreLabel: 'Read the stories', mq: { w: ['Seals', 'Spoonbills', 'Kittiwakes', 'Natterjacks', 'Little terns', 'Brent geese'], off: 7, dir: -1 } })}
 ${related(b, 'wildlife')}`;
   layout({ file: 'wildlife.html', title: `Wildlife | ${site.full}`, desc: 'Seals, spoonbills, kittiwakes, natterjack toads and the plants of the shore: the wildlife of Saintebrume National Park.', page: 'wildlife', body, active: 'wildlife' });
 }
@@ -504,7 +514,7 @@ ${intro(esc(a.short), a.body.map(esc), { label: 'About' })}
   </div>
 </section>
 ${lefty(where.map((w) => ({ p: { l: w.gallery[0], c: w.c }, k: w.kind, h: esc(w.name), t: esc(w.tagline), href: `../areas/${w.slug}.html`, cta: `Go to ${w.name}` })), { head: 'Where to <em>find</em> it', label: 'Where to find it' })}
-${closing('Watch from a <em>hide</em>, not the sand', b, { more: '../wildlife.html', moreLabel: 'All wildlife' })}
+${closing('Watch from a <em>hide</em>, not the sand', b, { more: '../wildlife.html', moreLabel: 'All wildlife', mq: { w: [a.name, a.group, 'Counted every year'], off: 3 } })}
 ${related(b, 'wildlife', rel.map((r) => ({ href: `${r.slug}.html`, n: r.group, t: r.name, s: '', c: r.c })))}`;
   layout({ file: `wildlife/${a.slug}.html`, title: `${a.name} | ${site.full}`, desc: a.short, page: 'animal', body, depth: 1, active: 'wildlife', chapterLabel: a.name });
 }
@@ -530,7 +540,7 @@ ${lefty([{ p: { l: feat.body.find((x) => x[0] === 'img')[1], c: feat.c }, k: `${
 </section>
 ${quote({ q: 'He said the bay was never the same twice, and that was why he never got bored of it.', by: 'Odile Vasseur', role: 'Shrimp fisher, Saintebrume-sur-Mer' })}
 ${band(stories.slice(1, 6).map((s) => ({ l: s.body.find((x) => x[0] === 'img')[1], c: s.c })))}
-${closing('Walk out with the <em>shrimp fishers</em>', b, { more: 'about.html', moreLabel: 'Meet the team' })}
+${closing('Walk out with the <em>shrimp fishers</em>', b, { more: 'about.html', moreLabel: 'Meet the team', mq: { w: ['Memories', 'Field reports', 'Interviews', 'Told by the people who were there'], off: 9 } })}
 ${related(b, 'stories')}`;
   layout({ file: 'stories.html', title: `Stories | ${site.full}`, desc: 'Memories, field reports and interviews from the people who work on the coast of Saintebrume National Park.', page: 'stories', body, active: 'stories' });
 }
@@ -558,7 +568,7 @@ ${chapterHead({ n: chap('stories').n, meta: `${s.kind}, ${s.read} min read`, tit
     <p class="art-by" data-r="up">Written by <b>${esc(s.author)}</b>, ${esc(s.role)}</p>
   </div>
 </section>
-${closing('Hear it from them, <em>out there</em>', b, { more: '../stories.html', moreLabel: 'All stories' })}
+${closing('Hear it from them, <em>out there</em>', b, { more: '../stories.html', moreLabel: 'All stories', mq: { w: [s.title, 'In their words'], off: 6, dir: -1 } })}
 ${related(b, 'stories', rel.map((r) => ({ href: `${r.slug}.html`, n: r.kind, t: r.title, s: '', c: r.c })))}`;
   layout({ file: `stories/${s.slug}.html`, title: `${s.title} | ${site.full}`, desc: s.excerpt, page: 'story', body, depth: 1, active: 'stories', chapterLabel: s.kind });
 }
@@ -591,6 +601,7 @@ ${quote(home.quote)}
     </form>
   </div>
 </section>
+${tmq(['Since 1983', 'Four villages', '9,400 hectares', 'One coast'], { off: 4, label: 'Since 1983, four villages, 9,400 hectares, one coast' })}
 ${related(b, 'about')}`;
   layout({ file: 'about.html', title: `About | ${site.full}`, desc: 'How Saintebrume National Park began, who looks after it, and how to volunteer.', page: 'about', body, active: 'about' });
 }
@@ -642,6 +653,7 @@ ${lefty(trails.map((t, i) => ({ p: { l: `${t.t}, waymarked path`, c: areas[[0, 1
     <p class="faq-addr" data-r="up">${site.address.map(esc).join(', ')}. ${esc(site.phone)}.</p>
   </div>
 </section>
+${tmq(['Free to walk', 'Open every day', 'Guided crossings', 'Hides and boardwalks'], { off: 8, dir: -1 })}
 ${related(b, 'visit')}`;
   layout({ file: 'visit.html', title: `Visit and tickets | ${site.full}`, desc: 'Opening times, trails, guided outings and tickets for Saintebrume National Park.', page: 'visit', body, active: 'visit' });
 }

@@ -434,6 +434,20 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .ab--pebble { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; }
 .ab--leaf { border-radius: 60% 8px 60% 8px; }
 .ab--rect { border-radius: 10px; }
+
+/* ---------- text marquees: words and photo pills; words near the pointer thicken and turn accent ---------- */
+.tmq { overflow: hidden; padding-block: clamp(48px, 7vw, 110px); }
+.tmq-track { display: flex; width: max-content; will-change: transform; }
+.tmq-g { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 40px); padding-right: clamp(18px, 2.2vw, 40px); flex: none; }
+.tmq-t { font: 300 clamp(54px, 8.6vw, 156px)/1.08 var(--f-d); letter-spacing: -.035em; white-space: nowrap; padding-block: .06em .12em; }
+.tmq--sm .tmq-t { font-size: clamp(44px, 6.2vw, 112px); }
+.tw { --k: 0; font-weight: calc(300 + var(--k) * 460); color: color-mix(in srgb, var(--rose) calc(var(--k) * 100%), var(--fg)); }
+.tpill { flex: none; width: clamp(110px, 12vw, 220px); height: clamp(56px, 6.2vw, 112px); border-radius: 999px; overflow: hidden; transform: translateY(.06em); }
+.tpill .pic { height: 100%; aspect-ratio: auto; border-radius: inherit; }
+.tpill .ph-cap { display: none; }
+.tpill .ph-img { transition: scale .9s var(--settle); }
+@media (hover: hover) { .tpill:hover .ph-img { scale: 1.1; } }
+
 .ab--circle .ph-cap, .ab--pebble .ph-cap { left: 18%; right: 18%; bottom: 20%; text-align: center; }
 .ab--leaf .ph-cap { left: 12%; bottom: 14%; }
 .ab--arch .ph-cap { bottom: 16px; }
