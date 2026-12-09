@@ -2,8 +2,8 @@
 
 usage: python3 tools/make-photos.py <folder with originals> [--force]
 
-Name each original after its slot in PHOTOS.md (for example grey-seal-pup.jpg or .png/.webp/.tif).
-A leading number is ignored, so the numbered names from docs/image-prompts.md (76-grey-seal-pup.jpg) work too.
+Name each original after its photo in PHOTOS.md (for example 35-grey-seal-pup.jpg or .png/.webp/.tif).
+The leading number is optional. One photo fills several slots (src/photo-map.mjs).
 For every original this writes public/photos/<slot>-<hash>-<width>.avif and .webp at up to four
 widths (never wider than the original), and records the slot in public/photos/photos.json with its
 aspect ratio, average colour and a ~24 px blurred preview that the page paints before the photo arrives.
@@ -49,7 +49,7 @@ def best(im, ext):
     return data, q
 
 def build(path, manifest, force):
-    slot = re.sub(r"^\d+-", "", os.path.splitext(os.path.basename(path))[0].lower())  # 12-grey-seal.jpg -> grey-seal
+    slot = re.sub(r"^\d+-", "", os.path.splitext(os.path.basename(path))[0].lower())  # 35-grey-seal-pup.jpg -> grey-seal-pup
     raw = open(path, "rb").read()
     file = f"{slot}-{hashlib.sha1(raw).hexdigest()[:6]}"
     if not force and manifest.get(slot, {}).get("file") == file:
