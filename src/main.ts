@@ -19,7 +19,7 @@ async function boot() {
   lightText();
   reveals();
   counters();
-  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.chapterIndex(); S.menuPreview();
+  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); S.chapterIndex(); S.menuPreview();
   S.share(); S.accordions(); S.filters(); S.tickets(); S.forms(); S.months();
   magnetic(); tilt(); depth(); previewList(); cursorTag();
   initNav();

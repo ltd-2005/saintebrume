@@ -19,7 +19,7 @@ export function rollLabels() {
 }
 
 export function magnetic() {
-  $$('.btn, .icon-btn, .chip').forEach((b) => {
+  $$('.icon-btn, .chip').forEach((b) => {
     b.addEventListener('pointerenter', (e) => {
       const r = b.getBoundingClientRect();
       b.style.setProperty('--x', `${e.clientX - r.left}px`); b.style.setProperty('--y', `${e.clientY - r.top}px`);
@@ -30,7 +30,8 @@ export function magnetic() {
     });
   });
   if (!env.fine || env.reduce) return;
-  $$('.mag').forEach((b) => {
+  // pill buttons (.btn) no longer follow the pointer; only icon and menu buttons do
+  $$('.mag:not(.btn)').forEach((b) => {
     const xTo = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3.out' });
     const yTo = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3.out' });
     b.addEventListener('pointermove', (e) => {
@@ -46,11 +47,13 @@ export function tilt() {
   if (!env.fine || env.reduce) return;
   $$('.tilt').forEach((c) => {
     let r: DOMRect;
-    c.addEventListener('pointerenter', () => { r = c.getBoundingClientRect(); c.classList.add('is-tilting'); });
+    // cards inside a moving strip measure their (untilted) holder on every move
+    const box = c.closest('[data-tilt-box]') as HTMLElement | null;
+    c.addEventListener('pointerenter', () => { r = (box || c).getBoundingClientRect(); c.classList.add('is-tilting'); });
     c.addEventListener('pointermove', (e) => {
-      if (!r) r = c.getBoundingClientRect();
+      if (!r || box) r = (box || c).getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--ry', `${(x - 0.5) * 9}deg`); c.style.setProperty('--rx', `${(0.5 - y) * 7}deg`);
+      const k = box ? 2 : 1; c.style.setProperty('--ry', `${(x - 0.5) * 9 * k}deg`); c.style.setProperty('--rx', `${(0.5 - y) * 7 * k}deg`);
       c.style.setProperty('--gx', `${x * 100}%`); c.style.setProperty('--gy', `${y * 100}%`);
     });
     c.addEventListener('pointerleave', () => { c.classList.remove('is-tilting'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });

@@ -150,7 +150,7 @@ ${body}
 `;
   const out = join(root, file);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, firstScreen(html, b));
+  writeFileSync(out, firstScreen(rich(html), b));
 }
 
 // Photo paths are written from the site root; sub-pages get their "../" prefix here. Photos in the
@@ -229,6 +229,27 @@ function dataPoint({ p, n, pre = '', suf = '', t, shape = 'seed', lead = '' }) {
 </section>`;
 }
 
+// Emphasis markers in copy: ==both== bold + accent, **bold**, ^^accent^^. Stripped inside tags, <title> and scripts.
+const MARK = /==|\*\*|\^\^/g;
+function rich(html) {
+  return html.split(/(<script[\s\S]*?<\/script>|<title>[\s\S]*?<\/title>|<[^>]+>)/).map((part, i) => {
+    if (i % 2) return part.replace(MARK, '');
+    return part
+      .replace(/==(.+?)==/g, '<strong class="hl">$1</strong>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\^\^(.+?)\^\^/g, '<span class="hl">$1</span>')
+      .replace(MARK, '');
+  }).join('');
+}
+
+// Text marquee: big words with photo pills between them; words thicken and take the accent colour near the pointer.
+const MQ_POOL = [...home.trail1, ...home.trail3, ...home.about, ...home.circles];
+function tmq(words, { dir = 1, label = '', off = 0, cls = '' } = {}) {
+  const ph = (k) => MQ_POOL[(off + k * 3) % MQ_POOL.length];
+  const group = words.map((w, k) => `<span class="tmq-t">${w.split(' ').map((x) => `<span class="tw">${esc(x)}</span>`).join(' ')}</span><div class="tpill">${php(ph(k), { r: 'auto', tag: 'div' })}</div>`).join('');
+  return `<section class="tmq ${cls}" aria-label="${esc(label || words.join(', '))}"><div class="tmq-track" data-marquee data-dir="${dir}" data-tmq aria-hidden="true">${[0, 1, 2, 3].map(() => `<div class="tmq-g">${group}</div>`).join('')}</div></section>`;
+}
+
 const bigHead = (h, label = '') => `<section class="sec bighead" data-chapter="${esc(label || h.replace(/<[^>]+>/g, '').slice(0, 40))}"><div class="wrap"><h2 class="h2 h2--big" data-light>${h}</h2></div></section>`;
 
 function quote({ q, by, role }) {
@@ -257,8 +278,8 @@ function scatter(items, text, label = 'Out in the park') {
 </section>`;
 }
 
-function closing(h, b, { more = '', moreLabel = 'Learn more' } = {}) {
-  return `<section class="sec closing" data-chapter="What comes next">
+function closing(h, b, { more = '', moreLabel = 'Learn more', mq = null } = {}) {
+  return `${mq ? tmq(mq.w, mq) : ''}<section class="sec closing" data-chapter="What comes next">
   <div class="wrap closing-in">
     ${split(h, 'h2', 'h2 h2--big')}
     <div class="closing-b" data-r="up">${more ? btn(more, moreLabel) : ''}${btn(b + 'visit.html#tickets', ticketLabel, { solid: true, ic: 'ticket' })}</div>
@@ -302,6 +323,12 @@ function trailSection({ h, ps = [], imgs, round = false, id = '', label = '', cl
 </section>`;
 }
 
+// Archive gallery: each photo gets its own size, shape and height so the strip reads as a loose pile, not a row.
+const AB = [
+  { r: '4/5', s: 'arch' }, { r: '1/1', s: 'circle' }, { r: '3/2', s: 'rect' }, { r: '3/4', s: 'pebble' }, { r: '1/1', s: 'rect' },
+  { r: '4/5', s: 'leaf' }, { r: '2/3', s: 'arch' }, { r: '16/10', s: 'rect' }, { r: '1/1', s: 'pebble' }, { r: '3/4', s: 'leaf' },
+];
+
 /* ---------- home: the overview chapter ---------- */
 
 function homePage() {
@@ -321,9 +348,9 @@ function homePage() {
   </div>
 </section>
 
-${trailSection({ id: 's1', h: 'A wild coast lets people <em>stay</em>', label: 'A wild coast lets people stay', imgs: home.trail1, ps: ['Saintebrume protects 9,400 hectares of chalk cliff, dune, salt marsh, wet meadow and bay on the Opal Coast. Since 1983 the park has worked on one idea: when the shore is given room, it looks after the villages behind it.', 'Four villages and 11,000 people live inside its edge. This report asks them, and the people who visit, what the coast gives back.'] })}
+${trailSection({ id: 's1', h: 'A wild coast lets people <em>stay</em>', label: 'A wild coast lets people stay', imgs: home.trail1, ps: ['Saintebrume protects 9,400 hectares of chalk cliff, dune, salt marsh, wet meadow and bay on the Opal Coast. Since 1983 the park has worked on one idea: ==when the shore is given room, it looks after the villages behind it.==', '**Four villages and 11,000 people** live inside its edge. This report asks them, and the people who visit, what the coast gives back.'] })}
 
-${trailSection({ h: 'What does a wild coast <em>give</em> back?', label: 'What does a wild coast give back?', imgs: home.circles, round: true, cls: 'trail--q', ps: [`In spring ${survey.year} the ${esc(survey.by)} surveyed ${survey.n} residents and visitors on the park and what it means to them. Their answers shaped every chapter of this site.`] })}
+${trailSection({ h: 'What does a wild coast <em>give</em> back?', label: 'What does a wild coast give back?', imgs: home.circles, round: true, cls: 'trail--q', ps: [`In spring ${survey.year} the ${esc(survey.by)} surveyed ${survey.n} residents and visitors on the park and what it means to them. **Their answers shaped every chapter of this site.**`] })}
 
 <section class="sec stats" data-chapter="Opportunity on the shore">
   <div class="wrap">
@@ -337,6 +364,7 @@ ${trailSection({ h: 'What does a wild coast <em>give</em> back?', label: 'What d
   </div>
 </section>
 
+${tmq(['Chalk cliff', 'Dune', 'Salt marsh', 'Wet meadow', 'Bay'], { label: 'Five landscapes: chalk cliff, dune, salt marsh, wet meadow, bay', off: 0 })}
 <section class="cine" data-chapter="A closer look" data-nav="dark">
   <div class="cine-pin">
     <div class="cine-frame">${home.cine.map((p, i) => `<div class="cine-ph cine-ph-${i}">${php(p, { r: 'auto', tag: 'div' })}</div>`).join('')}<div class="cine-scrim"></div></div>
@@ -360,7 +388,7 @@ ${trailSection({ h: 'What does a wild coast <em>give</em> back?', label: 'What d
   <div class="wrap">
     <div class="sec-head">${split('What helps a coast <em>recover</em>?', 'h2', 'h2 h2--big')}</div>
     <div class="shapes-grid">${home.shapes.map((s) => `<article class="shape-i" data-r="up"><h3 class="h3">${esc(s.t)}</h3><p class="shape-n">${esc(s.n)}</p><p>${esc(s.p)}</p></article>`).join('')}</div>
-    <p class="shapes-p" data-light>The park’s approach is simple to say and slow to do. Give the shore room, keep people close without letting them trample it, and let the families who know the bay set the rules with us.</p>
+    <p class="shapes-p" data-light>The park’s approach is simple to say and slow to do. ==Give the shore room,== keep people close without letting them trample it, and **let the families who know the bay set the rules with us.**</p>
   </div>
 </section>
 
@@ -380,15 +408,18 @@ ${home.programs.map((g, gi) => `<section class="sec prog" id="${g.key}" data-cha
   </div>
 </section>`).join('')}
 
+<div class="deep-zone" data-deep>
 <section class="sec meet" data-chapter="Meeting the tide">
   <div class="wrap meet-in">
     ${split('Meeting the <em>tide</em>', 'h2', 'h2 h2--big')}
-    <p class="lead" data-r="up">The sea will keep rising and the cliff will keep falling. A coast that is allowed to move is the cheapest and surest defence the villages have, and the park exists to keep that choice open for the next forty years.</p>
+    <p class="lead" data-r="up">The sea will keep rising and the cliff will keep falling. ==A coast that is allowed to move is the cheapest and surest defence the villages have==, and the park exists to keep that choice open for the next forty years.</p>
     <div data-r="up">${btn('about.html', 'About us')}</div>
   </div>
 </section>
 ${quote(home.quote)}
-<section class="about-band" aria-label="From the park archive"><div class="about-track" data-marquee>${[...home.about, ...home.about].map((p, i) => `<div class="ab-i" ${i >= home.about.length ? 'aria-hidden="true"' : ''}>${php(p, { r: ['4/5', '1/1', '3/4', '4/5', '1/1'][i % 5] })}</div>`).join('')}</div></section>
+${tmq(['Give the shore room', 'Keep people close', 'Let the tide decide'], { dir: -1, off: 5, cls: 'tmq--sm' })}
+<section class="about-band" aria-label="From the park archive"><div class="about-track" data-marquee>${[...home.about, ...home.about].map((p, i) => { const k = i % home.about.length; return `<div class="ab-i ab-${k}" data-tilt-box ${i >= home.about.length ? 'aria-hidden="true"' : ''}>${php(p, { r: AB[k].r, cls: `tilt ab-card ab--${AB[k].s}`, tag: 'div' })}</div>`; }).join('')}</div></section>
+</div>
 ${closing('Come and see it at <em>low tide</em>', b, { more: 'areas.html', moreLabel: 'Read the chapters' })}
 ${related(b, 'home')}`;
   layout({ file: 'index.html', title: `${site.full} | Where the wild coast comes back`, desc: 'Saintebrume National Park protects chalk cliffs, dunes, salt marsh and seal banks on the Opal Coast. A report on what the wild coast gives back.', page: 'home', body, active: 'home', chapterLabel: 'The park' });
@@ -401,13 +432,13 @@ function areasIndex() {
   const c = chap('areas');
   const body = `
 ${chapterHead({ n: c.n, title: 'Five landscapes, one <em>moving</em> shore', p: { l: 'The coast from the cap to the bay, aerial', c: c.c } })}
-${intro('The shore is one <em>system</em>', ['Chalk falls from the cliff and the sea grinds it into sand. The west wind piles the sand into dunes, the dunes shelter the meadows, and the marsh slows every tide before it reaches the villages.', 'Each landscape needs the others. That is why the park manages all five together, and why it lets them move.'], { label: 'The shore is one system' })}
+${intro('The shore is one <em>system</em>', ['Chalk falls from the cliff and the sea grinds it into sand. The west wind piles the sand into dunes, the dunes shelter the meadows, and the marsh slows every tide before it reaches the villages.', '**Each landscape needs the others.** That is why the park manages all five together, and why it lets them move.'], { label: 'The shore is one system' })}
 ${lefty(areas.map((a, i) => ({ p: { l: a.gallery[0], c: a.c }, k: `${String(i + 1).padStart(2, '0')}  ${a.kind}`, h: esc(a.name), t: esc(a.tagline), href: `areas/${a.slug}.html`, cta: `Explore ${a.name.split(' ')[0] === 'Baie' ? 'the bay' : a.name}` })), { head: 'Choose a <em>landscape</em>', label: 'Choose a landscape' })}
 ${dataPoint({ p: { l: 'Silt layers in a marsh creek', c: ['#DCE3DA', '#6F8463'] }, n: 14, suf: ' cm', t: 'The Vergny marsh has risen 14 centimetres since the sea wall was opened in 2014, faster than the sea.', lead: 'The marsh is <em>winning</em>' })}
 ${quote({ q: 'The marsh came back faster than any of our models said it would.', by: 'Margaux Leclercq', role: 'Coastal engineer' })}
 ${band(areas.map((a) => ({ l: a.gallery[1], c: a.c })))}
 ${imgScroll(areas.slice(0, 3).map((a) => ({ p: { l: a.gallery[3], c: a.c }, n: +a.facts[0][0].replace(/,/g, ''), h: esc(a.name), t: esc(a.facts[0][1]) + '. ' + esc(a.intro.split('. ')[0]) + '.' })), { head: 'Measured, every <em>season</em>', label: 'Measured every season' })}
-${closing('When the shore can move, the <em>villages</em> stay', b, { more: 'wildlife.html', moreLabel: 'Meet the wildlife' })}
+${closing('When the shore can move, the <em>villages</em> stay', b, { more: 'wildlife.html', moreLabel: 'Meet the wildlife', mq: { w: areas.map((a) => a.name), off: 2 } })}
 ${related(b, 'areas')}`;
   layout({ file: 'areas.html', title: `Areas | ${site.full}`, desc: 'Chalk cliffs, dunes, salt marsh, wet meadows and a tidal bay: the five landscapes of Saintebrume National Park.', page: 'areas', body, active: 'areas' });
 }
@@ -428,7 +459,7 @@ ${dataPoint({ p: { l: a.gallery[4], c: a.c }, n: +a.facts[2][0].replace(/,/g, ''
 ${q ? quote({ q: q[1], by: q[2], role: story.role }) : ''}
 ${band(a.gallery.map((l) => ({ l, c: a.c })).slice(1).concat([{ l: a.gallery[0], c: a.c }]))}
 ${lefty(sp.map((s) => ({ p: { l: s.name, c: s.c }, k: s.group, h: esc(s.name), t: esc(s.short), href: `../wildlife/${s.slug}.html`, cta: `Meet the ${s.name.toLowerCase()}` })), { head: 'Who lives <em>here</em>', label: 'Who lives here' })}
-${closing(`Walk the <em>${esc(a.trail)}</em>`, b, { more: '../visit.html#walk', moreLabel: 'See the trails' })}
+${closing(`Walk the <em>${esc(a.trail)}</em>`, b, { more: '../visit.html#walk', moreLabel: 'See the trails', mq: { w: [a.name, a.kind, a.trail, 'Open every day'], off: i * 4 + 1 } })}
 ${related(b, 'areas', others.slice(0, 3).map((o) => ({ href: `${o.slug}.html`, n: o.kind, t: o.name, s: '', c: o.c })))}`;
   layout({ file: `areas/${a.slug}.html`, title: `${a.name} | ${site.full}`, desc: a.tagline, page: 'area', body, depth: 1, active: 'areas', chapterLabel: a.name });
 }
@@ -450,7 +481,7 @@ function wildlifeIndex() {
   const c = chap('wildlife');
   const body = `
 ${chapterHead({ n: c.n, title: 'Living alongside the <em>wild</em>', p: { l: 'Seals hauled out on the outer bank', c: ['#D5DEDD', '#5B6B6B'] } })}
-${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, natterjacks and terns were rare or gone when the park began. None was reintroduced. They returned once the park gave them water, open sand, quiet banks and time.', 'Sixteen species are counted every year. Their numbers decide which beaches close, which paths open and when.'], { label: 'They came back on their own' })}
+${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, natterjacks and terns were rare or gone when the park began. ==None was reintroduced.== They returned once the park gave them water, open sand, quiet banks and time.', 'Sixteen species are counted every year. **Their numbers decide which beaches close, which paths open and when.**'], { label: 'They came back on their own' })}
 <section class="sec wl" id="species" data-chapter="Sixteen species">
   <div class="wrap">
     <div class="sec-head">${split('Sixteen species, counted every <em>year</em>', 'h2', 'h2')}</div>
@@ -461,7 +492,7 @@ ${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, nat
 ${dataPoint({ p: { l: 'Harbour seal pup on a bank', c: ['#D5DEDD', '#5B6B6B'] }, n: 823, t: 'seals counted on the banks in August 2026. In 1983 there were eleven.', shape: 'circle', lead: 'The seal <em>count</em>' })}
 ${quote({ q: 'You learn every pup by its markings. By February you are worried about them like they were your own.', by: 'Yanis Bourdon', role: 'Marine ranger' })}
 ${scatter([{ l: 'Avocet chick on a lagoon island', c: ['#E6ECEA', '#7E918C'] }, { l: 'Hare in the wet meadow', c: ['#E8E2D2', '#9A8762'] }, { l: 'Kittiwakes over the cap', c: ['#EDEFEA', '#8A9A9C'] }, { l: 'Natterjack at night', c: ['#E9E4CF', '#8C865C'] }], 'Closed beaches and quiet banks are not there to keep you out. They are why you can see a seal pup at 300 metres, or hear a bittern from the boardwalk.')}
-${closing('See them with a <em>warden</em>', b, { more: 'stories.html', moreLabel: 'Read the stories' })}
+${closing('See them with a <em>warden</em>', b, { more: 'stories.html', moreLabel: 'Read the stories', mq: { w: ['Seals', 'Spoonbills', 'Kittiwakes', 'Natterjacks', 'Little terns', 'Brent geese'], off: 7, dir: -1 } })}
 ${related(b, 'wildlife')}`;
   layout({ file: 'wildlife.html', title: `Wildlife | ${site.full}`, desc: 'Seals, spoonbills, kittiwakes, natterjack toads and the plants of the shore: the wildlife of Saintebrume National Park.', page: 'wildlife', body, active: 'wildlife' });
 }
@@ -483,7 +514,7 @@ ${intro(esc(a.short), a.body.map(esc), { label: 'About' })}
   </div>
 </section>
 ${lefty(where.map((w) => ({ p: { l: w.gallery[0], c: w.c }, k: w.kind, h: esc(w.name), t: esc(w.tagline), href: `../areas/${w.slug}.html`, cta: `Go to ${w.name}` })), { head: 'Where to <em>find</em> it', label: 'Where to find it' })}
-${closing('Watch from a <em>hide</em>, not the sand', b, { more: '../wildlife.html', moreLabel: 'All wildlife' })}
+${closing('Watch from a <em>hide</em>, not the sand', b, { more: '../wildlife.html', moreLabel: 'All wildlife', mq: { w: [a.name, a.group, 'Counted every year'], off: 3 } })}
 ${related(b, 'wildlife', rel.map((r) => ({ href: `${r.slug}.html`, n: r.group, t: r.name, s: '', c: r.c })))}`;
   layout({ file: `wildlife/${a.slug}.html`, title: `${a.name} | ${site.full}`, desc: a.short, page: 'animal', body, depth: 1, active: 'wildlife', chapterLabel: a.name });
 }
@@ -509,7 +540,7 @@ ${lefty([{ p: { l: feat.body.find((x) => x[0] === 'img')[1], c: feat.c }, k: `${
 </section>
 ${quote({ q: 'He said the bay was never the same twice, and that was why he never got bored of it.', by: 'Odile Vasseur', role: 'Shrimp fisher, Saintebrume-sur-Mer' })}
 ${band(stories.slice(1, 6).map((s) => ({ l: s.body.find((x) => x[0] === 'img')[1], c: s.c })))}
-${closing('Walk out with the <em>shrimp fishers</em>', b, { more: 'about.html', moreLabel: 'Meet the team' })}
+${closing('Walk out with the <em>shrimp fishers</em>', b, { more: 'about.html', moreLabel: 'Meet the team', mq: { w: ['Memories', 'Field reports', 'Interviews', 'Told by the people who were there'], off: 9 } })}
 ${related(b, 'stories')}`;
   layout({ file: 'stories.html', title: `Stories | ${site.full}`, desc: 'Memories, field reports and interviews from the people who work on the coast of Saintebrume National Park.', page: 'stories', body, active: 'stories' });
 }
@@ -537,7 +568,7 @@ ${chapterHead({ n: chap('stories').n, meta: `${s.kind}, ${s.read} min read`, tit
     <p class="art-by" data-r="up">Written by <b>${esc(s.author)}</b>, ${esc(s.role)}</p>
   </div>
 </section>
-${closing('Hear it from them, <em>out there</em>', b, { more: '../stories.html', moreLabel: 'All stories' })}
+${closing('Hear it from them, <em>out there</em>', b, { more: '../stories.html', moreLabel: 'All stories', mq: { w: [s.title, 'In their words'], off: 6, dir: -1 } })}
 ${related(b, 'stories', rel.map((r) => ({ href: `${r.slug}.html`, n: r.kind, t: r.title, s: '', c: r.c })))}`;
   layout({ file: `stories/${s.slug}.html`, title: `${s.title} | ${site.full}`, desc: s.excerpt, page: 'story', body, depth: 1, active: 'stories', chapterLabel: s.kind });
 }
@@ -570,6 +601,7 @@ ${quote(home.quote)}
     </form>
   </div>
 </section>
+${tmq(['Since 1983', 'Four villages', '9,400 hectares', 'One coast'], { off: 4, label: 'Since 1983, four villages, 9,400 hectares, one coast' })}
 ${related(b, 'about')}`;
   layout({ file: 'about.html', title: `About | ${site.full}`, desc: 'How Saintebrume National Park began, who looks after it, and how to volunteer.', page: 'about', body, active: 'about' });
 }
@@ -621,6 +653,7 @@ ${lefty(trails.map((t, i) => ({ p: { l: `${t.t}, waymarked path`, c: areas[[0, 1
     <p class="faq-addr" data-r="up">${site.address.map(esc).join(', ')}. ${esc(site.phone)}.</p>
   </div>
 </section>
+${tmq(['Free to walk', 'Open every day', 'Guided crossings', 'Hides and boardwalks'], { off: 8, dir: -1 })}
 ${related(b, 'visit')}`;
   layout({ file: 'visit.html', title: `Visit and tickets | ${site.full}`, desc: 'Opening times, trails, guided outings and tickets for Saintebrume National Park.', page: 'visit', body, active: 'visit' });
 }

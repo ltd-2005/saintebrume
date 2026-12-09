@@ -157,19 +157,50 @@ export function drift() {
   $$('.stat').forEach((s) => onView(s, () => s.classList.add('in')));
 }
 
-/* ---------- archive photos sliding sideways, faster when you scroll ---------- */
+/* ---------- marquees: archive photos and text strips, faster when you scroll ---------- */
 export function marquee() {
-  const t = $('[data-marquee]'); if (!t || env.reduce) return;
-  let x = 0, vis = false, slow = 1, half = t.scrollWidth / 2;
-  new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(t);
-  new ResizeObserver(() => { half = t.scrollWidth / 2; }).observe(t);
-  t.addEventListener('pointerenter', () => { slow = 0.25; });
-  t.addEventListener('pointerleave', () => { slow = 1; });
-  gsap.ticker.add((_t, dt) => {
-    if (!vis) return;
-    x -= (Math.min(dt, 50) * 0.045 + Math.abs(scrollState.v) * 0.35) * slow * (scrollState.dir || 1);
-    if (x < -half) x += half; if (x > 0) x -= half;
-    t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  if (env.reduce) return;
+  $$('[data-marquee]').forEach((t) => {
+    const dir = +(t.dataset.dir || 1);
+    const parts = t.dataset.tmq !== undefined ? 4 : 2;
+    let x = 0, vis = false, slow = 1, half = t.scrollWidth / parts;
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(t);
+    new ResizeObserver(() => { half = t.scrollWidth / parts; }).observe(t);
+    t.addEventListener('pointerenter', () => { slow = 0.3; });
+    t.addEventListener('pointerleave', () => { slow = 1; });
+    if (dir < 0) x = -half;
+    gsap.ticker.add((_t, dt) => {
+      if (!vis) return;
+      x -= (Math.min(dt, 50) * 0.045 + Math.abs(scrollState.v) * 0.35) * slow * (scrollState.dir || 1) * dir;
+      if (half > 0) x = (((x % half) + half) % half) - half;
+      t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    });
+  });
+  // words near the pointer swell to a heavier weight and take the accent colour, then ease back
+  if (!env.fine) return;
+  $$('[data-tmq]').forEach((t) => {
+    const ws = $$('.tw', t); const k = ws.map(() => 0);
+    let px = -1e4, py = -1e4, on = false, idle = 0;
+    t.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; on = true; idle = 0; });
+    t.addEventListener('pointerleave', () => { on = false; });
+    gsap.ticker.add(() => {
+      if (!on && idle > 90) return;
+      idle++;
+      ws.forEach((w, i) => {
+        let target = 0;
+        if (on) {
+          const r = w.getBoundingClientRect();
+          if (r.right > -50 && r.left < innerWidth + 50) {
+            const d = Math.hypot(px - (r.left + r.width / 2), (py - (r.top + r.height / 2)) * 1.6);
+            target = Math.max(0, 1 - d / 320);
+          }
+        }
+        if (k[i] === target) return;
+        const nk = k[i] + (target - k[i]) * 0.12;
+        k[i] = Math.abs(nk - target) < 0.003 ? target : nk;
+        w.style.setProperty('--k', k[i].toFixed(3));
+      });
+    });
   });
 }
 
@@ -217,7 +248,7 @@ export function accordions() {
       $('.acc-b', it)!.addEventListener('click', () => {
         const willOpen = !it.classList.contains('is-open');
         items.forEach((x) => { const on = x === it && willOpen; x.classList.toggle('is-open', on); $('.acc-b', x)!.setAttribute('aria-expanded', String(on)); });
-        setTimeout(() => ScrollTrigger.refresh(), 850);
+        setTimeout(() => ScrollTrigger.refresh(), 380);
       });
     });
   });
@@ -262,7 +293,7 @@ export function tickets() {
       const open = !t.classList.contains('is-open');
       tix.forEach((x) => { const on = x === t && open; x.classList.toggle('is-open', on); $('.tk-head', x)!.setAttribute('aria-expanded', String(on)); });
       if (open) { const s = $('[data-shape]', t); if (s && !s.classList.contains('is-drawn')) setTimeout(() => s.classList.add('is-drawn'), 300); }
-      setTimeout(() => ScrollTrigger.refresh(), 900);
+      setTimeout(() => ScrollTrigger.refresh(), 400);
     });
     $$<HTMLButtonElement>('.step button', t).forEach((b) => b.addEventListener('click', () => {
       const q = qty.get(t.dataset.id!)!; const k = b.dataset.k as 'a' | 'c';
@@ -296,4 +327,13 @@ export function forms() {
 /* ---------- months strip ---------- */
 export function months() {
   $$('.cal').forEach((c) => { $$('li', c).forEach((li, i) => li.style.setProperty('--i', String(i))); onView(c, () => c.classList.add('in')); });
+}
+
+// Dark chapter: while a [data-deep] zone fills the middle of the screen the whole page eases into the dark palette.
+export function deepZones() {
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLElement>('[data-deep]').forEach((z) => ScrollTrigger.create({
+    trigger: z, start: 'top 55%', end: 'bottom 45%',
+    onToggle: (t) => root.classList.toggle('is-deep', t.isActive),
+  }));
 }
