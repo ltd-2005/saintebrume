@@ -5,8 +5,10 @@ import { initNav, initScroll, initTheme, initTransitions, introVeil } from './co
 import { counters, lightText, reveals, splitHeadings } from './reveal';
 import { cursorTag, depth, magnetic, previewList, rollLabels, tilt } from './pointer';
 import * as S from './sections';
+import { loadAhead, watchPhotos } from './photos';
 
 async function boot() {
+  watchPhotos();
   initScroll();
   initTheme();
   rollLabels();
@@ -26,6 +28,7 @@ async function boot() {
   ScrollTrigger.refresh();
   await introVeil();
   heroIntro?.();
+  loadAhead();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
@@ -33,4 +36,5 @@ boot().catch((err) => {
   console.error(err);
   document.documentElement.classList.add('ready', 'failsafe');
   gsap.set('#veil', { display: 'none' });
+  loadAhead();
 });

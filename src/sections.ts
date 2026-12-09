@@ -50,9 +50,11 @@ export function trails() {
   $$('[data-trail]').forEach((sec) => {
     const imgs = $$('.trail-i', sec); if (!imgs.length) return;
     let k = 0, z = 1, lx = -999, ly = -999;
+    let sizes = imgs.map((el) => [el.offsetWidth, el.offsetHeight]);
+    new ResizeObserver(() => { sizes = imgs.map((el) => [el.offsetWidth, el.offsetHeight]); }).observe(sec);
     const spawn = (x: number, y: number, vx = 0) => {
-      const el = imgs[k % imgs.length]; k++;
-      const w = el.offsetWidth, hgt = el.offsetHeight;
+      const i = k % imgs.length, el = imgs[i]; k++;
+      const [w, hgt] = sizes[i];
       gsap.killTweensOf(el);
       gsap.set(el, { x: x - w / 2, y: y - hgt / 2, zIndex: z++, opacity: 1, scale: 0.35, rotate: gsap.utils.clamp(-14, 14, vx * 0.4) + gsap.utils.random(-5, 5) });
       gsap.timeline()
@@ -158,16 +160,16 @@ export function drift() {
 /* ---------- archive photos sliding sideways, faster when you scroll ---------- */
 export function marquee() {
   const t = $('[data-marquee]'); if (!t || env.reduce) return;
-  let x = 0, vis = false, slow = 1;
+  let x = 0, vis = false, slow = 1, half = t.scrollWidth / 2;
   new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(t);
+  new ResizeObserver(() => { half = t.scrollWidth / 2; }).observe(t);
   t.addEventListener('pointerenter', () => { slow = 0.25; });
   t.addEventListener('pointerleave', () => { slow = 1; });
   gsap.ticker.add((_t, dt) => {
     if (!vis) return;
-    const half = t.scrollWidth / 2;
-    x -= (0.045 * dt + Math.abs(scrollState.v) * 0.35) * slow * (scrollState.dir || 1);
+    x -= (Math.min(dt, 50) * 0.045 + Math.abs(scrollState.v) * 0.35) * slow * (scrollState.dir || 1);
     if (x < -half) x += half; if (x > 0) x -= half;
-    t.style.transform = `translate3d(${x}px,0,0)`;
+    t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
   });
 }
 

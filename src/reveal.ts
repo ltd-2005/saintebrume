@@ -38,7 +38,7 @@ export function reveals() {
   }, { rootMargin: '0px 0px -8% 0px' });
   ups.forEach((e) => io.observe(e));
   clips.forEach((el) => {
-    const img = el.querySelector('.ph-img, svg') || el;
+    const img = el.querySelector('.ph-img, svg:not(.ph-i)') || el;
     gsap.set(el, { clipPath: 'inset(100% 0% 0% 0%)' }); el.classList.add('in');
     onView(el, () => {
       gsap.timeline()
@@ -75,12 +75,14 @@ export function lightText() {
       trigger: el, start: 'top 78%', end: 'bottom 42%', scrub: true,
       onUpdate(s) {
         const n = Math.round(s.progress * ws.length);
-        if (n === lastN) return; lastN = n;
-        ws.forEach((w, i) => {
-          const on = i < n;
+        if (n === lastN) return;
+        const from = Math.max(0, Math.min(n, lastN)), to = lastN < 0 ? ws.length : Math.max(n, lastN);
+        lastN = n;
+        for (let i = from; i < to; i++) {
+          const w = ws[i], on = i < n;
           if (w.classList.contains('pic')) w.classList.toggle('lit', on);
           else w.style.opacity = on ? '1' : '';
-        });
+        }
       },
     });
   });

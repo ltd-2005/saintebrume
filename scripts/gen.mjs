@@ -4,7 +4,7 @@
 // giant serif title with photos layered in front of and behind it, pointer image trails,
 // big survey numbers, cinematic scroll images, alternating "lefty-righty" rows,
 // photos cut into soft shapes with a drawn outline, parallax bands and related-chapter cards.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, areas, animals, groups, stories, people, timeline, seasons, trails, tickets, faqs, months, survey, chapters, home } from '../src/data.mjs';
@@ -18,11 +18,32 @@ const chap = (k) => chapters.find((c) => c.key === k);
 
 // Tinted placeholder that stands in for a photo until the real one arrives.
 // The caption names the shot; it doubles as the key for the image list.
-function ph(label, c, { r = '4/5', cls = '', tag = 'figure', inner = '', attrs = '' } = {}) {
-  return `<${tag} class="pic ${cls}" style="--a:${c[0]};--b:${c[1]};--r:${r}" ${attrs}><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">${esc(label)}</span>${inner}</${tag}>`;
+// When tools/make-photos.py has built a photo for the caption's slot, the placeholder carries it:
+// AVIF + WebP at several widths, painted over a tint and a tiny blurred preview so nothing pops in.
+const slotOf = (label) => label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const photoDir = join(root, 'public/photos');
+const photos = existsSync(join(photoDir, 'photos.json')) ? JSON.parse(readFileSync(join(photoDir, 'photos.json'), 'utf8')) : {};
+const slots = new Map(); // slot -> caption, written to PHOTOS.md so the photo list stays in step with the site
+function photo(label, sizes) {
+  const slot = slotOf(label); slots.set(slot, label);
+  const m = photos[slot]; if (!m) return null;
+  const set = (ext) => m.widths.map((w) => `photos/${m.file}-${w}.${ext} ${w}w`).join(', ');
+  const big = m.widths[m.widths.length - 1];
+  return {
+    style: `;--tint:${m.color};--blur:url(${m.blur})`,
+    html: `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img class="ph-photo" src="photos/${m.file}-${m.widths[0]}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${big}" height="${Math.round(big / m.ratio)}" alt="" loading="lazy" decoding="async"></picture>`,
+  };
+}
+// sizes: lazy photos are re-measured before they load (src/photos.ts); first-screen ones use this as written
+function ph(label, c, { r = '4/5', cls = '', tag = 'figure', inner = '', attrs = '', sizes = '(min-width: 1024px) 50vw, 100vw' } = {}) {
+  const f = photo(label, sizes);
+  return `<${tag} class="pic ${cls}${f ? ' has-photo' : ''}" style="--a:${c[0]};--b:${c[1]};--r:${r}${f ? f.style : ''}" ${attrs}><span class="ph-img" aria-hidden="true">${f ? f.html : ''}</span><span class="ph-cap">${esc(label)}</span>${inner}</${tag}>`;
 }
 const php = (p, o = {}) => ph(p.l, p.c, o);
-const icon = (n) => `<i class="ph-i ph ph-${n}" aria-hidden="true"></i>`;
+// Icons are inlined as SVG (Phosphor regular paths) instead of loading the 147 KB Phosphor icon font.
+const iconPaths = {};
+const iconPath = (n) => (iconPaths[n] ??= readFileSync(join(root, 'node_modules/@phosphor-icons/core/assets/regular', `${n}.svg`), 'utf8').match(/<path d="([^"]+)"/)[1]);
+const icon = (n, cls = '') => `<svg class="ph-i ph-${n} ${cls}" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="${iconPath(n)}"/></svg>`;
 const btn = (href, label, { solid = false, ic = 'arrow-up-right', cls = '' } = {}) =>
   `<a class="btn mag ${solid ? 'btn--solid' : ''} ${cls}" href="${href}"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="${esc(label)}">${esc(label)}</span>${ic ? icon(ic) : ''}</a>`;
 const split = (txt, tag = 'h2', cls = 'h2', id = '') => `<${tag} class="${cls}" ${id ? `id="${id}"` : ''} data-split>${txt}</${tag}>`;
@@ -38,9 +59,9 @@ const SHAPES = {
 };
 const shapeOrder = ['arch', 'leaf', 'pebble', 'seed', 'circle'];
 const shapeDefs = `<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${Object.entries(SHAPES).map(([k, d]) => `<clipPath id="s-${k}" clipPathUnits="objectBoundingBox"><path d="${d}"/></clipPath>`).join('')}</defs></svg>`;
-function shaped(p, shape = 'arch', { r = '4/5', cls = '', line = true } = {}) {
+function shaped(p, shape = 'arch', { r = '4/5', cls = '', line = true, sizes } = {}) {
   return `<figure class="shp shp--${shape} ${cls}" style="--r:${r}" data-shape>
-    <div class="shp-clip" style="clip-path:url(#s-${shape})">${php(p, { r: 'auto', tag: 'div', cls: 'shp-pic' })}</div>
+    <div class="shp-clip" style="clip-path:url(#s-${shape})">${php(p, { r: 'auto', tag: 'div', cls: 'shp-pic', ...(sizes && { sizes }) })}</div>
     ${line ? `<svg class="shp-line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${SHAPES[shape]}" pathLength="1" vector-effect="non-scaling-stroke"/></svg>` : ''}
     <figcaption class="sr">${esc(p.l)}</figcaption>
   </figure>`;
@@ -72,6 +93,8 @@ function layout({ file, title, desc, page, body, depth = 0, active = '', chapter
   (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
   setTimeout(function(){if(!d.classList.contains('ready'))d.classList.add('ready','failsafe')},4000)})();
 </script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2">
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body data-page="${page}">
@@ -86,7 +109,7 @@ ${shapeDefs}
   </a>
   <p class="nav-here">${cur ? `<span>${cur.n}</span> ${esc(chapterLabel || cur.short)}` : ''}</p>
   <div class="nav-r">
-    <button class="icon-btn mag" id="themeBtn" type="button" aria-label="Switch theme">${icon('moon')}</button>
+    <button class="icon-btn mag" id="themeBtn" type="button" aria-label="Switch theme">${icon('moon', 'i-moon')}${icon('sun', 'i-sun')}</button>
     ${btn(b + 'visit.html#tickets', ticketLabel, { solid: true, ic: 'ticket', cls: 'nav-cta' })}
     <button class="menu-btn mag" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open chapters"><span class="menu-l" data-roll="Chapters">Chapters</span><span class="menu-i" aria-hidden="true"><i></i><i></i></span></button>
   </div>
@@ -127,7 +150,19 @@ ${body}
 `;
   const out = join(root, file);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, html);
+  writeFileSync(out, firstScreen(html, b));
+}
+
+// Photo paths are written from the site root; sub-pages get their "../" prefix here. Photos in the
+// first section are on screen at load, so they load at once (the first one at high priority); the rest
+// stay lazy and src/photos.ts fetches them ahead of the scroll.
+function firstScreen(html, b) {
+  html = html.replace(/(src|srcset)="(photos\/[^"]+)"/g, (_m, a, v) => `${a}="${v.split(', ').map((x) => b + x).join(', ')}"`);
+  const i = html.indexOf('id="top"'); if (i < 0) return html;
+  const j = html.indexOf('</section>', i);
+  let n = 0;
+  const top = html.slice(i, j).replace(/ loading="lazy"/g, () => (n++ ? ' loading="eager"' : ' loading="eager" fetchpriority="high"'));
+  return html.slice(0, i) + top + html.slice(j);
 }
 
 /* ---------- report blocks (shared by every chapter) ---------- */
@@ -140,7 +175,7 @@ function chapterHead({ n, title, sub = survey.line, p, meta = '', id = 'top' }) 
     ${split(title, 'h1', 'h1 chead-t')}
     <p class="chead-sub" data-r="up">${esc(sub)}</p>
   </div>
-  <div class="chead-ph" data-open>${php(p, { r: 'auto', tag: 'div' })}</div>
+  <div class="chead-ph" data-open>${php(p, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>
 </section>`;
 }
 
@@ -272,10 +307,10 @@ function trailSection({ h, ps = [], imgs, round = false, id = '', label = '', cl
 function homePage() {
   const b = '';
   const words = ['Where', 'the', '<em>wild</em>', 'coast', 'comes', 'back'];
-  const front = home.heroFront.map((p, i) => `<div class="hf hf-${i}"><div class="hf-d" data-depth="${[0.05, 0.08, 0.04, 0.09, 0.06, 0.1, 0.05][i]}">${shaped(p, ['circle', 'arch', 'pebble', 'circle', 'leaf', 'seed', 'circle'][i], { r: ['1/1', '3/4', '4/5', '1/1', '4/5', '3/4', '1/1'][i], line: false })}</div></div>`).join('');
+  const front = home.heroFront.map((p, i) => `<div class="hf hf-${i}"><div class="hf-d" data-depth="${[0.05, 0.08, 0.04, 0.09, 0.06, 0.1, 0.05][i]}">${shaped(p, ['circle', 'arch', 'pebble', 'circle', 'leaf', 'seed', 'circle'][i], { r: ['1/1', '3/4', '4/5', '1/1', '4/5', '3/4', '1/1'][i], line: false, sizes: '250px' })}</div></div>`).join('');
   const body = `
 <section class="hero" id="top" data-chapter="Where the wild coast comes back" data-nav="dark">
-  <div class="hero-bg" aria-hidden="true">${home.heroBack.map((p, i) => `<div class="hb ${i === 0 ? 'is-on' : ''}">${php(p, { r: 'auto', tag: 'div' })}</div>`).join('')}<div class="hero-scrim"></div></div>
+  <div class="hero-bg" aria-hidden="true">${home.heroBack.map((p, i) => `<div class="hb ${i === 0 ? 'is-on' : ''}">${php(p, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>`).join('')}<div class="hero-scrim"></div></div>
   <div class="hero-stage">
     <h1 class="hero-t" aria-label="Where the wild coast comes back">${words.map((w, i) => `<span class="hw hw-${i}" aria-hidden="true"><span class="hw-in">${w}</span></span>`).join(' ')}</h1>
     <div class="hero-front" aria-hidden="true">${front}</div>
@@ -597,3 +632,8 @@ wildlifeIndex(); animals.forEach(animalPage);
 storiesIndex(); stories.forEach(storyPage);
 about(); visit();
 console.log(`Generated ${4 + 1 + 1 + areas.length + animals.length + stories.length} pages`);
+
+// The photo list: one row per slot. Name each original after its slot (e.g. grey-seal-pup.jpg) and run
+// `python3 tools/make-photos.py <folder>`; see README.
+const rows = [...slots].sort((a, b) => a[0].localeCompare(b[0])).map(([slot, label]) => `| ${photos[slot] ? 'yes' : ''} | \`${slot}\` | ${label} |`);
+writeFileSync(join(root, 'PHOTOS.md'), `# Photo slots\n\nGenerated by \`npm run gen\`. ${Object.keys(photos).filter((k) => slots.has(k)).length} of ${slots.size} slots have a photo.\n\n| Built | Slot (file name) | Caption |\n| --- | --- | --- |\n${rows.join('\n')}\n`);
