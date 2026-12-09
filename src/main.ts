@@ -6,6 +6,7 @@ import { counters, lightText, reveals, splitHeadings } from './reveal';
 import { cursorTag, depth, magnetic, previewList, rollLabels, tilt } from './pointer';
 import * as S from './sections';
 import { loadAhead, watchPhotos } from './photos';
+import { notePages } from './fieldnotes';
 
 async function boot() {
   watchPhotos();
@@ -19,7 +20,7 @@ async function boot() {
   lightText();
   reveals();
   counters();
-  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); S.chapterIndex(); S.menuPreview();
+  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); notePages(); S.chapterIndex(); S.menuPreview();
   S.share(); S.accordions(); S.filters(); S.tickets(); S.forms(); S.months();
   magnetic(); tilt(); depth(); previewList(); cursorTag();
   initNav();

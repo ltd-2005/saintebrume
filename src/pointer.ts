@@ -153,7 +153,7 @@ export function cursorTag() {
   const xTo = gsap.quickTo(tag, 'x', { duration: 0.45, ease: 'power3.out' });
   const yTo = gsap.quickTo(tag, 'y', { duration: 0.45, ease: 'power3.out' });
   window.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
-  const map: [string, string][] = [['.rcard', 'Read'], ['.acard', 'Meet'], ['.sum-i', 'View'], ['.band-i', 'View']];
+  const map: [string, string][] = [['.rcard', 'Read'], ['.acard', 'Meet'], ['.sum-i', 'View'], ['.ab-i', 'Open'], ['.nidx-i', 'Read'], ['.band-i', 'View']];
   map.forEach(([sel, label]) => $$(sel).forEach((el) => {
     el.addEventListener('pointerenter', () => { span.textContent = label; tag.classList.add('is-on'); });
     el.addEventListener('pointerleave', () => tag.classList.remove('is-on'));
