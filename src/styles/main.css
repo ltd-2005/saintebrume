@@ -95,6 +95,16 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
+/* native scrollbar hidden everywhere (it vanished whenever scrolling paused and shifted the page); see .sbar */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.sbar { position: fixed; z-index: 97; top: 6px; bottom: 6px; right: 3px; width: 12px; cursor: pointer; }
+.sbar-th { position: absolute; top: 0; right: 2px; width: 5px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 34%, transparent); transition: width .3s var(--settle), background .3s var(--quiet); will-change: transform; cursor: grab; }
+.sbar:hover .sbar-th, .sbar.is-drag .sbar-th { width: 8px; background: color-mix(in srgb, var(--fg) 58%, transparent); }
+.sbar.is-drag .sbar-th { cursor: grabbing; }
+.sbar.is-none { display: none; }
+.sbar--touch { pointer-events: none; width: 6px; }
+.sbar--touch .sbar-th { width: 3px; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font: 400 17.5px/1.62 var(--f-b); overflow-x: clip;
