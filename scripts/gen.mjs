@@ -132,7 +132,7 @@ ${body}
 
 /* ---------- report blocks (shared by every chapter) ---------- */
 
-// Chapter title block: number, serif title with one italic word, report line, then a wide photo that opens up on scroll.
+// Chapter title block: number, serif title with one bold word, report line, then a wide photo that opens up on scroll.
 function chapterHead({ n, title, sub = survey.line, p, meta = '', id = 'top' }) {
   return `<section class="chead" id="${id}" data-chapter="${esc(title.replace(/<[^>]+>/g, ''))}">
   <div class="wrap chead-in">
