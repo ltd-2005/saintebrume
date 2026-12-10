@@ -54,7 +54,7 @@ const iconPath = (n) => (iconPaths[n] ??= readFileSync(join(root, 'node_modules/
 const icon = (n, cls = '') => `<svg class="ph-i ph-${n} ${cls}" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="${iconPath(n)}"/></svg>`;
 const btn = (href, label, { solid = false, ic = 'arrow-up-right', cls = '' } = {}) =>
   `<a class="btn mag ${solid ? 'btn--solid' : ''} ${cls}" href="${href}"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="${esc(label)}">${esc(label)}</span>${ic ? icon(ic) : ''}</a>`;
-const split = (txt, tag = 'h2', cls = 'h2', id = '') => `<${tag} class="${cls}" ${id ? `id="${id}"` : ''} data-split>${txt}</${tag}>`;
+const split = (txt, tag = 'h2', cls = 'h2', id = '', extra = '') => `<${tag} class="${cls}" ${id ? `id="${id}"` : ''} data-split ${extra}>${txt}</${tag}>`;
 const ticketLabel = 'Book tickets';
 // A strip of waves that repeats seamlessly: n whole waves across w, crest height a, sitting at y0. Filled to the bottom.
 const wavePath = (w, h, n, a, y0) => {
@@ -127,6 +127,7 @@ ${shapeDefs}
   </a>
   <p class="nav-here">${cur ? `<span>${cur.n}</span> ${esc(chapterLabel || cur.short)}` : ''}</p>
   <div class="nav-r">
+    <button class="icon-btn mag" id="soundBtn" type="button" aria-pressed="false" aria-label="Play the sound of the bay">${icon('speaker-slash', 'i-off')}${icon('speaker-high', 'i-on')}</button>
     <button class="icon-btn mag" id="themeBtn" type="button" aria-label="Switch theme">${icon('moon', 'i-moon')}${icon('sun', 'i-sun')}</button>
     ${btn(b + 'visit.html#tickets', ticketLabel, { solid: true, ic: 'ticket', cls: 'nav-cta' })}
     <button class="menu-btn mag" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open chapters"><span class="menu-l" data-roll="Chapters">Chapters</span><span class="menu-i" aria-hidden="true"><i></i><i></i></span></button>
@@ -213,7 +214,7 @@ function chapterHead({ n, title, sub = survey.line, p, meta = '', id = 'top' }) 
   return `<section class="chead" id="${id}" data-chapter="${esc(title.replace(/<[^>]+>/g, ''))}">
   <div class="wrap chead-in">
     <p class="chead-n" data-r="up"><span>${n}</span>${meta ? `<span>${meta}</span>` : ''}</p>
-    ${split(title, 'h1', 'h1 chead-t')}
+    ${split(title, 'h1', 'h1 chead-t', '', 'data-kin="240"')}
     <p class="chead-sub" data-r="up">${esc(sub)}</p>
   </div>
   <div class="chead-ph" data-open>${php(p, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>
@@ -380,7 +381,7 @@ function homePage() {
 <section class="hero" id="top" data-chapter="Where the wild coast comes back" data-nav="dark">
   <div class="hero-bg" aria-hidden="true">${home.heroBack.map((p, i) => `<div class="hb ${i === 0 ? 'is-on' : ''}">${php(p, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>`).join('')}<div class="hero-scrim"></div></div>
   <div class="hero-stage">
-    <h1 class="hero-t" aria-label="Where the wild coast comes back">${words.map((w, i) => `<span class="hw hw-${i}" aria-hidden="true"><span class="hw-in">${w}</span></span>`).join(' ')}</h1>
+    <h1 class="hero-t" data-kin="300" aria-label="Where the wild coast comes back">${words.map((w, i) => `<span class="hw hw-${i}" aria-hidden="true"><span class="hw-in">${w}</span></span>`).join(' ')}</h1>
     <div class="hero-front" aria-hidden="true">${front}</div>
   </div>
   <div class="hero-foot wrap">
@@ -752,7 +753,7 @@ function notePage(n, i) {
   <div class="nhero-scrim" aria-hidden="true"></div>
   <div class="wrap nhero-in">
     <p class="nhero-k" data-r="up"><span>${esc(n.kind)}</span><span>${esc(n.where)}</span><span>${esc(n.when)}</span></p>
-    ${split(n.title, 'h1', 'h1 nhero-t')}
+    ${split(n.title, 'h1', 'h1 nhero-t', '', 'data-kin="240"')}
   </div>
 </section>
 <section class="sec nlead" data-chapter="The story">

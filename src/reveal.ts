@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export function splitHeadings() {
   $$('[data-split]').forEach((el) => {
-    const hasWind = !!el.querySelector('[data-wind]');
+    const hasWind = !!el.querySelector('[data-wind]') || el.hasAttribute('data-kin'); // kinetic headings need their letters
     const inHero = !!el.closest('.chead');
     SplitText.create(el, {
       type: hasWind ? 'lines,words,chars' : 'lines', mask: 'lines', linesClass: 'ln', wordsClass: 'wd', charsClass: 'ch', aria: 'auto', autoSplit: true,
