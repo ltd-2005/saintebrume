@@ -12,17 +12,18 @@ export function scrollbar() {
   const th = bar.firstElementChild as HTMLElement;
   if (!env.fine) bar.classList.add('sbar--touch');
 
-  let h = 0, max = 0, last = -1, lastH = -1;
+  let h = 0, max = 0, last = -1, lastH = -1, track = 0; // track height is cached: reading clientHeight in the ticker forced a layout every frame
   const measure = () => {
     max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    const track = bar.clientHeight;
+    track = bar.clientHeight;
     h = Math.max(40, track * (innerHeight / (innerHeight + max)));
   };
   measure();
   new ResizeObserver(measure).observe(document.body);
+  new ResizeObserver(measure).observe(bar);
   addEventListener('resize', measure);
   gsap.ticker.add(() => {
-    const y = max ? (scrollY / max) * (bar.clientHeight - h) : 0;
+    const y = max ? (scrollY / max) * (track - h) : 0;
     if (Math.abs(y - last) < 0.1 && h === lastH) return;
     last = y; lastH = h;
     th.style.height = `${h}px`;
