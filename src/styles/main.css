@@ -123,6 +123,8 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
 :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::before { height: calc(var(--grass) * .8); opacity: .16; -webkit-mask: url('../tx/grass-back.svg') 0 100% / auto 100% repeat-x; mask: url('../tx/grass-back.svg') 0 100% / auto 100% repeat-x; animation-duration: 9s; animation-delay: -3s; }
 :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after { height: var(--grass); opacity: .26; -webkit-mask: url('../tx/grass-front.svg') 37% 100% / auto 100% repeat-x; mask: url('../tx/grass-front.svg') 37% 100% / auto 100% repeat-x; }
 :root.is-deep :is(.closing)::after, :root[data-theme="dark"] :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after { opacity: .34; }
+/* the grass stands on the next section's divider line: no gap between them */
+:is(#wildlife.prog, .closing, .vol, .seasons, .wl) + * { margin-top: 0; }
 @keyframes sway { from { transform: skewX(-2.4deg); } to { transform: skewX(2.6deg) scaleY(.97); } }
 @media (prefers-reduced-motion: reduce) { :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::before, :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after { animation: none; } }
 
