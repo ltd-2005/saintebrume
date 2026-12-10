@@ -41,6 +41,12 @@ Every photo slot is a tinted placeholder whose caption names the shot. The site 
 2. Run `python3 tools/make-photos.py <folder>` (needs `pip install pillow numpy`). It writes AVIF + WebP at up to four widths to `public/photos/`, choosing each file's quality by SSIM (>= 0.96 against the original), plus `photos.json` with the colour and a tiny blurred preview.
 3. Run `npm run build`. Slots with a photo switch over by themselves; the rest stay placeholders.
 
+Photos 81 to 85 are backgrounds, not slots. 81-84 are textures: until they exist, plain sections get drawn textures (sand ripples, map contour lines, a gingham picnic cloth, a linen weave and a swaying band of marram grass), made as seamless SVG tiles by `node tools/make-textures.mjs` into `src/tx/` and used as CSS masks so they follow the theme colours. Once a texture photo is built it replaces its drawing everywhere. 85 is the footer picture, which goes under the animated sea, mist and lettering.
+
+## Footer
+
+The footer is a scene of the bay at dusk (`src/footer.ts`): a moving sea, birds, mist and a sun glint; "Sainte" set in the sky and "brume" sinking into the water with a rippling reflection; pins on the cliff and the Maison du Parc carry the address. It is revealed by a rising tide: its top edge is a moving wave line that climbs the page while the scene slides up from underneath. Letters arrive heavy and settle light, and swell again near the pointer. With reduced motion everything is still.
+
 On the page, photos in the first section load at once (the first at high priority); every other photo loads when it is within two screens, and after the page has loaded the rest follow in the background, nearest first, three at a time (`src/photos.ts`). Each fades in over its blurred preview once decoded. Save-Data and 2G connections only load near-screen photos. Replacing an original gives the files a new name, so nobody sees a stale cached copy. The chapter-menu and story-list hover previews stay tinted for now.
 
 ## Deploy to GitHub Pages
@@ -53,6 +59,6 @@ The build uses relative paths, so it works at `username.github.io/repo-name/` wi
 
 ## Stack
 
-Vite, TypeScript, GSAP (ScrollTrigger, SplitText, Flip) and Lenis for smooth scrolling. Fonts are self-hosted: Newsreader (display serif, bold for emphasis, no italics), Figtree (body) and Spline Sans Mono (small labels). The layout follows the chaptered report style of opportunity.waltonfamilyfoundation.org. Icons are Phosphor, inlined as SVG at build time (no icon font).
+Vite, TypeScript, GSAP (ScrollTrigger, SplitText, Flip) and Lenis for smooth scrolling. Fonts are self-hosted: Newsreader (display serif, bold for emphasis, no italics) and Figtree (body and labels), nothing else. The layout follows the chaptered report style of opportunity.waltonfamilyfoundation.org. Icons are Phosphor, inlined as SVG at build time (no icon font).
 
 Motion respects "reduce motion": every effect has a still version, and the page stays readable without JavaScript.

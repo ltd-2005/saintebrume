@@ -8,6 +8,7 @@ import * as S from './sections';
 import { loadAhead, watchPhotos } from './photos';
 import { notePages } from './fieldnotes';
 import { scrollbar } from './scrollbar';
+import { footer } from './footer';
 
 async function boot() {
   watchPhotos();
@@ -23,6 +24,7 @@ async function boot() {
   reveals();
   counters();
   S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); notePages(); S.chapterIndex(); S.menuPreview();
+  footer();
   S.share(); S.accordions(); S.filters(); S.tickets(); S.forms(); S.months();
   magnetic(); tilt(); depth(); previewList(); cursorTag();
   initNav();

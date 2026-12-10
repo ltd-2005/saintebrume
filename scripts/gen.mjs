@@ -29,6 +29,8 @@ const photoDir = join(root, 'public/photos');
 const photos = existsSync(join(photoDir, 'photos.json')) ? JSON.parse(readFileSync(join(photoDir, 'photos.json'), 'utf8')) : {};
 const slots = new Map(); // slot -> caption, written to PHOTOS.md so the photo list stays in step with the site
 // 80 photos fill all the slots: src/photo-map.mjs says which photo each slot shows.
+// texture name in main.css -> photo key in photo-map.mjs
+const TEXTURES = [['ripple', 'texture-sand-ripples'], ['contour', 'texture-chalk-strata'], ['gingham', 'texture-picnic-cloth'], ['linen', 'texture-sailcloth']];
 const photoOf = Object.fromEntries(photoSets.flatMap((p) => p.slots.map((s) => [s, p.key])));
 function photo(label, sizes) {
   const slot = slotOf(label); slots.set(slot, label);
@@ -54,6 +56,13 @@ const btn = (href, label, { solid = false, ic = 'arrow-up-right', cls = '' } = {
   `<a class="btn mag ${solid ? 'btn--solid' : ''} ${cls}" href="${href}"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="${esc(label)}">${esc(label)}</span>${ic ? icon(ic) : ''}</a>`;
 const split = (txt, tag = 'h2', cls = 'h2', id = '') => `<${tag} class="${cls}" ${id ? `id="${id}"` : ''} data-split>${txt}</${tag}>`;
 const ticketLabel = 'Book tickets';
+// A strip of waves that repeats seamlessly: n whole waves across w, crest height a, sitting at y0. Filled to the bottom.
+const wavePath = (w, h, n, a, y0) => {
+  let d = `M0 ${h}L0 ${y0}`;
+  const p = w / n;
+  for (let i = 0; i < n; i++) { const x = i * p; d += `C${x + p * 0.25} ${y0 - a} ${x + p * 0.35} ${y0 - a} ${x + p * 0.5} ${y0 - a * 0.15}S${x + p * 0.8} ${y0 + a * 0.5} ${x + p} ${y0}`; }
+  return d + `L${w} ${h}Z`;
+};
 
 // Soft shapes the photos are cut into (objectBoundingBox units). Each photo gets a drawn outline of the same shape.
 const SHAPES = {
@@ -81,8 +90,11 @@ const shareBtn = (id) => `<button type="button" class="share" data-share="${id}"
 function layout({ file, title, desc, page, body, depth = 0, active = '', chapterLabel = '' }) {
   const b = depth ? '../' : '';
   const cur = chap(active);
+  // background texture photos (81-84), once built, replace the drawn textures: <html class="txp-ripple" style="--txp-ripple:url(...)">
+  const txp = TEXTURES.filter(([, key]) => photos[key]).map(([name, key]) => [name, `${b}photos/${photos[key].file}-${photos[key].widths.find((w) => w >= 1600) || photos[key].widths.at(-1)}.webp`]);
+  const footPic = ph('The bay at dusk from the dunes', ['#3E5F64', '#16292E'], { tag: 'div', cls: 'fs-photo', r: '16/9', sizes: '100vw' });
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${txp.length ? ` class="${txp.map(([n]) => `txp-${n}`).join(' ')}" data-txp="${txp.map(([n, u]) => `${n}=${u}`).join(' ')}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -96,7 +108,7 @@ function layout({ file, title, desc, page, body, depth = 0, active = '', chapter
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F2328'/%3E%3Cpath d='M5 20c4-1 7 1 11 0s8-3 11-1v4a13 13 0 0 1-22 0z' fill='%234C7A7C'/%3E%3Cpath d='M8 19 11 8h5l1 11z' fill='%23EDEFEA'/%3E%3Ccircle cx='23' cy='11' r='3' fill='%23D9466F'/%3E%3C/svg%3E">
 <script>
-  (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
+  (function(){var d=document.documentElement;d.classList.add('js');(d.dataset.txp||'').split(' ').forEach(function(t){var k=t.split('=');if(k[1])d.style.setProperty('--txp-'+k[0],'url("'+new URL(k[1],location.href).href+'")')});try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
   setTimeout(function(){if(!d.classList.contains('ready'))d.classList.add('ready','failsafe')},4000)})();
 </script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2">
@@ -138,16 +150,39 @@ ${shapeDefs}
 ${body}
 </main>
 
-<footer class="foot" id="foot" data-nav="dark">
-  <div class="wrap foot-in">
-    <p class="foot-big">${esc(site.full)}</p>
-    <div class="foot-grid">
-      <div><h3>Chapters</h3>${chapters.map((c) => `<a href="${b}${c.href}" class="foot-a"><span>${c.n}</span> <span data-roll="${esc(c.short)}">${esc(c.short)}</span></a>`).join('')}</div>
-      <div><h3>Visit</h3><p>${site.address.map(esc).join('<br>')}</p><p>Open every day, free to walk.</p></div>
-      <div><h3>Contact</h3><p>${esc(site.email)}<br>${esc(site.phone)}</p>${btn(b + 'visit.html#tickets', ticketLabel, { solid: true, ic: 'ticket', cls: 'btn--light' })}</div>
+<footer class="foot" id="foot" data-nav="dark" data-foot>
+ <div class="foot-in">
+ <div class="foot-scene">
+  <div class="foot-stage${footPic.includes('has-photo') ? ' has-photo' : ''}" aria-hidden="true">
+    <div class="fs-move">
+      <div class="fs-sky"><i class="fs-sun"></i></div>
+      <svg class="fs-land" viewBox="0 380 1600 168" preserveAspectRatio="none"><path class="fs-cliff" d="M0 548 L0 418 C60 412 120 404 190 400 C250 397 300 402 330 410 L338 436 L352 452 L356 490 L372 512 L386 548 Z"/><path class="fs-cliff-top" d="M0 418 C60 412 120 404 190 400 C250 397 300 402 330 410 L332 416 C300 409 250 404 190 407 C120 411 60 419 0 425 Z"/><path class="fs-dune" d="M470 548 C540 536 600 528 680 526 C730 525 760 520 800 518 C880 516 940 530 1010 532 C1100 534 1180 524 1260 528 C1350 532 1440 538 1600 536 L1600 548 Z"/><path class="fs-house" d="M728 524 l0 -15 l11 -9 l11 9 l0 15 Z"/></svg>
+      ${footPic}
+      <svg class="fs-wave fs-wave--back" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="${wavePath(2400, 60, 8, 10, 28)}"/></svg>
+      <div class="fs-glint">${Array.from({ length: 9 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
+      <div class="fs-birds">${[0, 1, 2, 3].map((i) => `<span class="fs-bird" style="--i:${i}"><svg viewBox="0 0 24 10"><path d="M0 7 Q6 0 12 7 Q18 0 24 7"/></svg></span>`).join('')}</div>
     </div>
-    <div class="foot-fine"><span>© 2026 ${esc(site.full)}. Saintebrume is a fictional park: all places, people and figures are invented.</span><span>${esc(site.coords)}</span></div>
   </div>
+  <div class="foot-words" aria-hidden="true">
+    <p class="fw fw-sainte">${[...'Sainte'].map((c) => `<span class="fl">${c}</span>`).join('')}<span class="fw-np"><b>National Park</b><br>on the Opal Coast</span></p>
+    <p class="fw fw-brume">${[...'brume'].map((c) => `<span class="fl">${c}</span>`).join('')}</p>
+  </div>
+  <div class="fs-mist" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fs-water" aria-hidden="true">
+    <svg class="fs-wave fs-wave--front" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="${wavePath(2400, 60, 6, 14, 30)}"/></svg>
+    <p class="fw fw-brume fw-reflect">brume</p>
+  </div>
+  <svg class="fs-defs" width="0" height="0" aria-hidden="true"><filter id="fsRipple" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="2.4s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
+  <div class="foot-pin foot-pin--cap"><i></i><p><b>Cap Blanc-Corbeau</b><span>${esc(site.coords)}</span></p></div>
+  <div class="foot-pin foot-pin--house"><i></i><p><b>${esc(site.address[0])}</b>${site.address.slice(1).map((l) => `<span>${esc(l)}</span>`).join('')}<span>Open every day, free to walk.</span></p></div>
+ </div>
+  <h2 class="sr-only">${esc(site.full)}</h2>
+  <nav class="foot-chap" aria-label="Chapters"><h3>Chapters</h3>${chapters.map((c) => `<a href="${b}${c.href}" class="foot-a"><span>${c.n}</span> <span data-roll="${esc(c.short)}">${esc(c.short)}</span></a>`).join('')}</nav>
+  <div class="foot-base">
+    <div class="foot-contact"><p class="foot-addr">${site.address.map(esc).join('<br>')}</p><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${esc(site.phone)}</p>${btn(b + 'visit.html#tickets', ticketLabel, { solid: true, ic: 'ticket', cls: 'btn--light' })}</div>
+    <div class="foot-fine"><span>© 2026 ${esc(site.full)}. Saintebrume is a fictional park: all places, people and figures are invented.</span><a href="#top" class="foot-up">Back to the top</a></div>
+  </div>
+ </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cursor-tag" id="cursorTag" aria-hidden="true"><span></span></div>
@@ -815,5 +850,5 @@ console.log(`Generated ${4 + 1 + 1 + areas.length + animals.length + stories.len
 // docs/image-prompts.md) and run `python3 tools/make-photos.py <folder>`; see README.
 const unmapped = [...slots.keys()].filter((s) => !photoOf[s]);
 if (unmapped.length) console.warn(`Slots with no photo in src/photo-map.mjs: ${unmapped.join(', ')}`);
-const rows = photoSets.map((p) => `| ${photos[p.key] ? 'yes' : ''} | ${p.n} | \`${p.n}-${p.key}.jpg\` | ${p.people ? 'yes' : ''} | ${p.slots.filter((s) => slots.has(s)).map((s) => slots.get(s)).join(', ')} |`);
-writeFileSync(join(root, 'PHOTOS.md'), `# Photos\n\nGenerated by \`npm run gen\`. The site uses ${photoSets.length} photos for its ${slots.size} photo slots (see \`src/photo-map.mjs\`); ${photoSets.filter((p) => photos[p.key]).length} of them are built. Prompts for each are in \`docs/image-prompts.md\`.\n\n| Built | # | File name | People | Slots it fills |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}\n`);
+const rows = photoSets.map((p) => `| ${photos[p.key] ? 'yes' : ''} | ${p.n} | \`${p.n}-${p.key}.jpg\` | ${p.people ? 'yes' : ''} | ${p.slots.filter((s) => slots.has(s)).map((s) => slots.get(s)).join(', ') || 'Background texture (replaces the drawn texture)'} |`);
+writeFileSync(join(root, 'PHOTOS.md'), `# Photos\n\nGenerated by \`npm run gen\`. The site uses ${photoSets.length} photos: ${photoSets.length - 4} for its ${slots.size} photo slots and 4 background textures (see \`src/photo-map.mjs\`); ${photoSets.filter((p) => photos[p.key]).length} of them are built. Prompts for each are in \`docs/image-prompts.md\`.\n\n| Built | # | File name | People | Slots it fills |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}\n`);
