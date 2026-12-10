@@ -1,4 +1,5 @@
 import './styles/main.css';
+import './styles/fx.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initNav, initScroll, initTheme, initTransitions, introVeil } from './core';
@@ -9,6 +10,10 @@ import { firstPhotosReady, loadAhead, watchPhotos } from './photos';
 import { notePages } from './fieldnotes';
 import { scrollbar } from './scrollbar';
 import { footer } from './footer';
+import { depthLayers } from './parallax';
+import { kinetic } from './kinetic';
+import { bayAudio } from './audio';
+import { printLens } from './print';
 
 async function boot() {
   watchPhotos();
@@ -25,6 +30,7 @@ async function boot() {
   counters();
   S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); notePages(); S.chapterIndex(); S.menuPreview();
   footer();
+  depthLayers(); kinetic(); bayAudio(); printLens();
   S.share(); S.accordions(); S.filters(); S.tickets(); S.forms(); S.months();
   magnetic(); tilt(); depth(); previewList(); cursorTag();
   initNav();
