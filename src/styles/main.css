@@ -197,8 +197,8 @@ main > .sec:last-child, main > section:last-child { padding-bottom: var(--sec); 
   font-weight: 600; font-size: 16px; white-space: nowrap; --btn-sh: #0F2328;
   transition: color .22s ease-out, border-color .22s ease-out, scale .2s var(--settle), transform .5s cubic-bezier(.34, 1.9, .64, 1), box-shadow .5s cubic-bezier(.34, 1.9, .64, 1);
 }
-/* hover: colour eases to rose quickly, the button pops up with a small bounce and leaves a solid shadow where it was */
-.btn:hover { transform: translateY(-5px); box-shadow: 0 5px 0 var(--btn-sh); }
+
+/* buttons stay still on hover: colour eases and the label rolls, nothing moves */
 .btn--light, .on-dark .btn, .foot .btn, .iscroll .btn { --btn-sh: #040B0D; }
 :root[data-theme="dark"] .btn { --btn-sh: #000; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { --btn-sh: #000; } }
@@ -207,12 +207,12 @@ main > .sec:last-child, main > section:last-child { padding-bottom: var(--sec); 
 #themeBtn .i-sun, #themeBtn.is-dark .i-moon { display: none; }
 #themeBtn.is-dark .i-sun { display: inline-block; }
 .btn .ph-i { font-size: 18px; transition: transform .5s var(--settle); }
-.btn:hover .ph-i { transform: rotate(-45deg); }
+
 .btn .ph-ticket, .btn:hover .ph-ticket { transform: none; }
 .btn-fill { position: absolute; z-index: -1; inset: -1px; background: var(--rose); opacity: 0; transition: opacity .22s ease-out; }
 .btn:hover .btn-fill { opacity: 1; }
 .btn:hover { color: #fff; border-color: var(--rose); }
-.btn:active { scale: .97; transform: translateY(-2px); box-shadow: 0 2px 0 var(--btn-sh); }
+
 .btn--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .btn--light { background: #F2F4EF; color: #0F2328; border-color: #F2F4EF; }
 .btn-t, [data-roll] { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
@@ -221,7 +221,7 @@ main > .sec:last-child, main > section:last-child { padding-bottom: var(--sec); 
 a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .icon-btn { width: 48px; height: 48px; border-radius: 99px; display: grid; place-items: center; border: 1px solid var(--line); font-size: 20px; transition: background .35s var(--quiet), scale .25s var(--settle), border-color .35s; }
 .icon-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-.icon-btn:active { scale: .94; }
+
 
 /* ---------- placeholders ---------- */
 .pic { position: relative; display: block; overflow: hidden; aspect-ratio: var(--r, 4/5); border-radius: var(--r-photo); background: var(--a); isolation: isolate; }
@@ -628,7 +628,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .rcard-t { transition: font-weight .5s var(--settle); font-size: clamp(26px, 2.2vw, 36px); line-height: 1.05; padding-inline: 8px; padding-right: 56px; }
 .rcard:hover .rcard-t { font-weight: 520; }
 .rcard-go { position: absolute; right: 20px; bottom: 22px; width: 44px; height: 44px; border-radius: 99px; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-size: 18px; transition: background .4s, rotate .6s var(--settle); }
-.rcard:hover .rcard-go { background: var(--rose); rotate: -45deg; }
+.rcard:hover .rcard-go { background: var(--rose); }
 
 /* ---------- chapter pages ---------- */
 .chead { padding-top: calc(var(--nav-h) + clamp(48px, 10vh, 120px)); }
@@ -700,7 +700,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 56px); }
 .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); font-weight: 500; font-size: 15px; transition: background .35s var(--quiet), color .35s var(--quiet), border-color .35s, scale .25s var(--settle); }
 .chip:hover { border-color: var(--fg); }
-.chip:active { scale: .96; }
+
 .chip.is-on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .wl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) var(--gut); }
 .acard { display: grid; gap: 6px; justify-items: center; text-align: center; }
