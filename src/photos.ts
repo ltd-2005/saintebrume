@@ -42,8 +42,24 @@ export function watchPhotos() {
   imgs.forEach((img) => { if (img.loading === 'lazy') measure(img); else img._ahead = settle(img); });
 }
 
+// Resolves when the first screen's photos are loaded and decoded, or after `cap` ms on a slow link.
+// The opening curtain waits for it, so the page is lifted onto photos that are already there.
+export function firstPhotosReady(cap = 2600): Promise<void> {
+  const first = $$<Img>('img.ph-photo').filter((i) => i.loading !== 'lazy' && i._ahead).map((i) => i._ahead!);
+  return Promise.race([Promise.all(first).then(() => {}), new Promise<void>((r) => setTimeout(r, cap))]);
+}
+
+// Background texture photos (<html data-txp="name=url ...">) paint whole sections: fetch them once the
+// first screen is in, so they are cached before any section that uses them scrolls near.
+function warmTextures() {
+  if (slowNet) return;
+  const list = (document.documentElement.dataset.txp || '').split(' ').map((t) => t.split('=')[1]).filter(Boolean);
+  list.forEach((u) => { const i = new Image(); i.decoding = 'async'; i.src = new URL(u, location.href).href; });
+}
+
 // Call once the first screen is shown.
 export function loadAhead() {
+  warmTextures();
   const lazy = $$<Img>('img.ph-photo').filter((i) => !i._ahead);
   if (!lazy.length) return;
   const near = new IntersectionObserver((es) => es.forEach((e) => {

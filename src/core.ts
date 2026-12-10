@@ -130,7 +130,7 @@ export function initTheme() {
 
 /* ---------- veil: first-load intro and page transitions ---------- */
 const veil = () => $('#veil')!;
-export function introVeil(): Promise<void> {
+export function introVeil(gate: Promise<unknown> = Promise.resolve()): Promise<void> {
   const v = veil();
   if (env.reduce) { v.style.display = 'none'; return Promise.resolve(); }
   let first = true;
@@ -149,11 +149,11 @@ export function introVeil(): Promise<void> {
     tl.set({}, {}, 0.05);
   }
   return new Promise((res) => {
-    tl.add(() => {
+    tl.add(() => gate.then(() => {
       gsap.to('.vc', { yPercent: -120, duration: 0.6, ease: 'expo.in', stagger: 0.02 });
       gsap.fromTo(v, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.05, ease: 'expo.inOut', delay: 0.2, onComplete: () => { v.style.visibility = 'hidden'; } });
       setTimeout(res, first ? 650 : 450);
-    });
+    }));
   });
 }
 

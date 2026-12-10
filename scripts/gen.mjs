@@ -204,7 +204,11 @@ function firstScreen(html, b) {
   const j = html.indexOf('</section>', i);
   let n = 0;
   const top = html.slice(i, j).replace(/ loading="lazy"/g, () => (n++ ? ' loading="eager"' : ' loading="eager" fetchpriority="high"'));
-  return html.slice(0, i) + top + html.slice(j);
+  // the first photo is the biggest paint of the page: ask for it in <head>, before the body is even parsed
+  const src = top.match(/<source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)"/);
+  let head = html.slice(0, i);
+  if (src) head = head.replace('<script type="module"', `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="${src[1]}" imagesizes="${src[2]}">\n<script type="module"`);
+  return head + top + html.slice(j);
 }
 
 /* ---------- report blocks (shared by every chapter) ---------- */
