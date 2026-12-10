@@ -1,0 +1,85 @@
+/*
+  Print, depth and kinetic type (loaded after main.css, so these rules win ties).
+  1. Halftone and dither: dot and pixel screens drawn as SVG masks (tools/make-dither.mjs), so colour follows the theme.
+  2. Depth: layers that sit behind the page and move slower than it (see src/parallax.ts for the photos and the cursor).
+  3. Kinetic type: letters of the big titles change weight (src/kinetic.ts); the sound button.
+  No blur, no italics, and nothing here moves a button.
+*/
+@property --hr { syntax: '<length>'; inherits: false; initial-value: -90px; }
+
+/* ---------- 1. halftone and dither ---------- */
+
+/* shading printed into the bottom of big photos: dots swell toward the edge, like newsprint */
+:is(.chead-ph, .nhero-ph, .cine-ph, .rcard-ph, .acard-ph, .sum-i, .band-i) .pic::after {
+  content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 160px; max-height: 100%; pointer-events: none;
+  background: #07161A; opacity: .34;
+  -webkit-mask: url('../tx/halftone-up.svg') 0 100% / 8px 160px repeat-x; mask: url('../tx/halftone-up.svg') 0 100% / 8px 160px repeat-x;
+}
+.chead-ph .pic::after, .nhero-ph .pic::after { height: 220px; opacity: .42; }
+
+/* the hero photo dissolves into pixels toward the foot, under the line of text: an ordered (Bayer) dither */
+:is(.hero, .nhero)::after {
+  content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 200px; pointer-events: none;
+  background: #06161A; opacity: .72;
+  -webkit-mask: url('../tx/bayer-up.svg') 0 100% / 16px 160px repeat-x; mask: url('../tx/bayer-up.svg') 0 100% / 16px 160px repeat-x;
+}
+.nhero::after { z-index: 1; }
+
+/* a print screen over card photos, opened around the cursor (src/print.ts); touch screens keep it plain */
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.rcard-ph, .acard-ph, .sum-i, .band-i) .pic::before {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: #07161A; opacity: .26;
+      -webkit-mask: url('../tx/halftone-dots.svg') 0 0 / 8px 8px, radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--hr), #000 calc(var(--hr) + 90px));
+      -webkit-mask-composite: source-in;
+      mask: url('../tx/halftone-dots.svg') 0 0 / 8px 8px, radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), transparent var(--hr), #000 calc(var(--hr) + 90px));
+      mask-composite: intersect;
+      transition: --hr .9s var(--settle);
+    }
+    :is(.rcard, .acard, .sum-i, .band-i):hover .pic::before { --hr: 150px; }
+  }
+}
+
+/* ---------- 2. depth ---------- */
+
+/* the hero photo is taller than the hero: it lags behind the page as you scroll away, and the top never shows a gap */
+.hero-bg { inset: -20% 0 0 0; }
+/* a photo that pans inside its frame (parallax.ts) gets its own layer only while it is near the screen */
+.pic.pz-on > .ph-img .ph-photo { will-change: transform; }
+.fs-land { left: -3%; width: 106%; }
+
+/* section textures sit behind the text and travel slower than it, where the browser can scroll-drive them.
+   Desktop only: on phones the big masked layers cost more than the depth is worth. No will-change (measured:
+   it made the frames slower); a running scroll animation gets its own layer anyway. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    :where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
+      animation: txShift linear both; animation-timeline: view();
+    }
+    @keyframes txShift { from { translate: 0 -44px; } to { translate: 0 44px; } }
+  }
+}
+
+/* ---------- 3. kinetic type ---------- */
+
+/* a letter's weight comes from kinetic.ts (--w); it is inline so kerning between letters survives the split */
+[data-kin] .ch { font-weight: var(--w); }
+[data-kin]:not(.hero-t) .ch { display: inline !important; }
+.hero-t .hw { text-align: center; }
+
+/* the sound of the bay */
+#soundBtn .i-on, #soundBtn[aria-pressed="true"] .i-off { display: none; }
+#soundBtn[aria-pressed="true"] .i-on { display: inline-block; }
+#soundBtn[aria-pressed="true"] { color: var(--rose); border-color: currentColor; }
+.nav.on-dark:not(.is-solid) #soundBtn[aria-pressed="true"] { color: #F4B6C8; }
+
+/* phones: the nav has room for the sound button when the Chapters button shrinks to its icon */
+@media (max-width: 767px) {
+  .nav-r { gap: 6px; }
+  #soundBtn { width: 42px; height: 42px; }
+}
+@media (max-width: 460px) {
+  .menu-btn { padding: 0; width: 42px; justify-content: center; }
+  .menu-btn .menu-l { display: none; }
+}

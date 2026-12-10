@@ -8,6 +8,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$, env } from './core';
+import { kin } from './kinetic';
 
 export function footer() {
   const foot = $('#foot');
@@ -77,6 +78,7 @@ export function footer() {
           const d = Math.hypot(r.left + r.width / 2 - ptr.x, r.top + r.height / 2 - ptr.y);
           target = 300 + 460 * Math.exp(-((d / 240) ** 2));
         }
+        target += kin.amp * 230 * (0.5 + 0.5 * Math.sin(i * 0.7 - t * 1.6)); // the sound of the bay lifts the letters in a swell
         weight[i] += (target - weight[i]) * 0.09;
         el.style.setProperty('--w', weight[i].toFixed(1));
       });

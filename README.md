@@ -43,6 +43,13 @@ Every photo slot is a tinted placeholder whose caption names the shot. The site 
 
 Images 56 to 60 are backgrounds, not slots. 56-59 are textures: until they exist, plain sections get drawn textures (sand ripples, map contour lines, a gingham picnic cloth, a linen weave and a swaying band of marram grass), made as seamless SVG tiles by `node tools/make-textures.mjs` into `src/tx/` and used as CSS masks so they follow the theme colours. Once a texture photo is built it replaces its drawing everywhere. 60 is the footer picture, which goes under the animated sea, mist and lettering.
 
+## Print, depth and kinetic type
+
+- **Halftone and dither.** `tools/make-dither.mjs` draws the 45 degree halftone ramp, the 8x8 Bayer ramp and the dot screen into `src/tx/`; `src/styles/fx.css` uses them as masks (so they follow the theme). Photos get dots swelling at the bottom edge, the hero and field-note heroes dissolve into pixels under their text, and card photos carry a faint print screen that opens around the cursor (`src/print.ts`).
+- **Depth.** `src/parallax.ts`: photos pan inside their frames as the page scrolls (frame positions are measured once per refresh, one `translate` write per photo), the hero photo lags behind the page, and the hero, page heroes and footer scene shift against the cursor, each layer at its own depth. Section textures scroll slower than the text through CSS scroll-driven animation (desktop, where the browser supports it).
+- **Kinetic type.** `src/kinetic.ts`: letters of the big titles (`data-kin` in `gen.mjs`) get heavier near the cursor, in a ripple when you scroll fast, and with the swell of the sea sound. `src/audio.ts` makes that sound in the browser (no file) and only when the nav speaker button is pressed.
+- All of it stops under `prefers-reduced-motion`; cursor effects exist on fine pointers only; no blur, no italics.
+
 ## Footer
 
 The footer is a scene of the bay at dusk (`src/footer.ts`): a moving sea, birds, mist and a sun glint; "Sainte" set in the sky and "brume" sinking into the water with a rippling reflection; pins on the cliff and the Maison du Parc carry the address. It is revealed by a rising tide: its top edge is a moving wave line that climbs the page while the scene slides up from underneath. Letters arrive heavy and settle light, and swell again near the pointer. With reduced motion everything is still.
