@@ -29,18 +29,7 @@ export function magnetic() {
       b.style.setProperty('--x', `${e.clientX - r.left}px`); b.style.setProperty('--y', `${e.clientY - r.top}px`);
     });
   });
-  if (!env.fine || env.reduce) return;
-  // pill buttons (.btn) no longer follow the pointer; only icon and menu buttons do
-  $$('.mag:not(.btn)').forEach((b) => {
-    const xTo = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3.out' });
-    const yTo = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3.out' });
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      xTo(Math.max(-18, Math.min(18, dx * 0.32))); yTo(Math.max(-12, Math.min(12, dy * 0.4)));
-    });
-    b.addEventListener('pointerleave', () => { gsap.to(b, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.35)' }); });
-  });
+  // buttons never move on hover (Đạt): no pointer follow on any button
 }
 
 export function tilt() {
