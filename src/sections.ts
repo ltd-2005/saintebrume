@@ -1,5 +1,5 @@
 // Section behaviours for the report layout: hero, pointer image trails, cinematic scroll photo,
-// sticky photo steps, shaped photos that draw their outline, parallax groups, chapter index and the
+// sticky photo steps, shaped photos that draw their outline, parallax groups and the
 // interactive bits (accordions, filters, tickets, forms, share links).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -202,22 +202,6 @@ export function marquee() {
       });
     });
   });
-}
-
-/* ---------- chapter index: which part of the page you are reading ---------- */
-export function chapterIndex() {
-  const box = $('#cidx'); const secs = $$('[data-chapter]');
-  if (!box || secs.length < 3) return;
-  const n = $('#cidxN')!, tot = $('#cidxT')!, l = $('#cidxL')!;
-  tot.textContent = String(secs.length).padStart(2, '0');
-  let cur = -1;
-  const set = (i: number) => {
-    if (i === cur) return; const down = i > cur; cur = i;
-    n.textContent = String(i + 1).padStart(2, '0'); l.textContent = secs[i].dataset.chapter!;
-    if (!env.reduce) gsap.fromTo([n, l], { yPercent: down ? 100 : -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.04 });
-  };
-  secs.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: (t) => { if (t.isActive) set(i); } }));
-  ScrollTrigger.create({ start: () => innerHeight * 0.6, end: 'max', onToggle: (t) => box.classList.toggle('is-on', t.isActive) });
 }
 
 /* ---------- menu: chapter photo follows the hovered chapter ---------- */
