@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F2328'/%3E%3Cpath d='M5 20c4-1 7 1 11 0s8-3 11-1v4a13 13 0 0 1-22 0z' fill='%234C7A7C'/%3E%3Cpath d='M8 19 11 8h5l1 11z' fill='%23EDEFEA'/%3E%3Ccircle cx='23' cy='11' r='3' fill='%23D9466F'/%3E%3C/svg%3E">
 <script>
-  (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
+  (function(){var d=document.documentElement;d.classList.add('js');(d.dataset.txp||'').split(' ').forEach(function(t){var k=t.split('=');if(k[1])d.style.setProperty('--txp-'+k[0],'url("'+new URL(k[1],location.href).href+'")')});try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
   setTimeout(function(){if(!d.classList.contains('ready'))d.classList.add('ready','failsafe')},4000)})();
 </script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2">
@@ -314,16 +314,39 @@
 </section>
 </main>
 
-<footer class="foot" id="foot" data-nav="dark">
-  <div class="wrap foot-in">
-    <p class="foot-big">Saintebrume National Park</p>
-    <div class="foot-grid">
-      <div><h3>Chapters</h3><a href="index.html" class="foot-a"><span>01</span> <span data-roll="The park">The park</span></a><a href="areas.html" class="foot-a"><span>02</span> <span data-roll="Areas">Areas</span></a><a href="wildlife.html" class="foot-a"><span>03</span> <span data-roll="Wildlife">Wildlife</span></a><a href="stories.html" class="foot-a"><span>04</span> <span data-roll="Stories">Stories</span></a><a href="about.html" class="foot-a"><span>05</span> <span data-roll="About">About</span></a><a href="visit.html" class="foot-a"><span>06</span> <span data-roll="Visit">Visit</span></a></div>
-      <div><h3>Visit</h3><p>Maison du Parc<br>2 rue des Mollières<br>62180 Hautvent, France</p><p>Open every day, free to walk.</p></div>
-      <div><h3>Contact</h3><p>accueil@saintebrume-parc.fr<br>+33 3 21 00 48 17</p><a class="btn mag btn--solid btn--light" href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><svg class="ph-i ph-ticket " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></svg></a></div>
+<footer class="foot" id="foot" data-nav="dark" data-foot>
+ <div class="foot-in">
+ <div class="foot-scene">
+  <div class="foot-stage" aria-hidden="true">
+    <div class="fs-move">
+      <div class="fs-sky"><i class="fs-sun"></i></div>
+      <svg class="fs-land" viewBox="0 380 1600 168" preserveAspectRatio="none"><path class="fs-cliff" d="M0 548 L0 418 C60 412 120 404 190 400 C250 397 300 402 330 410 L338 436 L352 452 L356 490 L372 512 L386 548 Z"/><path class="fs-cliff-top" d="M0 418 C60 412 120 404 190 400 C250 397 300 402 330 410 L332 416 C300 409 250 404 190 407 C120 411 60 419 0 425 Z"/><path class="fs-dune" d="M470 548 C540 536 600 528 680 526 C730 525 760 520 800 518 C880 516 940 530 1010 532 C1100 534 1180 524 1260 528 C1350 532 1440 538 1600 536 L1600 548 Z"/><path class="fs-house" d="M728 524 l0 -15 l11 -9 l11 9 l0 15 Z"/></svg>
+      <div class="pic fs-photo" style="--a:#3E5F64;--b:#16292E;--r:16/9" ><span class="ph-img" aria-hidden="true"></span><span class="ph-cap">The bay at dusk from the dunes</span></div>
+      <svg class="fs-wave fs-wave--back" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 60L0 28C75 18 105 18 150 26.5S240 33 300 28C375 18 405 18 450 26.5S540 33 600 28C675 18 705 18 750 26.5S840 33 900 28C975 18 1005 18 1050 26.5S1140 33 1200 28C1275 18 1305 18 1350 26.5S1440 33 1500 28C1575 18 1605 18 1650 26.5S1740 33 1800 28C1875 18 1905 18 1950 26.5S2040 33 2100 28C2175 18 2205 18 2250 26.5S2340 33 2400 28L2400 60Z"/></svg>
+      <div class="fs-glint"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
+      <div class="fs-birds"><span class="fs-bird" style="--i:0"><svg viewBox="0 0 24 10"><path d="M0 7 Q6 0 12 7 Q18 0 24 7"/></svg></span><span class="fs-bird" style="--i:1"><svg viewBox="0 0 24 10"><path d="M0 7 Q6 0 12 7 Q18 0 24 7"/></svg></span><span class="fs-bird" style="--i:2"><svg viewBox="0 0 24 10"><path d="M0 7 Q6 0 12 7 Q18 0 24 7"/></svg></span><span class="fs-bird" style="--i:3"><svg viewBox="0 0 24 10"><path d="M0 7 Q6 0 12 7 Q18 0 24 7"/></svg></span></div>
     </div>
-    <div class="foot-fine"><span>© 2026 Saintebrume National Park. Saintebrume is a fictional park: all places, people and figures are invented.</span><span>50°36′ N, 1°36′ E</span></div>
   </div>
+  <div class="foot-words" aria-hidden="true">
+    <p class="fw fw-sainte"><span class="fl">S</span><span class="fl">a</span><span class="fl">i</span><span class="fl">n</span><span class="fl">t</span><span class="fl">e</span><span class="fw-np"><b>National Park</b><br>on the Opal Coast</span></p>
+    <p class="fw fw-brume"><span class="fl">b</span><span class="fl">r</span><span class="fl">u</span><span class="fl">m</span><span class="fl">e</span></p>
+  </div>
+  <div class="fs-mist" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fs-water" aria-hidden="true">
+    <svg class="fs-wave fs-wave--front" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 60L0 30C100 16 140 16 200 27.9S320 37 400 30C500 16 540 16 600 27.9S720 37 800 30C900 16 940 16 1000 27.9S1120 37 1200 30C1300 16 1340 16 1400 27.9S1520 37 1600 30C1700 16 1740 16 1800 27.9S1920 37 2000 30C2100 16 2140 16 2200 27.9S2320 37 2400 30L2400 60Z"/></svg>
+    <p class="fw fw-brume fw-reflect">brume</p>
+  </div>
+  <svg class="fs-defs" width="0" height="0" aria-hidden="true"><filter id="fsRipple" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="2.4s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
+  <div class="foot-pin foot-pin--cap"><i></i><p><b>Cap Blanc-Corbeau</b><span>50°36′ N, 1°36′ E</span></p></div>
+  <div class="foot-pin foot-pin--house"><i></i><p><b>Maison du Parc</b><span>2 rue des Mollières</span><span>62180 Hautvent, France</span><span>Open every day, free to walk.</span></p></div>
+ </div>
+  <h2 class="sr-only">Saintebrume National Park</h2>
+  <nav class="foot-chap" aria-label="Chapters"><h3>Chapters</h3><a href="index.html" class="foot-a"><span>01</span> <span data-roll="The park">The park</span></a><a href="areas.html" class="foot-a"><span>02</span> <span data-roll="Areas">Areas</span></a><a href="wildlife.html" class="foot-a"><span>03</span> <span data-roll="Wildlife">Wildlife</span></a><a href="stories.html" class="foot-a"><span>04</span> <span data-roll="Stories">Stories</span></a><a href="about.html" class="foot-a"><span>05</span> <span data-roll="About">About</span></a><a href="visit.html" class="foot-a"><span>06</span> <span data-roll="Visit">Visit</span></a></nav>
+  <div class="foot-base">
+    <div class="foot-contact"><p class="foot-addr">Maison du Parc<br>2 rue des Mollières<br>62180 Hautvent, France</p><p><a href="mailto:accueil@saintebrume-parc.fr">accueil@saintebrume-parc.fr</a><br>+33 3 21 00 48 17</p><a class="btn mag btn--solid btn--light" href="visit.html#tickets"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="Book tickets">Book tickets</span><svg class="ph-i ph-ticket " viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></svg></a></div>
+    <div class="foot-fine"><span>© 2026 Saintebrume National Park. Saintebrume is a fictional park: all places, people and figures are invented.</span><a href="#top" class="foot-up">Back to the top</a></div>
+  </div>
+ </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cursor-tag" id="cursorTag" aria-hidden="true"><span></span></div>

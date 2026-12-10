@@ -1,4 +1,4 @@
-// The site uses 80 photos. Each one fills several slots (a slot = the slug of a placeholder caption).
+// The site uses 85 photos: 80 for the photo slots, the footer panorama (85) and four background textures (81-84). Each one fills several slots (a slot = the slug of a placeholder caption).
 // Numbers and keys match docs/image-prompts.md: save photo n as `<n>-<key>.jpg` and run tools/make-photos.py.
 export const photoSets = [
   { n: 1, key: 'bay-at-sunrise', people: false, slots: ['bay-at-sunrise', 'first-light-on-the-sandbanks'] },
@@ -81,4 +81,10 @@ export const photoSets = [
   { n: 78, key: 'the-maison-du-parc-in-1990', people: false, slots: ['helene-marchand-in-1990', 'portrait-at-the-maison-du-parc', 'helene-marchand'] },
   { n: 79, key: 'natterjacks-at-night', people: false, slots: ['natterjack-at-night', 'night-of-the-natterjacks'] },
   { n: 80, key: 'the-breach-at-night', people: false, slots: ['the-night-the-wall-was-opened', 'crowd-on-the-dyke-at-night'] },
+  // backgrounds: four texture photos that replace the drawn section textures, and the footer panorama. No people.
+  { n: 81, key: 'texture-sand-ripples', people: false, slots: [] },
+  { n: 82, key: 'texture-chalk-strata', people: false, slots: [] },
+  { n: 83, key: 'texture-picnic-cloth', people: false, slots: [] },
+  { n: 84, key: 'texture-sailcloth', people: false, slots: [] },
+  { n: 85, key: 'bay-at-dusk-panorama', people: false, slots: ['the-bay-at-dusk-from-the-dunes'] },
 ];
