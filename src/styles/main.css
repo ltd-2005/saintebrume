@@ -95,7 +95,7 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
    used as masks, so the colour follows the theme and the dark chapter. Edges fade out so sections never meet in a seam.
    ripple: sand ripples at low tide; contour: a survey map of the dunes; gingham: a picnic cloth; linen: woven cloth;
    grass: a band of marram along the bottom that sways in the wind.
-   When a real texture photo is built (photos 81-84), <html> gets .txp-<name> and the photo replaces the drawing. */
+   When a real texture photo is built (photos 56-59), <html> gets .txp-<name> and the photo replaces the drawing. */
 :is(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist) { isolation: isolate; }
 :where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -823,7 +823,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .rcard-t, .acard-n, .plist-n, .tk-t, .menu-t { transition: font-weight .5s var(--settle); }
 
 /* ---------- footer: the bay at dusk ----------
-   A scene, not a block: sky, chalk cliff and dunes (or the footer photo, no. 85, once built), a sea that moves, birds,
+   A scene, not a block: sky, chalk cliff and dunes (or the footer photo, no. 60, once built), a sea that moves, birds,
    mist and a sun glint. The name is set into it: "Sainte" in the sky, "brume" (mist) sinking into the water with its
    reflection rippling below. Pins in the landscape carry the address. It is revealed by a rising tide: the footer's
    top edge is a moving wave line that climbs the page while the scene slides up from below (sections.ts, footer()). */
