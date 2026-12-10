@@ -307,12 +307,6 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .nav.menu-open .menu-btn, .nav.menu-open .icon-btn { border-color: rgb(232 236 231 / .3); }
 .nav.menu-open .nav-cta { background: var(--deep-fg); color: var(--deep); border-color: var(--deep-fg); }
 
-/* chapter index, bottom left */
-.cidx { position: fixed; left: var(--m); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 99px; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 0 0 1px var(--line); font: 600 12.5px var(--f-b); letter-spacing: .01em; transform: translateY(160%); transition: transform .8s var(--architect); max-width: min(70vw, 420px); }
-.cidx.is-on { transform: none; }
-.cidx-n { display: inline-grid; grid-auto-flow: column; align-items: center; height: 30px; padding: 0 10px; border-radius: 99px; background: var(--fg); color: var(--bg); }
-.cidx-n b { font-weight: 600; display: inline-block; }
-.cidx-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
 
 /* ---------- veil (transitions + first load) ---------- */
 .veil { position: fixed; inset: 0; z-index: 90; background: var(--deep); color: var(--deep-fg); display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 100% 0); }
@@ -841,6 +835,10 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .fs-photo .ph-cap { display: none; }
 .foot-stage:not(.has-photo) .fs-photo { display: none; }
 .foot-stage.has-photo :is(.fs-sky, .fs-land) { display: none; }
+.foot-scene { --ox: .5; }
+.foot-stage.has-photo .ph-photo { object-position: calc(var(--ox) * 100%) 50%; }
+/* in a tall window the photo is cropped hard at the sides: slide it so the cliff stays in view (the pins follow, same --ox) */
+@media (max-aspect-ratio: 7/5) { .foot-scene { --ox: .14; } }
 .foot-stage.has-photo .ph-img { inset: -4%; animation: fsDrift 40s var(--quiet) infinite alternate; }
 @keyframes fsDrift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.5%, -1%, 0); } }
 
@@ -876,16 +874,21 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .fw-reflect { top: calc(var(--fw) * -.34); right: var(--m); transform: scaleY(-1); transform-origin: 50% 50%; translate: 0 calc(var(--fw) * .12); opacity: .2; filter: url(#fsRipple); -webkit-mask: linear-gradient(0deg, #000, transparent 75%); mask: linear-gradient(0deg, #000, transparent 75%); }
 .fs-defs { position: absolute; }
 
-/* pins in the landscape */
-.foot-pin { position: absolute; font: 500 13.5px/1.35 var(--f-b); color: #EEF1EC; }
-.foot-pin i { position: relative; display: block; width: 1px; height: clamp(50px, 9vh, 90px); background: rgb(238 241 236 / .7); }
+/* pins in the landscape. They are pinned to the picture, not to the screen: .foot-pins is the same box as the photo layer
+   (inset -4%, the same slow drift) and .fp-cover inside it is the exact rectangle the photo fills with object-fit: cover,
+   so a pin set in % of the picture stays on its cliff or house at any window shape and while the picture drifts. */
+.foot-pins { position: absolute; inset: -4%; pointer-events: none; container-type: size; animation: fsDrift 40s var(--quiet) infinite alternate; }
+.foot-scene:not(:has(.foot-stage.has-photo)) .foot-pins { display: none; }
+.fp-cover { --cw: max(100cqw, calc(100cqh * 16 / 9)); position: absolute; width: var(--cw); aspect-ratio: 16 / 9; left: calc((100cqw - var(--cw)) * var(--ox)); top: calc((100cqh - var(--cw) * 9 / 16) * .5); }
+.foot-pin { --lh: clamp(50px, 9vh, 90px); position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; font: 500 13.5px/1.35 var(--f-b); color: #EEF1EC; }
+.foot-pin i { position: absolute; left: 0; bottom: 0; display: block; width: 1px; height: var(--lh); background: rgb(238 241 236 / .7); }
 .foot-pin i::after { content: ''; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 3px rgb(238 241 236 / .9); }
 .foot-pin b { font-weight: 640; }
 .foot-pin span { color: rgb(238 241 236 / .78); }
-.foot-pin--cap { left: 11%; top: calc(var(--hz) - 13.6% - clamp(50px, 9vh, 90px)); }
-.foot-pin--house { left: 46.3%; top: calc(var(--hz) - 3.4% - clamp(50px, 9vh, 90px)); }
-.foot-pin p { position: absolute; left: 14px; top: -3px; display: grid; margin: 0; white-space: nowrap; }
-.foot-pin--house p { left: 0; translate: calc(-100% - 14px) 0; text-align: right; justify-items: end; }
+/* where the cliff face and the house are in photo 60, as a share of its width and height */
+.foot-pin--cap { --x: 13.9%; --y: 47.75%; }
+.foot-pin--house { --x: 44.95%; --y: 52.65%; --lh: calc(clamp(50px, 9vh, 90px) + 34px); }
+.foot-pin p { position: absolute; left: 14px; top: calc(-1 * var(--lh) - 3px); display: grid; margin: 0; white-space: nowrap; }
 .fw-np { display: inline-block; margin-left: .5em; font-size: clamp(16px, 1.6vw, 26px); line-height: 1.2; letter-spacing: -.01em; font-weight: 400; vertical-align: baseline; }
 .fw-np b { font-weight: 640; }
 
@@ -902,8 +905,8 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .foot-contact a:hover { color: #FFB3C6; }
 .foot-fine { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgb(232 236 231 / .16); padding-top: 18px; font-size: 13.5px; color: var(--deep-muted); }
 .foot-up:hover { color: #FFB3C6; }
-.foot:not(.is-live) :is(.fs-wave, .fs-glint i, .fs-bird, .fs-bird svg, .fs-mist i, .ph-img) { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .foot :is(.fs-wave, .fs-glint i, .fs-bird, .fs-bird svg, .fs-mist i, .ph-img) { animation: none; } .fw-reflect { filter: none; } }
+.foot:not(.is-live) :is(.fs-wave, .fs-glint i, .fs-bird, .fs-bird svg, .fs-mist i, .ph-img, .foot-pins) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .foot :is(.fs-wave, .fs-glint i, .fs-bird, .fs-bird svg, .fs-mist i, .ph-img, .foot-pins) { animation: none; } .fw-reflect { filter: none; } }
 @media (max-width: 760px) {
   .foot { --hz: 54%; --fw: 26vw; }
   .foot-in { height: auto; }
@@ -998,7 +1001,6 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
   .acc-b { grid-template-columns: 36px minmax(0, 1fr) auto; }
   .cine { height: 260vh; }
   .cine-frame { clip-path: inset(26% 14% 26% 14% round 999px 999px 18px 18px); }
-  .cidx { display: none; }
   .ab-i { width: calc(var(--w) * 2.4vw); margin-top: calc(var(--y) * 2vw); }
 }
 
@@ -1012,7 +1014,6 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
   .cine-copy .h2--light { color: var(--fg); }
   .cine-copy-1, .cine-ph-1 { display: none; }
   .js .shp-line path { stroke-dashoffset: 0; }
-  .cidx { display: none; }
 }
 .stat-rule { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--fg); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.8s var(--architect); }
 .stat.in .stat-rule { transform: scaleX(1); }

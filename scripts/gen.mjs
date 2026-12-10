@@ -145,8 +145,6 @@ ${shapeDefs}
   </div>
 </div>
 
-<div class="cidx" id="cidx" aria-hidden="true"><span class="cidx-n"><b id="cidxN">01</b>/<span id="cidxT">01</span></span><span class="cidx-l" id="cidxL"></span></div>
-
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -174,8 +172,10 @@ ${body}
     <p class="fw fw-brume fw-reflect">brume</p>
   </div>
   <svg class="fs-defs" width="0" height="0" aria-hidden="true"><filter id="fsRipple" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="2.4s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
-  <div class="foot-pin foot-pin--cap"><i></i><p><b>Cap Blanc-Corbeau</b><span>${esc(site.coords)}</span></p></div>
-  <div class="foot-pin foot-pin--house"><i></i><p><b>${esc(site.address[0])}</b>${site.address.slice(1).map((l) => `<span>${esc(l)}</span>`).join('')}<span>Open every day, free to walk.</span></p></div>
+  <div class="foot-pins" aria-hidden="true"><div class="fp-cover">
+    <div class="foot-pin foot-pin--cap"><i></i><p><b>Cap Blanc-Corbeau</b><span>${esc(site.coords)}</span></p></div>
+    <div class="foot-pin foot-pin--house"><i></i><p><b>${esc(site.address[0])}</b>${site.address.slice(1).map((l) => `<span>${esc(l)}</span>`).join('')}<span>Open every day, free to walk.</span></p></div>
+  </div></div>
  </div>
   <h2 class="sr-only">${esc(site.full)}</h2>
   <nav class="foot-chap" aria-label="Chapters"><h3>Chapters</h3>${chapters.map((c) => `<a href="${b}${c.href}" class="foot-a"><span>${c.n}</span> <span data-roll="${esc(c.short)}">${esc(c.short)}</span></a>`).join('')}</nav>

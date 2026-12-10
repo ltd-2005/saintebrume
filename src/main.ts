@@ -28,7 +28,7 @@ async function boot() {
   lightText();
   reveals();
   counters();
-  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); notePages(); S.chapterIndex(); S.menuPreview();
+  S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); notePages(); S.menuPreview();
   footer();
   depthLayers(); kinetic(); bayAudio(); printLens();
   S.share(); S.accordions(); S.filters(); S.tickets(); S.forms(); S.months();
