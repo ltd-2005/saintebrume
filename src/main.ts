@@ -5,7 +5,7 @@ import { initNav, initScroll, initTheme, initTransitions, introVeil } from './co
 import { counters, lightText, reveals, splitHeadings } from './reveal';
 import { cursorTag, depth, magnetic, previewList, rollLabels, tilt } from './pointer';
 import * as S from './sections';
-import { loadAhead, watchPhotos } from './photos';
+import { firstPhotosReady, loadAhead, watchPhotos } from './photos';
 import { notePages } from './fieldnotes';
 import { scrollbar } from './scrollbar';
 import { footer } from './footer';
@@ -31,7 +31,7 @@ async function boot() {
   initTransitions();
   document.documentElement.classList.add('ready');
   ScrollTrigger.refresh();
-  await introVeil();
+  await introVeil(firstPhotosReady());
   heroIntro?.();
   loadAhead();
   window.addEventListener('load', () => ScrollTrigger.refresh());

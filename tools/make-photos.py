@@ -7,7 +7,7 @@ The leading number is optional. One photo fills several slots (src/photo-map.mjs
 For every original this writes public/photos/<slot>-<hash>-<width>.avif and .webp at up to four
 widths (never wider than the original), and records the slot in public/photos/photos.json with its
 aspect ratio, average colour and a ~24 px blurred preview that the page paints before the photo arrives.
-Quality is chosen per file: the first quality whose SSIM against the resized original is >= 0.96.
+Quality is chosen per file: the first quality whose SSIM against the resized original is >= 0.975.
 The file name carries a hash of the original, so a replaced photo never shows stale from a cache.
 Then run `npm run gen` (or build) and the placeholders with a photo switch over by themselves.
 needs: pip install pillow numpy   (Pillow 11.2+ writes AVIF; older Pillow also needs pillow-avif-plugin)
@@ -19,8 +19,8 @@ from PIL import Image, ImageFilter, ImageOps
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "public", "photos")
 WIDTHS = [640, 1024, 1600, 2400]                       # full-bleed photos need 2400 at 2x; small frames pick 640/1024
-QUALITY = {"avif": range(50, 91, 4), "webp": range(72, 96, 3)}
-TARGET = 0.96
+QUALITY = {"avif": range(60, 91, 3), "webp": range(82, 97, 2)}   # floors keep fine texture crisp even where SSIM is easy
+TARGET = 0.975
 EXTS = (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".avif")
 
 def box(a, k=8):
@@ -35,18 +35,17 @@ def ssim(a, b):
 
 lum = lambda im: np.asarray(im.convert("L"), dtype=np.float64)
 
-def encode(im, ext, q):
+def encode(im, ext, q, speed=3):
     buf = io.BytesIO()
-    im.save(buf, "AVIF" if ext == "avif" else "WEBP", **(dict(quality=q, speed=3) if ext == "avif" else dict(quality=q, method=6)))
+    im.save(buf, "AVIF" if ext == "avif" else "WEBP", **(dict(quality=q, speed=speed) if ext == "avif" else dict(quality=q, method=6)))
     return buf.getvalue()
 
 def best(im, ext):
     ref = lum(im)
-    for q in QUALITY[ext]:
-        data = encode(im, ext, q)
-        if ssim(ref, lum(Image.open(io.BytesIO(data)))) >= TARGET:
-            return data, q
-    return data, q
+    for q in QUALITY[ext]:                               # search with the fast AVIF encoder, then encode once at full effort
+        if ssim(ref, lum(Image.open(io.BytesIO(encode(im, ext, q, 7))))) >= TARGET:
+            break
+    return encode(im, ext, q), q
 
 def build(path, manifest, force):
     slot = re.sub(r"^\d+-", "", os.path.splitext(os.path.basename(path))[0].lower())  # 35-grey-seal-pup.jpg -> grey-seal-pup

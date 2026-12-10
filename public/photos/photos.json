@@ -1,0 +1,676 @@
+{
+ "avocet-chick": {
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwBACdASoYABMAPu1uq1EppiOiqAqpMB2JZwC7ABEZ3JsutfDi2Z/5QCM1dJUAAP3Oly7vTNqjq7L4e/YDHW3KY2P/j2AgngAAAA==",
+  "color": "#a2a4a4",
+  "file": "avocet-chick-510a1d",
+  "ratio": 1.2514,
+  "widths": [
+   640,
+   1024,
+   1120
+  ]
+ },
+ "bay-at-dusk-panorama": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAA4APu1krU6ppaSiMAgBMB2JYwCdACHZmk95WVYnwAD7o3GK15p+sU3yN9sG8pd6QsYorIrPkgjghXaGjntHcOYDcluJOPTCn2ksAAA=",
+  "color": "#8d8d87",
+  "file": "bay-at-dusk-panorama-1e911b",
+  "ratio": 1.7778,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "bay-at-sunrise": {
+  "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JZQC7ACHW3yhgK+HlAAD+35t5s5iovn5AdRix5oAEdhZSr0BVwyjzkSOEK9AA",
+  "color": "#a9a29c",
+  "file": "bay-at-sunrise-c6ae5e",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "bay-from-the-dune-crest": {
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYwC7ACB/GN1q0QlLoIIpkAD+6uxpkWKkSUaFX9qnCP3McDjw5acUxQBCGZQ60A54eMw0I3ztBNzzMTI5AAAA",
+  "color": "#969287",
+  "file": "bay-from-the-dune-crest-f85fb6",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "boardwalk-over-the-dunes": {
+  "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQBACdASoYABAAPu1kq04ppaQiMAgBMB2JYwCdABusaR3c+qKhMIuyw5HAAP6WoxLvCMmoGN7Rld2T8BFwaZ4+lpYmWgZHs7bJ9NmYdi7Uiv/s5rcgAA==",
+  "color": "#918e84",
+  "file": "boardwalk-over-the-dunes-2baf80",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "boardwalk-to-the-hide": {
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JQBhQBDrDoe3VCv1hygAA/u/QileZnJ+6AVkobLGmKAw4rT6vOifF8kcF/G0iUpCu04AVJE9JBZvaHPC6UlpHjQAAAA==",
+  "color": "#7a7d66",
+  "file": "boardwalk-to-the-hide-60e16f",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "brent-geese-over-the-marsh": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JQBbZBDszPa+gYjlwAP7Tb6IyhpYtdCwB/rFauHGyyT4E2jNyGvHg9AjvFC76tO/yZqGez9T/923vYAA=",
+  "color": "#9c998b",
+  "file": "brent-geese-over-the-marsh-42e79c",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "brown-hare": {
+  "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBYdgF+ipiAAAP0OvqMuOPOuuMWG6rIUDzrOsyl1MDsZX95S4royFAA=",
+  "color": "#767142",
+  "file": "brown-hare-a50c7d",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "cap-blanc-corbeau-from-the-beach": {
+  "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwBACdASoYABIAPuFeqE2opSQiMAwBEBwJYwCdMy/DAXLzand3pW8uIWJ9j9AAAP6vm0vJ2wWFDPM5/h4I54PQV/SUpXRAzPPWYiv3SNqvX20/YEa1TLU4/kpGTGeMcO61UqYKx3+OvIAA",
+  "color": "#919998",
+  "file": "cap-blanc-corbeau-from-the-beach-4718d3",
+  "ratio": 1.3333,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2336
+  ]
+ },
+ "chalk-cliff-at-sunrise": {
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCdACG8Cw9IDkPr87ClAAD+0xzISyVO974JNYtSejew+1Q0PbBkS4Wez3G99N9GfShliB2QTQRrGh8XXpkihMAAAA==",
+  "color": "#a39389",
+  "file": "chalk-cliff-at-sunrise-d0fa85",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "chalk-fall-after-the-storm": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYABAAPu1qrU8ppiQiMAgBMB2JYwCdACIeekgOO6rfzTLKQAD+1JAVwgqUY4UeyNi3xHS+hq3c3LGnRzT9tRDj0YNLTo3/MjDBVbuMAAA=",
+  "color": "#8e8f8f",
+  "file": "chalk-fall-after-the-storm-2bc817",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "channels-filling-with-the-tide": {
+  "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZwDE2CHMe07J4wPIhgAA3OQ5IpGCxcESHaq7rfDIxQVbwGkJgFsokAA=",
+  "color": "#807d7c",
+  "file": "channels-filling-with-the-tide-3ea956",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "children-in-the-hide": {
+  "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYABAAPu1mq04ppaQiMAgBMB2JQBOmUABpmWIxNAsd2iyH0AD+7Drfspyxuqf5kM8G7cHeEedJ3RwqnHa7M3wHJtD+QOGgKHRa5asjSUBa3evkbZWSAAAA",
+  "color": "#584e41",
+  "file": "children-in-the-hide-de7634",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "creek-filling-at-dusk": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoYABAAPu1mqk2ppaQiMAgBMB2JZQAAW+IWsc78t3gkVV/AAP5b1Xa1iNreen4y7gd/inx8g4ksGd1m0dNWxnU09LIeQtBoF/KsAAAA",
+  "color": "#6b6a61",
+  "file": "creek-filling-at-dusk-cbba74",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "dune-edge-at-the-tide-line": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JYwCdACHNDLaYXXT2yOnAAP7FX5uCe0Q0iti8LgL5+c8yNPsS8UXxhbP4sUD4wPkfnxz4jPQWbPeLgAA=",
+  "color": "#868784",
+  "file": "dune-edge-at-the-tide-line-c61bd6",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "dunes-de-la-garenne": {
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwBACdASoYABMAPu1krVAppSQisBgIATAdiWMAtOgR/7r1yIKR4MMv+AK58s5FJAAA/pAV3eqwGtXDt5+qWjvkuRhOEWtgWLx8vWTiOHlglklZxNEI7wAogLE7eLEAAAA=",
+  "color": "#989485",
+  "file": "dunes-de-la-garenne-c388da",
+  "ratio": 1.2504,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2272
+  ]
+ },
+ "eurasian-bittern": {
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAwCdASoYABAAPu1kqU4ppaOiMAgBMB2JQBOgAFylvgq2APmmrbpQAxbBqX4g73LRSKKbbMtPkpGRY4hWTO99c9m6FCPzkVAAAA==",
+  "color": "#7c6342",
+  "file": "eurasian-bittern-241370",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "family-on-the-beach": {
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYABAAPu1mqk2ppaQiMAgBMB2JYwC7ACHMzBr/o37/7f4A/u1JHBpDmiOQ0UbsS4WmruPDcIWvJ4XzapIiO2oP7uISEPHreAAAAA==",
+  "color": "#bbb4aa",
+  "file": "family-on-the-beach-6ee665",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "fog-over-the-cap": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoYABAAPu1orU2ppqSiMAgBMB2JZQCdACHWwWII3gj+3V0AAP7esCtDzSRt+BIN5FiZN23M1q0TU6uE8ZzRL4SajJiqGAurhk4HgAAA",
+  "color": "#929596",
+  "file": "fog-over-the-cap-4ecb4b",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "grey-seal-pup": {
+  "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdO/7AwNPsYxzz7sK2t4QA/q7311kv2tytb5ZejvuE5cjINzPKEk8TAAAA",
+  "color": "#bdb8af",
+  "file": "grey-seal-pup-753d5d",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "harbour-seal-on-wet-sand": {
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoYABAALrV2u12jqampiYC0SygF+cIddhVuxIAA/sMWLU7ubwYP7QbGzmy5zSvOc2Yp1rpcSTBCwJnz7IcIAA==",
+  "color": "#a19e9c",
+  "file": "harbour-seal-on-wet-sand-dc1d4c",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "kittiwakes-on-the-ledges": {
+  "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZwAA+n5TOhKHZ9AA/km4tSSiu4dLudQRpDJ1kK9dN1xp54tOPsbWwAA=",
+  "color": "#837f7d",
+  "file": "kittiwakes-on-the-ledges-e79b64",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "little-tern": {
+  "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQC7AAMxdcWgAP3PX1EYYDiBZ98AytJhY7d9J0641YbNvsoWAAAA",
+  "color": "#ac9886",
+  "file": "little-tern-4ed8b3",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "marram-on-the-dune-ridge": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQBbZBDrJGD4nt8EMqAD+6o7azoSa3PPwp0cazDfH47GsYZdzLKQrxtle1eWxTuQjZnEkZkXTVEz4AAA=",
+  "color": "#aea797",
+  "file": "marram-on-the-dune-ridge-b693a9",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "marsh-at-high-tide": {
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JQAAKUVvUP13HHitcAP6vmxeOG58a6vj+4LHbBnQOewI5o2ujMQnrsuRdPuGsOG5141CEAAA=",
+  "color": "#87897a",
+  "file": "marsh-at-high-tide-96bfc8",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "natterjacks-at-night": {
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JQBOgBDv4JUXYJa4PIAD+8LqMRLtJgPyLWseZNPhkS+uZ4UVUbNoRSIAAAA==",
+  "color": "#34312d",
+  "file": "natterjacks-at-night-c33a39",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "nets-on-the-harbour-rail": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC3uB9AULja8KD4l+AA30TKtXqqZs5sHGfawVzQuCQrJdhnT3RG5QkAVT6mgj1WuxINR7ur6AAA",
+  "color": "#736d64",
+  "file": "nets-on-the-harbour-rail-ea83d5",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "orchids-in-a-dune-slack": {
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JQBadBDhkzrn79BWSDAAA3iLIT0rUdbUEXc49zPqUYcpe1OatYi7HXc7lWgomCQAUAJM8QKugAA==",
+  "color": "#827e51",
+  "file": "orchids-in-a-dune-slack-56b2f5",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "pied-avocet": {
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQC06CHVfPZp5s4gAP6h/5aNbA4i8PBHFuVJgz4uhVlcOT+PmDkS3LIAAA==",
+  "color": "#7c7f7a",
+  "file": "pied-avocet-54fbdc",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "pines-felled-on-the-dunes": {
+  "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JZQC7AB4LHA2aNTQ27hcAAP7o8dnZkcjtna5CxwLx2A2LqRGAfc1loqMtNYDhNUVLmJSKpmHRhhWYCEXHJj0AAAA=",
+  "color": "#6c665e",
+  "file": "pines-felled-on-the-dunes-ac57b6",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "push-net-at-dawn": {
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoYABAAPu1orU2ppqSiMAgBMB2JZwAAW8+NYFMP+0EKAAD+xK1d2v8EL82x0aPqY66c4AAET9RBtgI2dL8AAA==",
+  "color": "#95928e",
+  "file": "push-net-at-dawn-58e02e",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "rangers-hut-on-the-dune": {
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JQBOmUABwR4DpSMHSlQlEKo/YAP6QPrGpdXIDjEoOifwY2lUgYeek4AN4FTvcoRbrnSabClQ6s2q1bHb6lOAA",
+  "color": "#999e9e",
+  "file": "rangers-hut-on-the-dune-b053d9",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "reed-bed-at-dusk": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYABAAPu1krU6ppaSiMAgBMB2JZQCdACHXbP4DpRsKs4JQAAD+jE8HKlUjKnnmhBBE6LgjMQ4ZPyTmWVJjFXeC/UVnCgXB0fk2b/+MAAA=",
+  "color": "#7a726a",
+  "file": "reed-bed-at-dusk-0a875e",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "sea-holly": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JZQCsAApCcOWZtUgAAPKY/1crJ38FVISABm49jwONpWrb0dX31Jdq9W2XcDs5fmNjNujj7J3iAAAA",
+  "color": "#a19c8c",
+  "file": "sea-holly-f0c584",
+  "ratio": 1.5445,
+  "widths": [
+   640,
+   1024,
+   1180
+  ]
+ },
+ "sea-lavender-in-flower": {
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JYwAAMuWIWsx5D+dgAPm2HXbqTFTGHRIEB+9KCc+TcAgDn1sjhAk9WA4GSfEXhywAAA==",
+  "color": "#62634f",
+  "file": "sea-lavender-in-flower-76054d",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "sea-wall-path": {
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYABIAPu1mqE2/paOiMAgD8B2JYwCdM0xDTbrD8XmAAP7TTNJDgLV+cE9x11B1sZ9rcsKSdr6vzvDdiIfUfheyHbqNXPM9oXqXAEnBKncSmBsJGAl4AA==",
+  "color": "#969784",
+  "file": "sea-wall-path-c1a5d8",
+  "ratio": 1.3263,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2272
+  ]
+ },
+ "seal-count-on-the-dune": {
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYABAAPu1krU6ppaSiMAgBMB2JZQC06CHwTJsJH5YYZ5oHwAD+51z0Qg+AkWz1sNc32EetQMJg5FGaArFCVyD4EPU4Kzy33e0cAA==",
+  "color": "#9fa3a1",
+  "file": "seal-count-on-the-dune-3010e6",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "seals-on-a-sandbank": {
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZwAAW+Gm4Jwi3xmCOAD+52UFeT8syqhIo8+yfDtvxjfoBiGo38NZVgQAAA==",
+  "color": "#a6a7a4",
+  "file": "seals-on-a-sandbank-284d4b",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "sheep-on-the-cliff-top": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQBOgBDzixJPmXeHmQAD+sHzPq9nm/rkHWbkOri+wDBbftvI4dGnsViZMNkL58e9f18zjGBw34AAA",
+  "color": "#838372",
+  "file": "sheep-on-the-cliff-top-00bc78",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "sheep-on-the-move": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYwCsACHn75a3tLHsezNMAADeERo8jj4WMFxR2mIFYbsseLTcvQs+z0cgQ7WU+1VPDtvb1dsOAAAA",
+  "color": "#746e51",
+  "file": "sheep-on-the-move-c848d7",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "signal-station-on-the-cap": {
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAgCdASoYABAAA4BaJYgCdAEf3UWqKUwY/PaYAP7tluq0LAnvOKBd6fWFmgQmn2YrQ0k8VJgdE3RpysAlTVuprDQ6H0SmfDQAAA==",
+  "color": "#99a19b",
+  "file": "signal-station-on-the-cap-090f2c",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "spoonbill-feeding": {
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoYABAAPu1Ct1apoqakGAEwHYllAMcUTEMynBxHtjhCAAD+eOYi2XvxI22W+KdTuypH2QWvKEPJm0d9oXstWNPwZ7CbQFEgAAA=",
+  "color": "#949591",
+  "file": "spoonbill-feeding-a80964",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "spoonbill-in-flight": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYABgAPu1srFEppaQiqAqpMB2JZwC84BEc8fAAAuYMaxHsAAD+3q7dcYko+Ki8BxxzO4ZDmLfkbsnekkjvEf4nbIqMI/TX3py0hPBgAAA=",
+  "color": "#d0d3d9",
+  "file": "spoonbill-in-flight-0959d7",
+  "ratio": 1.0,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "spoonbill-nest-in-the-alders": {
+  "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQAAIN7W4ZKQEAAD+FSDTIpBJfm4nNxFk/3uWiRsRjyYVXgUj3IhZqU3Rl8dgQAA=",
+  "color": "#5f673b",
+  "file": "spoonbill-nest-in-the-alders-670002",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "storm-light-over-the-bay": {
+  "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoYABAAPu1Ct1apoqakGAEwHYlAE6ZQAFWJv9qR9mFr8ACet+yDoBrxOxLu1LOzJtlR7itheeXGurkYn1WiQ4IA",
+  "color": "#84878b",
+  "file": "storm-light-over-the-bay-54f63c",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "tern-fence-on-the-beach": {
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoYABAAPu1mq04ppaQiMAgBMB2JZQC2yCHXOg2NV0PeAMAA/tNISzKXcZMXocXLpeTEYjJ6O+JgAriD3u9tlWzGTxAAAA==",
+  "color": "#97928b",
+  "file": "tern-fence-on-the-beach-d3d921",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "texture-chalk-strata": {
+  "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAwCdASoYABgAPu1srlEtJaQqqAqpoB2JZwDH5BlIqvNolAD+7GUtITLiDHo1sSc5xk/W/7CgPOvgzbK/JEF0AAA=",
+  "color": "#cac7bf",
+  "file": "texture-chalk-strata-64c7e0",
+  "ratio": 1.0,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "texture-picnic-cloth": {
+  "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASoYABgAPu1wsFKppiSiqAgBMB2JaQDI1BaoSgAA/ti1o6jHyQG+lZhpaom+AAAA",
+  "color": "#959f9e",
+  "file": "texture-picnic-cloth-2965d2",
+  "ratio": 1.0,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "texture-sailcloth": {
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQBACdASoYABgAPu1wsFIppiSiqAgBMB2JZwDImBZmKkrqlPizxhjG6d7nGAAA/um+GERFC6EWWkM8JHv8sQJlFy+bZaJOyDpgAA==",
+  "color": "#bdb4a4",
+  "file": "texture-sailcloth-b56407",
+  "ratio": 1.0,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "texture-sand-ripples": {
+  "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoYABgAPu1oqU2tJiQiMAgBoB2JZwDNhC3ETH2izawAAP7DVl3dAfmn9FTuRrbu3lJ2JfxrajsQ1+15MyTsuAAA",
+  "color": "#8a887d",
+  "file": "texture-sand-ripples-5b65f8",
+  "ratio": 1.0,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "the-archive-room": {
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZQCdAB04qRhe0VGe0vDwAPzapdkHwQJU2nuRnM6dje5Z9EGWrn0QQrdnKR0bwQKSJ1pKTtd7gR5s/oxz2xUR3rAAAA==",
+  "color": "#6d6152",
+  "file": "the-archive-room-3fc559",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "the-breach-at-night": {
+  "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQBACdASoYABgAPu1kqk6ppaOiKA1RMB2JQBhQAiO9O2ECu8PXQdDq7ayTDcNS4AD+6+r4BU+5KUjELXcMZW28GUJ5AbekCqAtRI0bShQVvFLEZ80s0PmIwBzIbDy0gTePWAAA",
+  "color": "#2d343a",
+  "file": "the-breach-at-night-777e05",
+  "ratio": 1.0,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "the-coast-from-above": {
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoYABAALrV2u12jqampiYC0SgCdAEO1DbftF7k2UipOxAD+3/RXif56dcnbWXzbjxDMj45eGTV1sXbOz3kK6Usk/XPUmwexMYXwAA==",
+  "color": "#80817a",
+  "file": "the-coast-from-above-47033c",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "the-first-park-sign": {
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQBfJBDrX2c+T/coLAAD+5yyBBwLIznacCaNu3oFPhQofmvTNygRxoVKy/t1XLrWB4zZbdcdiAA==",
+  "color": "#a4a390",
+  "file": "the-first-park-sign-510c2a",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "the-maison-du-parc": {
+  "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdIMgCAhO1Kt++BAc7EjxAAP5fGcLcxrMaG3aATAyGaRvJjKrUd0nAULVYHgueueyNhJxvBXZSDjlMmYXYbOkAAAAA",
+  "color": "#767c7d",
+  "file": "the-maison-du-parc-f1420d",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1600,
+   2400
+  ]
+ },
+ "the-old-mill": {
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYABAAPu1kq04ppaQiMAgBMB2JZQC/OCHKL46AVVIccKN/ngD+jD9Zc1jeJ4BBz9laI7QBXunwwn4xov/jdQIzKKeVD0gDu/UC/U17AAA=",
+  "color": "#959999",
+  "file": "the-old-mill-f8016d",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "the-vergny-breach": {
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JQBdgAbMJWeeQ2nmgAAD9iMCYOWrwVl2MY4BiNdbvYx5+Ugq9uw2tM6SshkGmSN6Arv16+8kGAA==",
+  "color": "#746f57",
+  "file": "the-vergny-breach-7a7b43",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "the-visitor-centre": {
+  "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCdABhhDnF113WqvnyQAM4kfnEVHwH5Fq5T1oJ/pgV8ebAREtBF12ME9WIS9Ym3eXmfjJ6pjRcPWZiNt1/jQAA=",
+  "color": "#7e7867",
+  "file": "the-visitor-centre-7ffffa",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "thrift-on-the-cliff-top": {
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBWABDdxt/WxVmOD8cAA/q68OkPBU4sJOzid8SGOlmc3pKNtxNfE3CtnEZlxjEzi7lv+W7uD9YAA",
+  "color": "#797a66",
+  "file": "thrift-on-the-cliff-top-9ea3e1",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ },
+ "wet-meadow-with-cattle": {
+  "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoYABAAPu1kq04ppaQiMAgBMB2JZAC1GoADThAq0StqTsCD1AD+7UIRyhEJ7lQQMeN8byllayrA+MXeYvmKIKDD0OIykiAA",
+  "color": "#9c997a",
+  "file": "wet-meadow-with-cattle-caf407",
+  "ratio": 1.5,
+  "widths": [
+   640,
+   1024,
+   1248
+  ]
+ }
+}
