@@ -47,7 +47,7 @@ export const startScroll = () => lenis?.start();
 // Runs on every scroll frame, so it never reads layout: the scroll range is measured once per
 // ScrollTrigger refresh (load, resize, accordions) and each write happens only when its value changes.
 const navEl = () => $('#nav')!;
-let lastY = 0, range = 0, solid: boolean | null = null, prog = '';
+let lastY = 0, range = 0, solid: boolean | null = null, hid = false, prog = '';
 let navCache: { nav: HTMLElement; bar: HTMLElement } | null = null;
 const measureRange = () => { range = document.documentElement.scrollHeight - window.innerHeight; };
 function onScroll() {
@@ -56,8 +56,9 @@ function onScroll() {
   const s = y > 60;
   if (s !== solid) { solid = s; nav.classList.toggle('is-solid', s); }
   if (!document.body.classList.contains('menu-on')) {
-    if (y > lastY + 6 && y > 420) nav.classList.add('is-hidden');
-    else if (y < lastY - 6) nav.classList.remove('is-hidden');
+    // only write when it changes: classList.add on a class that is already there still dirties the element
+    if (y > lastY + 6 && y > 420) { if (!hid) { hid = true; nav.classList.add('is-hidden'); } }
+    else if (y < lastY - 6) { if (hid) { hid = false; nav.classList.remove('is-hidden'); } }
   }
   lastY = y;
   const p = `scaleX(${range > 0 ? Math.min(1, y / range).toFixed(4) : 0})`;
@@ -82,7 +83,7 @@ export function initNav() {
     menu.setAttribute('aria-hidden', String(!open)); btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     if (open) {
-      stopScroll(); nav.classList.remove('is-hidden');
+      stopScroll(); nav.classList.remove('is-hidden'); hid = false;
       if (!env.reduce) gsap.fromTo(links, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.05, delay: 0.25 });
       setTimeout(() => links[0]?.focus(), 300);
     } else { startScroll(); }

@@ -45,6 +45,13 @@ Every photo slot is a tinted placeholder whose caption names the shot. The site 
 
 Images 56 to 60 are backgrounds, not slots. 56-59 are textures: until they exist, plain sections get drawn textures (sand ripples, map contour lines, a gingham picnic cloth, a linen weave and a swaying band of marram grass), made as seamless SVG tiles by `node tools/make-textures.mjs` into `src/tx/` and used as CSS masks so they follow the theme colours. Once a texture photo is built it replaces its drawing everywhere. 60 is the footer picture, which goes under the animated sea, mist and lettering.
 
+## How photos load
+
+- Only the first section's photos are written with a normal `src`/`srcset`. Every other photo is generated with `data-hold-srcset` instead, so nothing starts early, with the wrong file, or in competition with the first screen. `src/photos.ts` measures each frame, then puts the sources back as the photo comes near (and once the first screen is in).
+- The hero's later background slides (about 380 KB each) are fetched one at a time, just before their turn. The four texture photos are fetched after the page's own photos and only then replace the drawn textures.
+- `sizes` caps screens sharper than 2x at the 2x file. Slow links (3G, under 3 Mbps, Save-Data, or `?slow` in the address) get 1x first and are sharpened one photo at a time once the page is in.
+- `public/sw.js` keeps photos in a cache of their own (GitHub Pages lets a browser reuse them for only ten minutes). It never touches pages, scripts or styles. Rename a photo to replace it.
+
 ## Print, depth and kinetic type
 
 - **Halftone and dither.** `tools/make-dither.mjs` draws the 45 degree halftone ramp, the 8x8 Bayer ramp and the dot screen into `src/tx/`; `src/styles/fx.css` uses them as masks (so they follow the theme). Photos get dots swelling at the bottom edge, the hero and field-note heroes dissolve into pixels under their text, and card photos carry a faint print screen that opens around the cursor (`src/print.ts`).

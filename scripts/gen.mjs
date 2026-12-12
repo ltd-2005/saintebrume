@@ -32,7 +32,16 @@ const slots = new Map(); // slot -> caption, written to PHOTOS.md so the photo l
 // texture name in main.css -> photo key in photo-map.mjs
 const TEXTURES = [['ripple', 'texture-sand-ripples'], ['contour', 'texture-chalk-strata'], ['gingham', 'texture-picnic-cloth'], ['linen', 'texture-sailcloth']];
 const photoOf = Object.fromEntries(photoSets.flatMap((p) => p.slots.map((s) => [s, p.key])));
-function photo(label, sizes) {
+// Screens sharper than 2x get the 2x file: nobody can see the difference at arm's length and the file is
+// about half the size. `min-resolution` in `sizes` is read by the browser's preload scanner, so this also
+// holds for first-screen photos, which start loading before any script runs.
+function capSizes(sizes) {
+  const terms = sizes.split(/,\s*(?![^()]*\))/);
+  const hi = terms.map((t) => { const m = t.match(/^(\(.*\))\s+([^()\s]+)$/); const cond = m ? ` and ${m[1]}` : ''; return `(min-resolution: 2.5dppx)${cond} calc(${m ? m[2] : t} * 2 / 3)`; });
+  return [...hi, ...terms].join(', ');
+}
+function photo(label, rawSizes) {
+  const sizes = capSizes(rawSizes);
   const slot = slotOf(label); slots.set(slot, label);
   const m = photos[photoOf[slot] || slot]; if (!m) return null;
   const set = (ext) => m.widths.map((w) => `photos/${m.file}-${w}.${ext} ${w}w`).join(', ');
@@ -90,11 +99,11 @@ const shareBtn = (id) => `<button type="button" class="share" data-share="${id}"
 function layout({ file, title, desc, page, body, depth = 0, active = '', chapterLabel = '' }) {
   const b = depth ? '../' : '';
   const cur = chap(active);
-  // background texture photos (56-59), once built, replace the drawn textures: <html class="txp-ripple" style="--txp-ripple:url(...)">
+  // background texture photos (56-59), once built, replace the drawn textures: <html data-txp="ripple=photos/x.webp">; src/photos.ts adds the class and the variable once the photo is in
   const txp = TEXTURES.filter(([, key]) => photos[key]).map(([name, key]) => [name, `${b}photos/${photos[key].file}-${photos[key].widths.find((w) => w >= 1600) || photos[key].widths.at(-1)}.webp`]);
   const footPic = ph('The bay at dusk from the dunes', ['#3E5F64', '#16292E'], { tag: 'div', cls: 'fs-photo', r: '16/9', sizes: '100vw' });
   const html = `<!DOCTYPE html>
-<html lang="en"${txp.length ? ` class="${txp.map(([n]) => `txp-${n}`).join(' ')}" data-txp="${txp.map(([n, u]) => `${n}=${u}`).join(' ')}"` : ''}>
+<html lang="en"${txp.length ? ` data-txp="${txp.map(([n, u]) => `${n}=${u}`).join(' ')}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -108,7 +117,7 @@ function layout({ file, title, desc, page, body, depth = 0, active = '', chapter
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F2328'/%3E%3Cpath d='M5 20c4-1 7 1 11 0s8-3 11-1v4a13 13 0 0 1-22 0z' fill='%234C7A7C'/%3E%3Cpath d='M8 19 11 8h5l1 11z' fill='%23EDEFEA'/%3E%3Ccircle cx='23' cy='11' r='3' fill='%23D9466F'/%3E%3C/svg%3E">
 <script>
-  (function(){var d=document.documentElement;d.classList.add('js');(d.dataset.txp||'').split(' ').forEach(function(t){var k=t.split('=');if(k[1])d.style.setProperty('--txp-'+k[0],'url("'+new URL(k[1],location.href).href+'")')});try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
+  (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('sb-theme');if(t)d.dataset.theme=t}catch(e){}
   setTimeout(function(){if(!d.classList.contains('ready'))d.classList.add('ready','failsafe')},4000)})();
 </script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2">
@@ -200,15 +209,27 @@ ${body}
 // stay lazy and src/photos.ts fetches them ahead of the scroll.
 function firstScreen(html, b) {
   html = html.replace(/(src|srcset)="(photos\/[^"]+)"/g, (_m, a, v) => `${a}="${v.split(', ').map((x) => b + x).join(', ')}"`);
-  const i = html.indexOf('id="top"'); if (i < 0) return html;
+  const i = html.indexOf('id="top"'); if (i < 0) return hold(html, b);
   const j = html.indexOf('</section>', i);
   let n = 0;
-  const top = html.slice(i, j).replace(/ loading="lazy"/g, () => (n++ ? ' loading="eager"' : ' loading="eager" fetchpriority="high"'));
+  const top = html.slice(i, j).replace(/ loading="lazy"/g, () => (n++ ? ' loading="eager"' : ' loading="eager" fetchpriority="high"'))
+    // the hero's later background slides are not on screen yet: they must not share the link with the first one
+    .replace(/<div class="hb ">[\s\S]*?<\/picture>/g, (m) => m.replace(/ loading="eager"( fetchpriority="high")?/, ' loading="lazy"'));
   // the first photo is the biggest paint of the page: ask for it in <head>, before the body is even parsed
   const src = top.match(/<source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)"/);
   let head = html.slice(0, i);
   if (src) head = head.replace('<script type="module"', `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="${src[1]}" imagesizes="${src[2]}">\n<script type="module"`);
-  return head + top + html.slice(j);
+  return hold(head + top + html.slice(j), b);
+}
+
+// Every photo that is not on the first screen is written without src/srcset (kept in data-hold-srcset), so the
+// browser's preload scanner cannot start it with the wrong file or while the first screen is still arriving.
+// src/photos.ts measures its frame, then restores the sources as the photo comes near (see unhold).
+function hold(html, b) {
+  html = html.replace('<html lang="en"', `<html lang="en" data-root="${b || './'}"`);
+  return html.replace(/<picture>(?:(?!<\/picture>)[\s\S])*?<\/picture>/g, (pic) => (pic.includes(' loading="lazy"')
+    ? pic.replace(/ srcset="/g, ' data-hold-srcset="').replace(/ src="[^"]*"/, '')
+    : pic));
 }
 
 /* ---------- report blocks (shared by every chapter) ---------- */
