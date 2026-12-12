@@ -15,6 +15,18 @@ import { kinetic } from './kinetic';
 import { bayAudio } from './audio';
 import { printLens } from './print';
 
+// A small worker keeps photos in its own cache: GitHub Pages lets a browser reuse them for only 10 minutes, so
+// on a far-away link every photo of a repeat visit would cost a round trip. Never touches pages, scripts or styles.
+function registerWorker() {
+  try {
+    if (!('serviceWorker' in navigator) || window.top !== window) return;
+    if (location.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    const url = new URL((document.documentElement.dataset.root || './') + 'sw.js', location.href).href;
+    const go = () => navigator.serviceWorker.register(url).catch(() => {});
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  } catch { /* storage or worker blocked: the site works without it */ }
+}
+
 async function boot() {
   watchPhotos();
   initScroll();
@@ -37,9 +49,12 @@ async function boot() {
   initTransitions();
   document.documentElement.classList.add('ready');
   ScrollTrigger.refresh();
-  await introVeil(firstPhotosReady());
+  const first = firstPhotosReady();
+  first.then(loadAhead); // the held photos start behind the curtain, as soon as the first screen is in
+  await introVeil(first);
   heroIntro?.();
   loadAhead();
+  registerWorker();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 

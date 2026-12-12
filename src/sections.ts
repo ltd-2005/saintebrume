@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import { $, $$, env, onView, scrollState, toast } from './core';
+import { warmPhoto } from './photos';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
@@ -14,9 +15,15 @@ export function hero(): (() => void) | undefined {
   const bgs = $$('.hb', h);
   if (bgs.length > 1 && !env.reduce) {
     let i = 0;
+    // the next slide only comes in once its photo has arrived (the later slides are held back until the first screen is in)
+    const photoOf = (b: HTMLElement) => $<HTMLImageElement>('img.ph-photo', b);
+    const arrived = (b: HTMLElement) => { const im = photoOf(b); return !im || im.classList.contains('ok'); };
     setInterval(() => {
       if (document.hidden || scrollState.y > innerHeight) return;
-      bgs[i].classList.remove('is-on'); i = (i + 1) % bgs.length; bgs[i].classList.add('is-on');
+      const nx = (i + 1) % bgs.length;
+      if (!arrived(bgs[nx])) { warmPhoto(photoOf(bgs[nx])); return; }
+      bgs[i].classList.remove('is-on'); i = nx; bgs[i].classList.add('is-on');
+      setTimeout(() => warmPhoto(photoOf(bgs[(i + 1) % bgs.length])), 900); // the next one starts arriving while this one is shown
     }, 5200);
   }
   const words = $$('.hw-in', h); const front = $$('.hf', h);
