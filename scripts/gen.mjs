@@ -456,13 +456,11 @@ const AB = [
 function homePage() {
   const b = '';
   const words = ['Where', 'the', '<em>wild</em>', 'coast', 'comes', 'back'];
-  const front = home.heroFront.map((p, i) => `<div class="hf hf-${i}"><div class="hf-d" data-depth="${[0.05, 0.08, 0.04, 0.09, 0.06, 0.1, 0.05][i]}">${shaped(p, ['circle', 'arch', 'pebble', 'circle', 'leaf', 'seed', 'circle'][i], { r: ['1/1', '3/4', '4/5', '1/1', '4/5', '3/4', '1/1'][i], line: false, sizes: '250px' })}</div></div>`).join('');
   const body = `
 <section class="hero" id="top" data-chapter="Where the wild coast comes back" data-nav="dark">
   <div class="hero-bg" aria-hidden="true">${home.heroBack.map((p, i) => `<div class="hb ${i === 0 ? 'is-on' : ''}">${php(p, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>`).join('')}<div class="hero-scrim"></div></div>
   <div class="hero-stage">
     <h1 class="hero-t" data-kin="300" aria-label="Where the wild coast comes back">${words.map((w, i) => `<span class="hw hw-${i}" aria-hidden="true"><span class="hw-in">${w}</span></span>`).join(' ')}</h1>
-    <div class="hero-front" aria-hidden="true">${front}</div>
   </div>
   <div class="hero-foot wrap">
     <p class="hero-sub">${esc(survey.line)}. What ${survey.n} residents and visitors told us about the coast in ${survey.year}.</p>

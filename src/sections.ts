@@ -26,27 +26,20 @@ export function hero(): (() => void) | undefined {
       setTimeout(() => warmPhoto(photoOf(bgs[(i + 1) % bgs.length])), 900); // the next one starts arriving while this one is shown
     }, 5200);
   }
-  const words = $$('.hw-in', h); const front = $$('.hf', h);
+  const words = $$('.hw-in', h);
   const foot = $$('.hero-foot > *', h);
   if (env.reduce) return;
   gsap.set(words, { yPercent: 115, rotate: 4 });
-  gsap.set(front.map((f) => $('.shp', f)), { scale: 0.3, opacity: 0, rotate: () => gsap.utils.random(-14, 14) });
   gsap.set(foot, { opacity: 0, y: 24 });
 
-  // leaving the hero: photos fly outward at their own depth, the title sinks and fades, the background settles
-  const cx = innerWidth / 2;
+  // leaving the hero: the title sinks and fades, the background settles
   gsap.timeline({ scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: 0.6 } })
     .to('.hero-t', { yPercent: 28, scale: 0.92, opacity: 0.2, ease: 'none' }, 0)
-    .to('.hero-bg', { scale: 1.12, ease: 'none' }, 0)
-    .to(front, {
-      x: (_i, el: HTMLElement) => { const r = el.getBoundingClientRect(); return (r.left + r.width / 2 - cx) * 0.8; },
-      y: (i) => -innerHeight * (0.25 + (i % 3) * 0.15), scale: (i) => 1.15 + (i % 2) * 0.3, rotate: (i) => (i % 2 ? 10 : -10), ease: 'none',
-    }, 0);
+    .to('.hero-bg', { scale: 1.12, ease: 'none' }, 0);
 
   return () => {
     gsap.timeline()
       .to(words, { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.08 })
-      .to(front.map((f) => $('.shp', f)), { scale: 1, opacity: 1, rotate: 0, duration: 1.3, ease: 'back.out(1.5)', stagger: { each: 0.09, from: 'random' } }, 0.35)
       .to(foot, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }, 0.7);
   };
 }
