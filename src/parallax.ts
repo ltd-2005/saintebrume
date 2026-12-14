@@ -19,6 +19,7 @@ if (env.fine) {
 }
 
 interface Frame { img: HTMLElement; pic: HTMLElement; top: number; h: number; on: boolean; pan: number; last: string }
+interface Fly { el: HTMLElement; box: HTMLElement; top: number; h: number; on: boolean; amp: number; last: string }
 interface Layer { el: HTMLElement; kx: number; ky: number; sy: number; box: { live: boolean }; last: string }
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -30,6 +31,8 @@ const PAN: [string, number][] = [['.chead-ph', 1.6], ['.nhero-ph', 1.4]];
 export function depthLayers() {
   const frames: Frame[] = [];
   const layers: Layer[] = [];
+  const flies: Fly[] = [];
+  let dirty = true; // something came into range: write its position even if the page is not moving
   const pointer = env.fine && !env.reduce;
 
   /* ---------- photos: pan inside the frame with the scroll ---------- */
@@ -45,6 +48,23 @@ export function depthLayers() {
       const pan = (PAN.find(([s]) => pic.closest(s)) || [0, 0])[1] as number;
       const f: Frame = { img, pic, top: 0, h: 0, on: false, pan: pointer ? pan : 0, last: '' };
       frames.push(f); byPic.set(pic, f); io.observe(pic);
+    });
+  }
+
+  /* ---------- floating photos beside the small edge paragraphs: each travels against the page at its own depth ---------- */
+  if (!env.reduce) {
+    const byBox = new Map<Element, Fly[]>();
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      byBox.get(e.target)?.forEach((f) => { f.on = e.isIntersecting; });
+      e.target.closest('.pe')?.classList.toggle('fy-on', e.isIntersecting); // layer hint only while it is near
+      if (e.isIntersecting) dirty = true;
+    }), { rootMargin: '40% 0px' });
+    $$('[data-fly]').forEach((el) => {
+      const box = el.closest('.pe-in') as HTMLElement | null; if (!box) return;
+      const f: Fly = { el, box, top: 0, h: 0, on: false, amp: +(el.dataset.fly || 0), last: '' };
+      flies.push(f);
+      if (!byBox.has(box)) { byBox.set(box, []); io.observe(box); }
+      byBox.get(box)!.push(f);
     });
   }
 
@@ -78,6 +98,8 @@ export function depthLayers() {
     const y = window.scrollY;
     const rects = frames.map((f) => f.pic.getBoundingClientRect());
     frames.forEach((f, i) => { f.top = rects[i].top + y; f.h = rects[i].height; });
+    flies.forEach((f) => { const r = f.box.getBoundingClientRect(); f.top = r.top + y; f.h = r.height; });
+    dirty = true;
   };
   ScrollTrigger.addEventListener('refresh', measure);
   measure();
@@ -87,7 +109,8 @@ export function depthLayers() {
     const y = scrollState.y, vh = innerHeight;
     const scrolled = y !== lastY; lastY = y;
     const settling = Math.abs(cursor.tx - cursor.x) > 0.0008 || Math.abs(cursor.ty - cursor.y) > 0.0008;
-    if (!scrolled && !settling) return;
+    if (!scrolled && !settling && !dirty) return;
+    dirty = false;
     if (settling) { cursor.x += (cursor.tx - cursor.x) * 0.075; cursor.y += (cursor.ty - cursor.y) * 0.075; }
 
     // photo frames
@@ -98,6 +121,16 @@ export function depthLayers() {
         const tx = f.pan ? -cursor.x * f.pan : 0, ty = -n * 4.2 - (f.pan ? cursor.y * f.pan : 0);
         const v = `${tx.toFixed(2)}% ${ty.toFixed(2)}%`;
         if (v !== f.last) { f.img.style.translate = v; f.last = v; }
+      }
+    }
+    // floating photos: on phones they travel half as far
+    if (flies.length) {
+      const k = (vh / 100) * (innerWidth < 768 ? 0.5 : 1);
+      for (const f of flies) {
+        if (!f.on) continue;
+        const n = clamp((f.top + f.h / 2 - y - vh / 2) / (vh / 2 + f.h / 2), -1.15, 1.15);
+        const v = `0 ${(-n * f.amp * k).toFixed(1)}px`;
+        if (v !== f.last) { f.el.style.translate = v; f.last = v; }
       }
     }
     // cursor layers

@@ -3,7 +3,7 @@ import './styles/fx.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initNav, initScroll, initTheme, initTransitions, introVeil } from './core';
-import { counters, lightText, reveals, splitHeadings } from './reveal';
+import { counters, lightText, reveal3d, reveals, splitHeadings } from './reveal';
 import { cursorTag, depth, magnetic, previewList, rollLabels, tilt } from './pointer';
 import * as S from './sections';
 import { firstPhotosReady, loadAhead, watchPhotos } from './photos';
@@ -38,6 +38,7 @@ async function boot() {
   await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]);
   splitHeadings();
   lightText();
+  reveal3d();
   reveals();
   counters();
   S.shapes(); S.trails(); S.cine(); S.imgScroll(); S.drift(); S.marquee(); S.deepZones(); notePages(); S.menuPreview();
