@@ -96,35 +96,7 @@ function field(W, H, n, maxK) {
   writeFileSync(join(out, 'contour.svg'), svg(W, H, `<g fill="none" stroke="#000" stroke-linejoin="round">${body}</g>`));
 }
 
-/* 3. marram grass: blades and seed heads rising from the bottom edge, wrapped so the band repeats sideways */
-function grass(name, { W = 1400, H = 260, n = 260, tall = 1, seedN = 9, s = 41 }) {
-  seed = s;
-  const blades = [];
-  for (let k = 0; k < n; k++) {
-    const x = rnd() * W, h = H * (0.18 + Math.pow(rnd(), 1.6) * 0.78) * tall, lean = (rnd() - 0.45) * h * 0.55, w = 1.4 + rnd() * 3.2;
-    blades.push({ x, h: Math.min(h, H - 4), lean, w });
-  }
-  const one = ({ x, h, lean, w }) => {
-    const tx = x + lean, ty = H - h, cx = x + lean * 0.15, cy = H - h * 0.55;
-    // a thin tapering leaf: up one side, back down the other
-    return `M${f(x - w / 2)} ${H}Q${f(cx - w / 3)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx + w / 3)} ${f(cy)} ${f(x + w / 2)} ${H}Z`;
-  };
-  let d = '';
-  for (const b of blades) for (const dx of [-W, 0, W]) if (b.x + dx + Math.abs(b.lean) + 10 > 0 && b.x + dx - Math.abs(b.lean) - 10 < W) d += one({ ...b, x: b.x + dx });
-  // seed heads: a few taller stems with a slim spike at the top
-  let heads = '';
-  for (let k = 0; k < seedN; k++) {
-    const x = 40 + rnd() * (W - 80), h = H * (0.7 + rnd() * 0.28) * tall, lean = (rnd() - 0.5) * 60;
-    const tx = x + lean, ty = H - h;
-    heads += `<path d="M${f(x)} ${H}Q${f(x + lean * 0.2)} ${f(H - h * 0.5)} ${f(tx)} ${f(ty + 34)}" fill="none" stroke="#000" stroke-width="1.6"/>`;
-    heads += `<path d="M${f(tx)} ${f(ty + 40)}C${f(tx - 4)} ${f(ty + 22)} ${f(tx - 2)} ${f(ty + 6)} ${f(tx + lean * 0.06)} ${f(ty)}C${f(tx + 3)} ${f(ty + 8)} ${f(tx + 5)} ${f(ty + 24)} ${f(tx)} ${f(ty + 40)}Z"/>`;
-  }
-  writeFileSync(join(out, `${name}.svg`), svg(W, H, `<path d="${d}"/>${heads}`));
-}
-grass('grass-back', { n: 300, tall: 0.75, seedN: 6, s: 41 });
-grass('grass-front', { n: 170, tall: 1, seedN: 8, s: 97 });
-
-/* 4. picnic cloth: a woven gingham check with thread lines, the kind spread out on the dunes */
+/* 3. picnic cloth: a woven gingham check with thread lines, the kind spread out on the dunes */
 {
   const S = 64, B = 32; // check size, band width
   let threads = '';
@@ -136,7 +108,7 @@ grass('grass-front', { n: 170, tall: 1, seedN: 8, s: 97 });
   writeFileSync(join(out, 'gingham.svg'), svg(S, S, body));
 }
 
-/* 5. linen: a fine irregular weave for cards and quiet panels */
+/* 4. linen: a fine irregular weave for cards and quiet panels */
 {
   seed = 5;
   const S = 120;
