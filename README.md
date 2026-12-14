@@ -43,7 +43,7 @@ Every photo slot is a tinted placeholder whose caption names the shot. The site 
 2. Run `python3 tools/make-photos.py <folder>` (needs `pip install pillow numpy`). It writes AVIF + WebP at up to four widths to `public/photos/`, choosing each file's quality by SSIM (>= 0.96 against the original), plus `photos.json` with the colour and a tiny blurred preview.
 3. Run `npm run build`. Slots with a photo switch over by themselves; the rest stay placeholders.
 
-Images 56 to 60 are backgrounds, not slots. 56-59 are textures: until they exist, plain sections get drawn textures (sand ripples, map contour lines, a gingham picnic cloth, a linen weave and a swaying band of marram grass), made as seamless SVG tiles by `node tools/make-textures.mjs` into `src/tx/` and used as CSS masks so they follow the theme colours. Once a texture photo is built it replaces its drawing everywhere. 60 is the footer picture, which goes under the animated sea, mist and lettering.
+Images 56 to 60 are backgrounds, not slots. 56-59 are textures: until they exist, plain sections get drawn textures (sand ripples, map contour lines, a gingham picnic cloth and a linen weave), made as seamless SVG tiles by `node tools/make-textures.mjs` into `src/tx/` and used as CSS masks so they follow the theme colours. Once a texture photo is built it replaces its drawing everywhere. 60 is the footer picture, which goes under the animated sea, mist and lettering.
 
 ## How photos load
 

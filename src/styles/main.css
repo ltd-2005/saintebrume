@@ -93,8 +93,7 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
 /* ---------- textures ----------
    Plain chalk sections get a ground of their own, drawn as seamless SVG tiles (tools/make-textures.mjs) and
    used as masks, so the colour follows the theme and the dark chapter. Edges fade out so sections never meet in a seam.
-   ripple: sand ripples at low tide; contour: a survey map of the dunes; gingham: a picnic cloth; linen: woven cloth;
-   grass: a band of marram along the bottom that sways in the wind.
+   ripple: sand ripples at low tide; contour: a survey map of the dunes; gingham: a picnic cloth; linen: woven cloth.
    When a real texture photo is built (photos 56-59), <html> gets .txp-<name> and the photo replaces the drawing. */
 :is(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist) { isolation: isolate; }
 :where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
@@ -113,20 +112,6 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
 :is(#stories.prog, .team, .months) { --tx: url('../tx/gingham.svg'); --tx-s: 46px; --tx-c: var(--sea); --tx-o: .075; --tx-f: 22%; }
 .tix-sec { --tx: url('../tx/gingham.svg'); --tx-s: 52px; --tx-c: var(--rose); --tx-o: .07; --tx-f: 18%; }
 :is(.trail--q, .faq, .slist) { --tx: url('../tx/linen.svg'); --tx-s: 120px; --tx-o: .07; --tx-f: 8%; }
-
-/* marram grass along the bottom of a section: two bands, back and front, each swaying at its own pace */
-:is(#wildlife.prog, .closing, .vol, .seasons, .wl) { isolation: isolate; --grass: clamp(130px, 16vw, 230px); padding-bottom: calc(var(--sec) * .6 + var(--grass) * .7); }
-:is(#wildlife.prog, .closing, .vol, .seasons, .wl)::before, :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after {
-  content: ''; position: absolute; left: -2%; right: -2%; bottom: 0; z-index: -1; pointer-events: none; background: var(--sea);
-  transform-origin: 50% 100%; will-change: transform; animation: sway 7s var(--quiet) infinite alternate;
-}
-:is(#wildlife.prog, .closing, .vol, .seasons, .wl)::before { height: calc(var(--grass) * .8); opacity: .16; -webkit-mask: url('../tx/grass-back.svg') 0 100% / auto 100% repeat-x; mask: url('../tx/grass-back.svg') 0 100% / auto 100% repeat-x; animation-duration: 9s; animation-delay: -3s; }
-:is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after { height: var(--grass); opacity: .26; -webkit-mask: url('../tx/grass-front.svg') 37% 100% / auto 100% repeat-x; mask: url('../tx/grass-front.svg') 37% 100% / auto 100% repeat-x; }
-:root.is-deep :is(.closing)::after, :root[data-theme="dark"] :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after { opacity: .34; }
-/* the grass stands on the next section's divider line: no gap between them */
-:is(#wildlife.prog, .closing, .vol, .seasons, .wl) + * { margin-top: 0; }
-@keyframes sway { from { transform: skewX(-2.4deg); } to { transform: skewX(2.6deg) scaleY(.97); } }
-@media (prefers-reduced-motion: reduce) { :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::before, :is(#wildlife.prog, .closing, .vol, .seasons, .wl)::after { animation: none; } }
 
 /* real texture photos, once built: a photo in place of the drawing, still faded at the edges */
 .txp-ripple :is(.stats, .chead, .dpoint, .nlead, .meet)::before { --tx-img: var(--txp-ripple); }
@@ -611,7 +596,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .closing-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
 /* related content */
-.related { border-top: 1px solid var(--line); margin-top: var(--sec); }
+.related { margin-top: 0; }
 .related-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 72px); }
 .related-head p { color: var(--muted); }
 .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); }
