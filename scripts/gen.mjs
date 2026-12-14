@@ -17,6 +17,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bySlug = (list, s) => list.find((x) => x.slug === s);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const chap = (k) => chapters.find((c) => c.key === k);
+const animalPh = (s) => { const a = bySlug(animals, s); return { l: a.name, c: a.c }; };
+const homePh = (l) => home.about.concat(home.trail1, home.trail3, home.circles).find((p) => p.l === l);
 
 /* ---------- small building blocks ---------- */
 
@@ -246,11 +248,64 @@ function chapterHead({ n, title, sub = survey.line, p, meta = '', id = 'top' }) 
 </section>`;
 }
 
-function intro(h, ps, { id = '', label = '' } = {}) {
+// Bold the first sentence of a paragraph that carries no emphasis markers of its own, so a big paragraph always
+// has a heavy and a light weight in it.
+const autoBold = (t) => (/==|\*\*|\^\^/.test(t) ? t : t.replace(/^(.+?[.!?])(\s|$)/, '**$1**$2'));
+
+// Intro paragraphs come in three layouts: split (heading left, text right), wide (one big bold paragraph across the
+// whole screen, the rest small underneath) and edge (small text against one edge, photos floating beside it).
+function intro(h, ps, { id = '', label = '', variant = 'split', side = 'l', imgs = [] } = {}) {
+  if (variant === 'wide') return wide(h, ps, { id, label });
+  if (variant === 'edge') return edge(h, ps, { id, label, side, imgs });
   return `<section class="sec intro" ${id ? `id="${id}"` : ''} data-chapter="${esc(label || h.replace(/<[^>]+>/g, ''))}">
   <div class="wrap intro-in">
     ${split(h, 'h2', 'h2 intro-h')}
     <div class="intro-p">${ps.map((t) => `<p data-r="up">${t}</p>`).join('')}</div>
+  </div>
+</section>`;
+}
+
+// Wide: the first paragraph is set huge and bold edge to edge and fills in word by word as you read; any others
+// sit small in two columns underneath. The heading drops to a small line above it.
+function wide(h, ps, { id = '', label = '' } = {}) {
+  const [first, ...rest] = ps;
+  return `<section class="sec pw" ${id ? `id="${id}"` : ''} data-chapter="${esc(label || h.replace(/<[^>]+>/g, ''))}">
+  <div class="pw-in">
+    ${split(h, 'h2', 'pw-h')}
+    <p class="pw-p" data-3d="big">${autoBold(first)}</p>
+    ${rest.length ? `<div class="pw-rest">${rest.map((t) => `<p data-3d>${t}</p>`).join('')}</div>` : ''}
+  </div>
+</section>`;
+}
+
+// Edge: a narrow column of small text against the left or right edge of the screen, and three photos floating in the
+// space beside it. Each photo sits at its own depth (data-fly = how far it travels against the page, in % of the
+// screen height; the sign says whether it lags or runs ahead), set by src/parallax.ts.
+// x, y: % of the floating area from the far edge and from the top; w: width in vw.
+const EDGE_SETS = [
+  [{ x: 34, y: 2, w: 19, r: '4/5', s: 'arch', f: 10 }, { x: 68, y: 26, w: 13, r: '1/1', s: 'circle', f: -16 }, { x: 50, y: 62, w: 24, r: '3/2', s: 'rect', f: 6 }],
+  [{ x: 38, y: 16, w: 15, r: '3/4', s: 'leaf', f: -16 }, { x: 60, y: 0, w: 24, r: '3/2', s: 'rect', f: 8 }, { x: 74, y: 56, w: 15, r: '4/5', s: 'pebble', f: -22 }],
+  [{ x: 36, y: 30, w: 24, r: '16/10', s: 'rect', f: -6 }, { x: 70, y: 4, w: 14, r: '4/5', s: 'seed', f: 16 }, { x: 56, y: 64, w: 14, r: '1/1', s: 'circle', f: -18 }],
+];
+let edgeN = 0;
+function edge(h, ps, { id = '', label = '', side = 'l', imgs = [] } = {}) {
+  const set = EDGE_SETS[edgeN++ % EDGE_SETS.length];
+  // only photos that exist: a label without a photo in src/photo-map.mjs would show a tinted placeholder
+  const real = imgs.filter((p) => photoOf[slotOf(p.l)]);
+  const pool = real.length ? real : imgs;
+  const flies = set.map((o, k) => {
+    const p = pool[k % pool.length]; if (!p) return '';
+    const sizes = '(min-width: 768px) 24vw, 66vw';
+    const pic = o.s === 'rect' ? php(p, { r: o.r, tag: 'figure', attrs: 'data-r="clip-up"', sizes }) : shaped(p, o.s, { r: o.r, sizes });
+    return `<div class="pe-f" style="--x:${o.x};--y:${o.y};--w:${o.w}" data-fly="${o.f}">${pic}</div>`;
+  }).join('');
+  return `<section class="sec pe pe--${side}" ${id ? `id="${id}"` : ''} data-chapter="${esc(label || h.replace(/<[^>]+>/g, '') || 'The story')}">
+  <div class="pe-in">
+    <div class="pe-t">
+      ${h ? split(h, 'h2', 'pe-h') : ''}
+      ${ps.map((t) => `<p data-3d>${t}</p>`).join('')}
+    </div>
+    <div class="pe-fly">${flies}</div>
   </div>
 </section>`;
 }
@@ -450,12 +505,14 @@ ${tmq(['Chalk cliff', 'Dune', 'Salt marsh', 'Wet meadow', 'Bay'], { label: 'Five
   </div>
 </section>
 
+${edge('Read the shore like a <em>local</em>', ['The park is walked, not driven. Waymarked paths follow the old customs track along the cliff, the boardwalk over the dunes and the dyke across the marsh, and every one of them is free.', 'Wardens pin the tide times to each car park at dawn. **Ask them where the seals are hauled out this week**, and they will tell you which hide has the best light.', 'Come at low water for the bay and at high water for the marsh. ==Nothing here is ever the same twice in one day.=='], { label: 'Read the shore like a local', side: 'l', imgs: ['Footprints on the flats', 'Fog on the cap', 'Waymark post with a thrift flower'].map(homePh) })}
+
 <section class="sec shapes trail" data-trail data-chapter="What helps a coast recover?">
   <div class="trail-imgs" aria-hidden="true">${home.trail3.map((p) => php(p, { r: '4/5', tag: 'div', cls: 'trail-i' })).join('')}</div>
   <div class="wrap">
     <div class="sec-head">${split('What helps a coast <em>recover</em>?', 'h2', 'h2 h2--big')}</div>
     <div class="shapes-grid">${home.shapes.map((s) => `<article class="shape-i" data-r="up"><h3 class="h3">${esc(s.t)}</h3><p class="shape-n">${esc(s.n)}</p><p>${esc(s.p)}</p></article>`).join('')}</div>
-    <p class="shapes-p" data-light>The park’s approach is simple to say and slow to do. ==Give the shore room,== keep people close without letting them trample it, and **let the families who know the bay set the rules with us.**</p>
+    <p class="shapes-p pw-p" data-3d="big">The park’s approach is simple to say and slow to do. ==Give the shore room,== keep people close without letting them trample it, and **let the families who know the bay set the rules with us.**</p>
   </div>
 </section>
 
@@ -499,7 +556,7 @@ function areasIndex() {
   const c = chap('areas');
   const body = `
 ${chapterHead({ n: c.n, title: 'Five landscapes, one <em>moving</em> shore', p: { l: 'The coast from the cap to the bay, aerial', c: c.c } })}
-${intro('The shore is one <em>system</em>', ['Chalk falls from the cliff and the sea grinds it into sand. The west wind piles the sand into dunes, the dunes shelter the meadows, and the marsh slows every tide before it reaches the villages.', '**Each landscape needs the others.** That is why the park manages all five together, and why it lets them move.'], { label: 'The shore is one system' })}
+${intro('The shore is one <em>system</em>', ['Chalk falls from the cliff and the sea grinds it into sand. **The west wind piles the sand into dunes,** the dunes shelter the meadows, and ==the marsh slows every tide== before it reaches the villages.', '**Each landscape needs the others.** That is why the park manages all five together, and why it lets them move.'], { label: 'The shore is one system', variant: 'wide' })}
 ${lefty(areas.map((a, i) => ({ p: { l: a.gallery[0], c: a.c }, k: `${String(i + 1).padStart(2, '0')}  ${a.kind}`, h: esc(a.name), t: esc(a.tagline), href: `areas/${a.slug}.html`, cta: `Explore ${a.name.split(' ')[0] === 'Baie' ? 'the bay' : a.name}` })), { head: 'Choose a <em>landscape</em>', label: 'Choose a landscape' })}
 ${dataPoint({ p: { l: 'Silt layers in a marsh creek', c: ['#DCE3DA', '#6F8463'] }, n: 14, suf: ' cm', t: 'The Vergny marsh has risen 14 centimetres since the sea wall was opened in 2014, faster than the sea.', lead: 'The marsh is <em>winning</em>' })}
 ${quote({ q: 'The marsh came back faster than any of our models said it would.', by: 'Margaux Leclercq', role: 'Coastal engineer' })}
@@ -519,7 +576,7 @@ function areaPage(a, i) {
   const [n0, ...restName] = a.name.split(' ');
   const body = `
 ${chapterHead({ n: `${chap('areas').n}.${i + 1}`, meta: a.kind, title: `${esc(n0)} <em>${esc(restName.join(' '))}</em>`, sub: a.tagline, p: { l: a.gallery[0], c: a.c } })}
-${intro(esc(a.intro.split('. ')[0]) + '.', [esc(a.intro.split('. ').slice(1).join('. ')), ...a.body.map(esc)], { label: 'About this landscape' })}
+${intro(esc(a.intro.split('. ')[0]) + '.', [esc(a.intro.split('. ').slice(1).join('. ')), ...a.body.map(esc)], { label: 'About this landscape', variant: 'edge', side: i % 2 ? 'r' : 'l', imgs: [4, 2, 5].map((k) => ({ l: a.gallery[k], c: a.c })) })}
 <section class="sec" data-chapter="In figures"><div class="wrap">${statRow(a.facts)}</div></section>
 ${imgScroll(a.highlights.map((h, k) => ({ p: { l: a.gallery[k + 1], c: a.c }, h: esc(h.t), t: esc(h.p), href: '../' + noteHref(a.gallery[k + 1]) })), { head: 'Three places to <em>stand</em>', label: 'Three places to stand' })}
 ${dataPoint({ p: { l: a.gallery[4], c: a.c }, n: +a.facts[2][0].replace(/,/g, ''), t: esc(a.facts[2][1]).replace(/^./, (m) => m.toUpperCase()) + ' in ' + esc(a.name) + '.', shape: ['seed', 'circle', 'arch', 'pebble', 'leaf'][i], lead: 'By the <em>numbers</em>' })}
@@ -548,7 +605,7 @@ function wildlifeIndex() {
   const c = chap('wildlife');
   const body = `
 ${chapterHead({ n: c.n, title: 'Living alongside the <em>wild</em>', p: { l: 'Seals hauled out on the outer bank', c: ['#D5DEDD', '#5B6B6B'] } })}
-${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, natterjacks and terns were rare or gone when the park began. ==None was reintroduced.== They returned once the park gave them water, open sand, quiet banks and time.', 'Sixteen species are counted every year. **Their numbers decide which beaches close, which paths open and when.**'], { label: 'They came back on their own' })}
+${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, natterjacks and terns were rare or gone when the park began. ==None was reintroduced.== They returned once the park gave them water, open sand, quiet banks and time.', 'Sixteen species are counted every year. **Their numbers decide which beaches close, which paths open and when.**'], { label: 'They came back on their own', variant: 'edge', side: 'r', imgs: ['eurasian-spoonbill', 'grey-seal', 'natterjack-toad'].map(animalPh) })}
 <section class="sec wl" id="species" data-chapter="Sixteen species">
   <div class="wrap">
     <div class="sec-head">${split('Sixteen species, counted every <em>year</em>', 'h2', 'h2')}</div>
@@ -571,7 +628,7 @@ function animalPage(a) {
   const [first, ...rest] = a.name.split(' ');
   const body = `
 ${chapterHead({ n: chap('wildlife').n, meta: `${a.group}, ${a.status}`, title: rest.length ? `${esc(first)} <em>${esc(rest.join(' '))}</em>` : `<em>${esc(first)}</em>`, sub: `${a.latin}. ${a.short}`, p: { l: a.name, c: a.c } })}
-${intro(esc(a.short), a.body.map(esc), { label: 'About' })}
+${intro(esc(a.short), a.body.map(esc), animals.indexOf(a) % 2 ? { label: 'About', variant: 'wide' } : { label: 'About', variant: 'edge', side: animals.indexOf(a) % 4 ? 'r' : 'l', imgs: [...rel.map((r) => ({ l: r.name, c: r.c })), { l: where[0].gallery[1], c: where[0].c }, { l: where[0].gallery[2], c: where[0].c }] })}
 <section class="sec" data-chapter="In figures"><div class="wrap">${statRow(a.facts)}</div></section>
 <section class="sec months" data-chapter="When to see it">
   <div class="wrap">
@@ -594,7 +651,7 @@ function storiesIndex() {
   const [feat, ...rest] = stories;
   const body = `
 ${chapterHead({ n: c.n, title: 'The people who know the <em>bay</em>', p: { l: 'Shrimp fisher walking out at dawn', c: ['#E8E3D3', '#A0926A'] } })}
-${intro('Memories, field reports and <em>interviews</em>', ['Rangers, shepherds, fishers and volunteers write about the coast they work on. Some of it is history. Most of it happened last winter.'], { label: 'Memories and field reports' })}
+${intro('Memories, field reports and <em>interviews</em>', ['Rangers, shepherds, fishers and volunteers write about the coast they work on. **Some of it is history.** ==Most of it happened last winter.=='], { label: 'Memories and field reports', variant: 'wide' })}
 ${lefty([{ p: { l: feat.body.find((x) => x[0] === 'img')[1], c: feat.c }, k: `${feat.kind}, ${feat.date}`, h: esc(feat.title), t: esc(feat.excerpt), href: `stories/${feat.slug}.html`, cta: 'Read the story', r: '4/5' }], { head: 'This season’s <em>story</em>', label: 'This season’s story' })}
 <section class="sec slist" data-chapter="All stories">
   <div class="wrap">
@@ -647,7 +704,7 @@ function about() {
   const c = chap('about');
   const body = `
 ${chapterHead({ n: c.n, title: 'Forty years of looking <em>after</em> it', p: { l: 'The Maison du Parc at dusk', c: ['#E2E6E3', '#7A8A88'] } })}
-${intro('A park that began as a <em>protest</em>', ['In 1973 a 600-berth marina was planned for the Vergny marsh. The three coastal villages fought it for ten years, and on 14 June 1983 the shore became a national park instead.', 'Today 46 staff and about 640 volunteers look after 9,400 hectares of land and sea, with the four villages and the families who farm and fish inside the park.'], { label: 'A park that began as a protest' })}
+${intro('A park that began as a <em>protest</em>', ['In 1973 a 600-berth marina was planned for the Vergny marsh. The three coastal villages fought it for ten years, and on 14 June 1983 the shore became a national park instead.', 'Today 46 staff and about 640 volunteers look after 9,400 hectares of land and sea, with the four villages and the families who farm and fish inside the park.'], { label: 'A park that began as a protest', variant: 'edge', side: 'r', imgs: ['Campaign poster against the marina', 'Hélène Marchand in 1990', 'Wall breach, 2014'].map(homePh) })}
 ${lefty(timeline.map((t) => ({ p: { l: t.t, c: t.c }, n: t.y, h: esc(t.t), t: esc(t.p), r: '1/1' })).map((r) => ({ ...r, suf: '', pre: '' })), { head: 'Seven moments that made the <em>park</em>', label: 'Seven moments' })}
 <section class="sec team" data-chapter="The people">
   <div class="wrap">
@@ -680,6 +737,7 @@ function visit() {
   const c = chap('visit');
   const body = `
 ${chapterHead({ n: c.n, title: 'Come and walk it <em>with</em> us', sub: 'Free to walk, every day. Guided outings run from March to October.', p: { l: 'Walkers on the dune boardwalk', c: ['#EDE6CF', '#B9A574'] } })}
+${intro('Plan your <em>day</em>', ['The park is free to walk, every day of the year. **Guided outings run from March to October,** and ==the wardens keep every group small==, so places go quickly in summer. Walk the four trails first, then book an outing to see what the wardens know.'], { label: 'Plan your day', variant: 'wide' })}
 <section class="sec tix-sec" id="tickets" data-chapter="Guided outings and tickets">
   <div class="wrap">
     <div class="sec-head">${split('Guided outings and <em>tickets</em>', 'h2', 'h2')}<p class="lead" data-r="up">Places are limited so the wardens can keep groups small. Choose an outing to see times and add tickets.</p></div>
@@ -783,15 +841,15 @@ function notePage(n, i) {
 </section>
 <section class="sec nlead" data-chapter="The story">
   <div class="wrap nlead-in">
-    <p class="nlead-p" data-light>${esc(n.lead)}</p>
+    <p class="nlead-p pw-p" data-3d="big">${autoBold(esc(n.lead))}</p>
   </div>
 </section>
-<section class="sec nbody" data-chapter="${esc(n.where)}">
+${i % 2 ? `<section class="sec nbody" data-chapter="${esc(n.where)}">
   <div class="wrap nbody-in">
     <div class="nbody-media">${shaped({ l: n.gallery[1], c: n.c }, ['arch', 'leaf', 'circle', 'pebble', 'seed'][i % 5], { r: '4/5' })}</div>
     <div class="nbody-copy">${n.body.map((p, k) => `<p ${k === 0 ? 'class="nbody-first"' : ''} data-r="up">${esc(p)}</p>`).join('')}</div>
   </div>
-</section>
+</section>` : edge('', n.body.map(esc), { label: n.where, side: i % 4 ? 'r' : 'l', imgs: [1, 2, 3, 0].map((k) => ({ l: n.gallery[k], c: n.c })) })}
 <section class="sec" data-chapter="In figures"><div class="wrap">${statRow(n.facts.map(([v, s, l]) => [`${v}${s}`, l]))}</div></section>
 ${noteScene(n)}
 ${quote({ q: n.quote[0], by: n.quote[1], role: n.quote[2] })}

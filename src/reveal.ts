@@ -50,6 +50,31 @@ export function reveals() {
   $$('.cal, .bars li').forEach((el) => onView(el, () => el.classList.add(el.matches('.cal') ? 'in' : 'grow')));
 }
 
+// Paragraph lines swing up out of a mask through depth, after the hero title of laboiteaslides.fr: each line starts
+// tilted back and pushed down, hinged at its bottom edge, and tips upright as it arrives. Big paragraphs follow the
+// scroll (scrubbed, line by line); small ones play once when they come into view. Nothing runs under reduced motion.
+export function reveal3d() {
+  if (env.reduce) return;
+  $$('[data-3d]').forEach((el) => {
+    const big = el.dataset['3d'] === 'big';
+    SplitText.create(el, {
+      type: 'lines', mask: 'lines', linesClass: 'l3', aria: 'auto', autoSplit: true,
+      onSplit(self: any) {
+        const n = self.lines.length;
+        const from = { yPercent: big ? 118 : 100, rotationX: big ? -78 : -58, opacity: 0, transformPerspective: big ? 2400 : 1500, transformOrigin: '50% 100% -30px' };
+        const to: any = { yPercent: 0, rotationX: 0, opacity: 1 };
+        if (big) {
+          // one timeline of 1 unit: each line takes 0.6 of it and they start a little apart
+          Object.assign(to, { duration: 0.6, ease: 'power3.out', stagger: n > 1 ? 0.4 / (n - 1) : 0 });
+          return gsap.fromTo(self.lines, from, { ...to, scrollTrigger: { trigger: el, start: 'top 92%', end: 'bottom 60%', scrub: true } });
+        }
+        Object.assign(to, { duration: 1.3, ease: 'expo.out', stagger: 0.09 });
+        return gsap.fromTo(self.lines, from, { ...to, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      },
+    });
+  });
+}
+
 // Words light up as you read (scrubbed), photo pills pop as the fill reaches them.
 export function lightText() {
   $$('[data-light]').forEach((el) => {

@@ -96,8 +96,8 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
    ripple: sand ripples at low tide; contour: a survey map of the dunes; gingham: a picnic cloth; linen: woven cloth;
    grass: a band of marram along the bottom that sways in the wind.
    When a real texture photo is built (photos 56-59), <html> gets .txp-<name> and the photo replaces the drawing. */
-:is(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist) { isolation: isolate; }
-:where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
+:is(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist) { isolation: isolate; }
+:where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--tx-c, var(--fg)); opacity: var(--tx-o, .08);
   -webkit-mask: var(--tx) var(--tx-at, 0 0) / var(--tx-s) repeat, linear-gradient(180deg, transparent, #000 var(--tx-f, 14%), #000 calc(100% - var(--tx-f, 14%)), transparent);
@@ -108,7 +108,7 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
 }
 :is(.stats, .chead, .dpoint, .nlead, .meet) { --tx: url('../tx/ripple.svg'); --tx-s: 760px; --tx-o: .085; }
 .meet { --tx-c: var(--sea); --tx-o: .3; }
-:is(.side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog) { --tx: url('../tx/contour.svg'); --tx-s: 1100px; --tx-o: .1; --tx-at: 30% 0; }
+:is(.side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog) { --tx: url('../tx/contour.svg'); --tx-s: 1100px; --tx-o: .1; --tx-at: 30% 0; }
 .lefty { --tx-o: .065; --tx-f: 6%; }
 :is(#stories.prog, .team, .months) { --tx: url('../tx/gingham.svg'); --tx-s: 46px; --tx-c: var(--sea); --tx-o: .075; --tx-f: 22%; }
 .tix-sec { --tx: url('../tx/gingham.svg'); --tx-s: 52px; --tx-c: var(--rose); --tx-o: .07; --tx-f: 18%; }
@@ -130,12 +130,12 @@ body::after { z-index: 98; opacity: .075; background: url("data:image/svg+xml,%3
 
 /* real texture photos, once built: a photo in place of the drawing, still faded at the edges */
 .txp-ripple :is(.stats, .chead, .dpoint, .nlead, .meet)::before { --tx-img: var(--txp-ripple); }
-.txp-contour :is(.side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog)::before { --tx-img: var(--txp-contour); }
+.txp-contour :is(.side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog)::before { --tx-img: var(--txp-contour); }
 .txp-gingham :is(#stories.prog, .team, .months, .tix-sec)::before { --tx-img: var(--txp-gingham); }
 .txp-linen :is(.trail--q, .faq, .slist)::before { --tx-img: var(--txp-linen); }
-[class*="txp-"] :where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
+[class*="txp-"] :where(.stats, .chead, .dpoint, .nlead, .meet, .side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog, #stories.prog, .tix-sec, .team, .months, .trail--q, .faq, .slist)::before {
   background: var(--tx-img, var(--tx-c, var(--fg))) 50% 50% / var(--txp-s, 1400px) repeat; }
-.txp-ripple :is(.stats, .chead, .dpoint, .nlead, .meet)::before, .txp-contour :is(.side, .intro, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog)::before,
+.txp-ripple :is(.stats, .chead, .dpoint, .nlead, .meet)::before, .txp-contour :is(.side, .intro, .pw, .pe, .nwhere, .nidx, .scatter, .related, .lefty, #areas.prog)::before,
 .txp-gingham :is(#stories.prog, .team, .months, .tix-sec)::before, .txp-linen :is(.trail--q, .faq, .slist)::before {
   opacity: .2; filter: grayscale(.6); -webkit-mask: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
 
@@ -188,7 +188,7 @@ main > .sec:last-child, main > section:last-child { padding-bottom: var(--sec); 
 .lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: var(--muted); max-width: 54ch; }
 .kicker { display: inline-block; font: 600 12.5px/1.3 var(--f-b); letter-spacing: .01em; color: var(--muted); }
 .sec-head { display: grid; gap: 22px; margin-bottom: clamp(48px, 6vw, 96px); max-width: 1180px; }
-.ln-mask { padding: .2em .06em .22em; margin: -.2em -.06em -.22em; }
+.ln-mask, .l3-mask { padding: .2em .06em .22em; margin: -.2em -.06em -.22em; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -411,7 +411,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .shape-i { display: grid; gap: 14px; align-content: start; }
 .shape-n { font-size: clamp(56px, 6vw, 104px); line-height: .9; font-weight: 560; letter-spacing: -.045em; }
 .shape-i > p:last-child { color: var(--muted); max-width: 38ch; }
-.shapes-p { margin-top: clamp(64px, 8vw, 140px); font: 340 clamp(30px, 3.4vw, 58px)/1.12 var(--f-d); letter-spacing: -.025em; max-width: 26ch; }
+.shapes-p { margin-top: clamp(64px, 8vw, 140px); }
 [data-light] .w { opacity: .18; transition: opacity .35s var(--quiet); }
 
 /* ---------- programmes (data points, pillars, summary collage) ---------- */
@@ -505,7 +505,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .nhero-k span { font: 600 12.5px var(--f-b); letter-spacing: .01em; padding: 7px 14px; border-radius: 99px; background: rgb(244 246 242 / .16); box-shadow: inset 0 0 0 1px rgb(244 246 242 / .3); }
 .nhero-t { max-width: 14ch; color: #F4F6F2; font-size: clamp(52px, 8.4vw, 150px); }
 .nlead-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); }
-.nlead-p { grid-column: 2 / 12; font: 340 clamp(28px, 3.3vw, 54px)/1.18 var(--f-d); letter-spacing: -.02em; text-wrap: pretty; }
+.nlead-p { grid-column: 1 / -1; }
 .nbody-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); align-items: start; }
 .nbody-media { grid-column: 1 / 6; position: sticky; top: calc(var(--nav-h) + 24px); }
 .nbody-copy { grid-column: 7 / 12; display: grid; gap: 1.2em; font-size: clamp(18px, 1.35vw, 21px); padding-top: 4vw; }
@@ -640,6 +640,42 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-100%); }
 .intro-h { grid-column: 1 / 7; }
 .intro-p { grid-column: 8 / 13; display: grid; gap: 20px; font-size: clamp(18px, 1.35vw, 20.5px); align-content: start; padding-top: .6em; }
 .intro-p p:not(:first-child) { color: var(--muted); }
+
+/* ---------- paragraph layouts ----------
+   wide: one huge bold paragraph across the whole screen (words fill in as you read), the rest small underneath
+   edge: small text against one edge of the screen, photos floating beside it at their own depths */
+.pw-in { padding-inline: var(--m); display: grid; gap: clamp(28px, 3.4vw, 56px); }
+.pw-h { font: 600 clamp(15px, 1.1vw, 17px)/1.3 var(--f-b); color: var(--muted); }
+.pw-h em { font-weight: 800; color: var(--fg); }
+.pw-p, .nlead-p, .shapes-p {
+  font-family: var(--f-d); font-weight: 520; font-optical-sizing: auto; font-size: clamp(33px, 5.5vw, 108px);
+  line-height: .99; letter-spacing: -.04em; max-width: none; text-wrap: pretty;
+}
+.pw-p strong, .nlead-p strong, .shapes-p strong { font-weight: 800; }
+.pw-p .w, .nlead-p .w, .shapes-p .w { transition: opacity .35s var(--quiet), font-weight .5s var(--settle); }
+.pw-rest { display: grid; grid-template-columns: repeat(2, minmax(0, 27rem)); justify-content: end; gap: 24px var(--gut); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.6; color: var(--muted); }
+.pw-rest p:first-child:last-child { grid-column: 2; }
+
+.pe-in { position: relative; display: flex; padding-inline: var(--m); min-height: clamp(560px, 62vw, 980px); }
+.pe--r .pe-in { justify-content: flex-end; align-items: flex-end; }
+.pe-t { position: relative; z-index: 2; width: clamp(240px, 24vw, 26rem); display: grid; gap: 14px; align-content: start; font: 450 clamp(14px, 1.02vw, 16px)/1.65 var(--f-b); }
+.pe-t p:not(:first-of-type) { color: var(--muted); }
+.pe-h { font: 400 clamp(20px, 1.7vw, 27px)/1.14 var(--f-d); letter-spacing: -.02em; margin-bottom: 6px; }
+.pe-h em { font-weight: 760; }
+.pe-fly { position: absolute; inset: 0 var(--m); pointer-events: none; }
+.pe-f { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1vw); pointer-events: auto; }
+.pe--r .pe-f { left: auto; right: calc(var(--x) * 1%); }
+.pe-f > .pic, .pe-f > .shp { width: 100%; }
+.pe-f > .pic { border-radius: 12px; }
+.pe.fy-on .pe-f { will-change: translate; }
+@media (max-width: 767px) {
+  .pe-in { display: block; min-height: 0; }
+  .pe-t { width: auto; max-width: 34rem; font-size: 15px; }
+  .pe-fly { position: relative; inset: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px var(--gut); margin: 44px 0 0; }
+  .pe-f, .pe--r .pe-f { position: relative; left: auto; right: auto; top: auto; width: auto; }
+  .pe-f:nth-child(1) { grid-column: 1 / 5; } .pe-f:nth-child(2) { grid-column: 4 / 7; } .pe-f:nth-child(3) { grid-column: 1 / 6; }
+  .pw-rest { grid-template-columns: minmax(0, 1fr); } .pw-rest p:first-child:last-child { grid-column: auto; }
+}
 
 .lr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); align-items: center; }
 .lr + .lr { margin-top: clamp(80px, 10vw, 180px); }
