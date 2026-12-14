@@ -322,12 +322,6 @@ export const home = {
     P('Salt marsh creeks from above', '#DCE3DA', '#6F8463'), P('Wet meadow with grazing cattle', '#E2E7D8', '#7F8F5E'),
     P('Marram grass on the dune ridge', '#EDE6CF', '#B9A574'), P('Storm light over the sandbanks', '#D3DADB', '#465A5E'),
   ],
-  heroFront: [
-    P('Spoonbill in flight, cut out', '#EEF0EA', '#9BA98A'), P('Harbour seal on wet sand', '#D5DEDD', '#5B6B6B'),
-    P('Child holding a shrimp net', '#E6E2D3', '#8D8566'), P('Sea thrift cushion', '#EEE6E8', '#B7728A'),
-    P('Ranger with a telescope', '#D9E0E0', '#5E7476'), P('Kittiwake on a ledge', '#EDEFEA', '#8A9A9C'),
-    P('Sea holly flower', '#E5E9E8', '#8A9DA8'),
-  ],
   trail1: [
     P('Footprints on the flats', '#E3E6E1', '#8E9A96'), P('Flint on wet chalk', '#E8EAE6', '#8F9998'), P('Lugworm casts', '#E2DED0', '#958B6E'),
     P('Avocet chick', '#E6ECEA', '#7E918C'), P('Orchid in a dune slack', '#E7E4EA', '#8D84A0'), P('Samphire in a hand', '#DDE5D5', '#6F8A58'),
