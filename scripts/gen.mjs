@@ -237,10 +237,9 @@ function hold(html, b) {
 /* ---------- report blocks (shared by every chapter) ---------- */
 
 // Chapter title block: number, serif title with one bold word, report line, then a wide photo that opens up on scroll.
-function chapterHead({ n, title, sub = survey.line, p, meta = '', id = 'top' }) {
+function chapterHead({ title, sub = survey.line, p, id = 'top' }) {
   return `<section class="chead" id="${id}" data-chapter="${esc(title.replace(/<[^>]+>/g, ''))}">
   <div class="wrap chead-in">
-    <p class="chead-n" data-r="up"><span>${n}</span>${meta ? `<span>${meta}</span>` : ''}</p>
     ${split(title, 'h1', 'h1 chead-t', '', 'data-kin="240"')}
     <p class="chead-sub" data-r="up">${esc(sub)}</p>
   </div>
@@ -319,7 +318,6 @@ function lefty(rows, { head = '', id = '', label = '' } = {}) {
       <div class="lr-media" data-r="${i % 2 ? 'from-r' : 'from-l'}">${shaped(r.p, r.shape || shapeOrder[i % shapeOrder.length], { r: r.r || '4/5' })}</div>
       <div class="lr-copy">
         ${r.n != null ? `<p class="lr-num" data-r="up">${num(r.n, { pre: r.pre, suf: r.suf })}</p>` : ''}
-        ${r.k ? `<p class="kicker" data-r="up">${esc(r.k)}</p>` : ''}
         ${r.h ? `<h3 class="h3" data-r="up">${r.h}</h3>` : ''}
         <p class="lr-p" data-r="up">${r.t}</p>
         ${r.href ? `<div data-r="up">${btn(r.href, r.cta || 'Read more')}</div>` : ''}
@@ -418,7 +416,6 @@ function related(b, key, list = null) {
     <div class="related-head">${split('Explore related <em>content</em>', 'h2', 'h2')}<p data-r="up">Keep reading, or come and see it for yourself.</p></div>
     <div class="related-grid" data-dim>${cards.map((c) => `<a class="rcard tilt" href="${c.href}" data-r="up">
       <div class="rcard-ph">${ph(c.t, c.c, { r: '4/3', tag: 'div' })}</div>
-      <p class="rcard-n">${c.n}${c.s ? ` <span>${esc(c.s)}</span>` : ''}</p>
       <h3 class="rcard-t">${esc(c.t)}</h3>
       <span class="rcard-go">${icon('arrow-right')}</span>
     </a>`).join('')}</div>
@@ -516,7 +513,7 @@ ${edge('Read the shore like a <em>local</em>', ['The park is walked, not driven.
 
 ${home.programs.map((g, gi) => `<section class="sec prog" id="${g.key}" data-chapter="${esc(g.title.replace(/<[^>]+>/g, ''))}">
   <div class="wrap">
-    <div class="prog-head"><p class="prog-n" data-r="up">${chap(g.key).n}</p>${split(g.title, 'h2', 'h2 h2--big')}<p class="lead" data-r="up">${esc(g.lead)}</p></div>
+    <div class="prog-head">${split(g.title, 'h2', 'h2 h2--big')}<p class="lead" data-r="up">${esc(g.lead)}</p></div>
     <div class="dp-grid">${g.points.map((d, i) => `<article class="dp">
       ${shaped(d.ph, [['arch', 'circle', 'leaf'], ['circle', 'seed', 'arch'], ['leaf', 'arch', 'circle']][gi][i], { r: i === 1 ? '1/1' : '4/5' })}
       <p class="dp-n">${num(d.n, { suf: d.suf })}</p><p class="dp-t" data-r="up">${esc(d.t)}</p>
@@ -553,9 +550,9 @@ function areasIndex() {
   const b = '';
   const c = chap('areas');
   const body = `
-${chapterHead({ n: c.n, title: 'Five landscapes, one <em>moving</em> shore', p: { l: 'The coast from the cap to the bay, aerial', c: c.c } })}
+${chapterHead({ title: 'Five landscapes, one <em>moving</em> shore', p: { l: 'The coast from the cap to the bay, aerial', c: c.c } })}
 ${intro('The shore is one <em>system</em>', ['Chalk falls from the cliff and the sea grinds it into sand. **The west wind piles the sand into dunes,** the dunes shelter the meadows, and ==the marsh slows every tide== before it reaches the villages.', '**Each landscape needs the others.** That is why the park manages all five together, and why it lets them move.'], { label: 'The shore is one system', variant: 'wide' })}
-${lefty(areas.map((a, i) => ({ p: { l: a.gallery[0], c: a.c }, k: `${String(i + 1).padStart(2, '0')}  ${a.kind}`, h: esc(a.name), t: esc(a.tagline), href: `areas/${a.slug}.html`, cta: `Explore ${a.name.split(' ')[0] === 'Baie' ? 'the bay' : a.name}` })), { head: 'Choose a <em>landscape</em>', label: 'Choose a landscape' })}
+${lefty(areas.map((a, i) => ({ p: { l: a.gallery[0], c: a.c }, h: esc(a.name), t: esc(a.tagline), href: `areas/${a.slug}.html`, cta: `Explore ${a.name.split(' ')[0] === 'Baie' ? 'the bay' : a.name}` })), { head: 'Choose a <em>landscape</em>', label: 'Choose a landscape' })}
 ${dataPoint({ p: { l: 'Silt layers in a marsh creek', c: ['#DCE3DA', '#6F8463'] }, n: 14, suf: ' cm', t: 'The Vergny marsh has risen 14 centimetres since the sea wall was opened in 2014, faster than the sea.', lead: 'The marsh is <em>winning</em>' })}
 ${quote({ q: 'The marsh came back faster than any of our models said it would.', by: 'Margaux Leclercq', role: 'Coastal engineer' })}
 ${band(areas.map((a) => ({ l: a.gallery[1], c: a.c })))}
@@ -573,14 +570,14 @@ function areaPage(a, i) {
   const q = story.body.find((x) => x[0] === 'quote');
   const [n0, ...restName] = a.name.split(' ');
   const body = `
-${chapterHead({ n: `${chap('areas').n}.${i + 1}`, meta: a.kind, title: `${esc(n0)} <em>${esc(restName.join(' '))}</em>`, sub: a.tagline, p: { l: a.gallery[0], c: a.c } })}
+${chapterHead({ title: `${esc(n0)} <em>${esc(restName.join(' '))}</em>`, sub: a.tagline, p: { l: a.gallery[0], c: a.c } })}
 ${intro(esc(a.intro.split('. ')[0]) + '.', [esc(a.intro.split('. ').slice(1).join('. ')), ...a.body.map(esc)], { label: 'About this landscape', variant: 'edge', side: i % 2 ? 'r' : 'l', imgs: [4, 2, 5].map((k) => ({ l: a.gallery[k], c: a.c })) })}
 <section class="sec" data-chapter="In figures"><div class="wrap">${statRow(a.facts)}</div></section>
 ${imgScroll(a.highlights.map((h, k) => ({ p: { l: a.gallery[k + 1], c: a.c }, h: esc(h.t), t: esc(h.p), href: '../' + noteHref(a.gallery[k + 1]) })), { head: 'Three places to <em>stand</em>', label: 'Three places to stand' })}
 ${dataPoint({ p: { l: a.gallery[4], c: a.c }, n: +a.facts[2][0].replace(/,/g, ''), t: esc(a.facts[2][1]).replace(/^./, (m) => m.toUpperCase()) + ' in ' + esc(a.name) + '.', shape: ['seed', 'circle', 'arch', 'pebble', 'leaf'][i], lead: 'By the <em>numbers</em>' })}
 ${q ? quote({ q: q[1], by: q[2], role: story.role }) : ''}
 ${band(a.gallery.map((l) => ({ l, c: a.c })).slice(1).concat([{ l: a.gallery[0], c: a.c }]), b)}
-${lefty(sp.map((s) => ({ p: { l: s.name, c: s.c }, k: s.group, h: esc(s.name), t: esc(s.short), href: `../wildlife/${s.slug}.html`, cta: `Meet the ${s.name.toLowerCase()}` })), { head: 'Who lives <em>here</em>', label: 'Who lives here' })}
+${lefty(sp.map((s) => ({ p: { l: s.name, c: s.c }, h: esc(s.name), t: esc(s.short), href: `../wildlife/${s.slug}.html`, cta: `Meet the ${s.name.toLowerCase()}` })), { head: 'Who lives <em>here</em>', label: 'Who lives here' })}
 ${closing(`Walk the <em>${esc(a.trail)}</em>`, b, { more: '../visit.html#walk', moreLabel: 'See the trails', mq: { w: [a.name, a.kind, a.trail, 'Open every day'], off: i * 4 + 1 } })}
 ${related(b, 'areas', others.slice(0, 3).map((o) => ({ href: `${o.slug}.html`, n: o.kind, t: o.name, s: '', c: o.c })))}`;
   layout({ file: `areas/${a.slug}.html`, title: `${a.name} | ${site.full}`, desc: a.tagline, page: 'area', body, depth: 1, active: 'areas', chapterLabel: a.name });
@@ -591,7 +588,6 @@ ${related(b, 'areas', others.slice(0, 3).map((o) => ({ href: `${o.slug}.html`, n
 function animalCard(a, b = '') {
   return `<a class="acard" href="${b}wildlife/${a.slug}.html" data-group="${a.group}">
     ${shaped({ l: a.name, c: a.c }, a.group === 'Plants' ? 'seed' : a.group === 'Birds' ? 'arch' : 'circle', { r: '1/1', cls: 'acard-ph' })}
-    <span class="acard-g">${esc(a.group)}</span>
     <span class="acard-n">${esc(a.name)}</span>
     <span class="acard-l">${esc(a.latin)}</span>
     <span class="acard-c">${esc(a.count)}</span>
@@ -602,7 +598,7 @@ function wildlifeIndex() {
   const b = '';
   const c = chap('wildlife');
   const body = `
-${chapterHead({ n: c.n, title: 'Living alongside the <em>wild</em>', p: { l: 'Seals hauled out on the outer bank', c: ['#D5DEDD', '#5B6B6B'] } })}
+${chapterHead({ title: 'Living alongside the <em>wild</em>', p: { l: 'Seals hauled out on the outer bank', c: ['#D5DEDD', '#5B6B6B'] } })}
 ${intro('Most of them came back on their <em>own</em>', ['Spoonbills, seals, natterjacks and terns were rare or gone when the park began. ==None was reintroduced.== They returned once the park gave them water, open sand, quiet banks and time.', 'Sixteen species are counted every year. **Their numbers decide which beaches close, which paths open and when.**'], { label: 'They came back on their own', variant: 'edge', side: 'r', imgs: ['eurasian-spoonbill', 'grey-seal', 'natterjack-toad'].map(animalPh) })}
 <section class="sec wl" id="species" data-chapter="Sixteen species">
   <div class="wrap">
@@ -625,7 +621,7 @@ function animalPage(a) {
   const rel = animals.filter((x) => x !== a && (x.group === a.group || x.areas.some((s) => a.areas.includes(s)))).slice(0, 3);
   const [first, ...rest] = a.name.split(' ');
   const body = `
-${chapterHead({ n: chap('wildlife').n, meta: `${a.group}, ${a.status}`, title: rest.length ? `${esc(first)} <em>${esc(rest.join(' '))}</em>` : `<em>${esc(first)}</em>`, sub: `${a.latin}. ${a.short}`, p: { l: a.name, c: a.c } })}
+${chapterHead({ title: rest.length ? `${esc(first)} <em>${esc(rest.join(' '))}</em>` : `<em>${esc(first)}</em>`, sub: `${a.latin}. ${a.short} ${a.group}, ${a.status.toLowerCase()}.`, p: { l: a.name, c: a.c } })}
 ${intro(esc(a.short), a.body.map(esc), animals.indexOf(a) % 2 ? { label: 'About', variant: 'wide' } : { label: 'About', variant: 'edge', side: animals.indexOf(a) % 4 ? 'r' : 'l', imgs: [...rel.map((r) => ({ l: r.name, c: r.c })), { l: where[0].gallery[1], c: where[0].c }, { l: where[0].gallery[2], c: where[0].c }] })}
 <section class="sec" data-chapter="In figures"><div class="wrap">${statRow(a.facts)}</div></section>
 <section class="sec months" data-chapter="When to see it">
@@ -635,7 +631,7 @@ ${intro(esc(a.short), a.body.map(esc), animals.indexOf(a) % 2 ? { label: 'About'
     <p class="cal-k" data-r="up">${esc(a.count)}.</p>
   </div>
 </section>
-${lefty(where.map((w) => ({ p: { l: w.gallery[0], c: w.c }, k: w.kind, h: esc(w.name), t: esc(w.tagline), href: `../areas/${w.slug}.html`, cta: `Go to ${w.name}` })), { head: 'Where to <em>find</em> it', label: 'Where to find it' })}
+${lefty(where.map((w) => ({ p: { l: w.gallery[0], c: w.c }, h: esc(w.name), t: esc(w.tagline), href: `../areas/${w.slug}.html`, cta: `Go to ${w.name}` })), { head: 'Where to <em>find</em> it', label: 'Where to find it' })}
 ${closing('Watch from a <em>hide</em>, not the sand', b, { more: '../wildlife.html', moreLabel: 'All wildlife', mq: { w: [a.name, a.group, 'Counted every year'], off: 3 } })}
 ${related(b, 'wildlife', rel.map((r) => ({ href: `${r.slug}.html`, n: r.group, t: r.name, s: '', c: r.c })))}`;
   layout({ file: `wildlife/${a.slug}.html`, title: `${a.name} | ${site.full}`, desc: a.short, page: 'animal', body, depth: 1, active: 'wildlife', chapterLabel: a.name });
@@ -648,9 +644,9 @@ function storiesIndex() {
   const c = chap('stories');
   const [feat, ...rest] = stories;
   const body = `
-${chapterHead({ n: c.n, title: 'The people who know the <em>bay</em>', p: { l: 'Shrimp fisher walking out at dawn', c: ['#E8E3D3', '#A0926A'] } })}
+${chapterHead({ title: 'The people who know the <em>bay</em>', p: { l: 'Shrimp fisher walking out at dawn', c: ['#E8E3D3', '#A0926A'] } })}
 ${intro('Memories, field reports and <em>interviews</em>', ['Rangers, shepherds, fishers and volunteers write about the coast they work on. **Some of it is history.** ==Most of it happened last winter.=='], { label: 'Memories and field reports', variant: 'wide' })}
-${lefty([{ p: { l: feat.body.find((x) => x[0] === 'img')[1], c: feat.c }, k: `${feat.kind}, ${feat.date}`, h: esc(feat.title), t: esc(feat.excerpt), href: `stories/${feat.slug}.html`, cta: 'Read the story', r: '4/5' }], { head: 'This season’s <em>story</em>', label: 'This season’s story' })}
+${lefty([{ p: { l: feat.body.find((x) => x[0] === 'img')[1], c: feat.c }, h: esc(feat.title), t: esc(feat.excerpt), href: `stories/${feat.slug}.html`, cta: 'Read the story', r: '4/5' }], { head: 'This season’s <em>story</em>', label: 'This season’s story' })}
 <section class="sec slist" data-chapter="All stories">
   <div class="wrap">
     <div class="sec-head">${split('All <em>stories</em>', 'h2', 'h2')}</div>
@@ -682,7 +678,7 @@ function storyPage(s) {
     return '';
   }).join('');
   const body = `
-${chapterHead({ n: chap('stories').n, meta: `${s.kind}, ${s.read} min read`, title: `${esc(words.join(' '))} <em>${esc(last)}</em>`, sub: `${s.author}, ${s.role}. ${s.date}.`, p: { l: lead ? lead[1] : s.title, c: s.c } })}
+${chapterHead({ title: `${esc(words.join(' '))} <em>${esc(last)}</em>`, sub: `${s.author}, ${s.role}. ${s.date}. ${s.kind}, ${s.read} min read.`, p: { l: lead ? lead[1] : s.title, c: s.c } })}
 <section class="sec art" data-chapter="${esc(s.title)}">
   <div class="wrap art-in">
     <p class="art-lead" data-r="up">${esc(s.excerpt)}</p>
@@ -701,7 +697,7 @@ function about() {
   const b = '';
   const c = chap('about');
   const body = `
-${chapterHead({ n: c.n, title: 'Forty years of looking <em>after</em> it', p: { l: 'The Maison du Parc at dusk', c: ['#E2E6E3', '#7A8A88'] } })}
+${chapterHead({ title: 'Forty years of looking <em>after</em> it', p: { l: 'The Maison du Parc at dusk', c: ['#E2E6E3', '#7A8A88'] } })}
 ${intro('A park that began as a <em>protest</em>', ['In 1973 a 600-berth marina was planned for the Vergny marsh. The three coastal villages fought it for ten years, and on 14 June 1983 the shore became a national park instead.', 'Today 46 staff and about 640 volunteers look after 9,400 hectares of land and sea, with the four villages and the families who farm and fish inside the park.'], { label: 'A park that began as a protest', variant: 'edge', side: 'r', imgs: ['Campaign poster against the marina', 'Hélène Marchand in 1990', 'Wall breach, 2014'].map(homePh) })}
 ${lefty(timeline.map((t) => ({ p: { l: t.t, c: t.c }, n: t.y, h: esc(t.t), t: esc(t.p), r: '1/1' })).map((r) => ({ ...r, suf: '', pre: '' })), { head: 'Seven moments that made the <em>park</em>', label: 'Seven moments' })}
 <section class="sec team" data-chapter="The people">
@@ -734,7 +730,7 @@ function visit() {
   const b = '';
   const c = chap('visit');
   const body = `
-${chapterHead({ n: c.n, title: 'Come and walk it <em>with</em> us', sub: 'Free to walk, every day. Guided outings run from March to October.', p: { l: 'Walkers on the dune boardwalk', c: ['#EDE6CF', '#B9A574'] } })}
+${chapterHead({ title: 'Come and walk it <em>with</em> us', sub: 'Free to walk, every day. Guided outings run from March to October.', p: { l: 'Walkers on the dune boardwalk', c: ['#EDE6CF', '#B9A574'] } })}
 ${intro('Plan your <em>day</em>', ['The park is free to walk, every day of the year. **Guided outings run from March to October,** and ==the wardens keep every group small==, so places go quickly in summer. Walk the four trails first, then book an outing to see what the wardens know.'], { label: 'Plan your day', variant: 'wide' })}
 <section class="sec tix-sec" id="tickets" data-chapter="Guided outings and tickets">
   <div class="wrap">
@@ -762,11 +758,11 @@ ${intro('Plan your <em>day</em>', ['The park is free to walk, every day of the y
     <button type="button" class="btn btn--solid mag" id="cartBtn"><span class="btn-fill" aria-hidden="true"></span><span class="btn-t" data-roll="${ticketLabel}">${ticketLabel}</span>${icon('ticket')}</button></div>
   </div>
 </section>
-${lefty(trails.map((t, i) => ({ p: { l: `${t.t}, waymarked path`, c: areas[[0, 1, 2, 3][i]].c }, k: `${t.d}, ${t.time}`, h: esc(t.t), t: `${esc(t.p)} ${esc(t.level)}.` })), { head: 'Four trails, all <em>free</em>', id: 'walk', label: 'Four trails, all free' })}
+${lefty(trails.map((t, i) => ({ p: { l: `${t.t}, waymarked path`, c: areas[[0, 1, 2, 3][i]].c }, h: esc(t.t), t: `${esc(t.p)} ${esc(t.level)}. **${esc(t.d)}, ${esc(t.time)}.**` })), { head: 'Four trails, all <em>free</em>', id: 'walk', label: 'Four trails, all free' })}
 <section class="sec seasons" data-chapter="When to come">
   <div class="wrap">
     <div class="sec-head">${split('When to <em>come</em>', 'h2', 'h2')}</div>
-    <div class="season-grid" data-dim>${seasons.map((s, i) => `<article class="season tilt" data-r="up">${shaped({ l: `${s.t} on the coast`, c: s.c }, ['seed', 'arch', 'leaf', 'circle'][i], { r: '4/5', line: false })}<p class="season-m">${esc(s.m)}</p><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></article>`).join('')}</div>
+    <div class="season-grid" data-dim>${seasons.map((s, i) => `<article class="season tilt" data-r="up">${shaped({ l: `${s.t} on the coast`, c: s.c }, ['seed', 'arch', 'leaf', 'circle'][i], { r: '4/5', line: false })}<h3>${esc(s.t)}</h3><p>**${esc(s.m)}.** ${esc(s.p)}</p></article>`).join('')}</div>
   </div>
 </section>
 <section class="sec faq" data-chapter="Questions">
@@ -833,7 +829,6 @@ function notePage(n, i) {
   <div class="nhero-ph" data-nhero>${php(n, { r: 'auto', tag: 'div', sizes: '100vw' })}</div>
   <div class="nhero-scrim" aria-hidden="true"></div>
   <div class="wrap nhero-in">
-    <p class="nhero-k" data-r="up"><span>${esc(n.kind)}</span><span>${esc(n.where)}</span><span>${esc(n.when)}</span></p>
     ${split(n.title, 'h1', 'h1 nhero-t', '', 'data-kin="240"')}
   </div>
 </section>
@@ -853,7 +848,6 @@ ${noteScene(n)}
 ${quote({ q: n.quote[0], by: n.quote[1], role: n.quote[2] })}
 <section class="sec nwhere" data-chapter="Find it">
   <div class="wrap nwhere-in">
-    <p class="nwhere-k" data-r="up">Where to find it</p>
     <p class="nwhere-t h2" data-r="up">${esc(n.where)}</p>
     <div class="nwhere-b" data-r="up">${area ? btn(`../areas/${area.slug}.html`, `Explore ${area.name}`) : ''}${story ? btn(`../stories/${story.slug}.html`, `Read “${story.title}”`) : ''}${btn('../notes.html', 'All field notes')}</div>
   </div>
@@ -866,7 +860,7 @@ ${related(b, 'stories', pick.map((o) => ({ href: `${o.slug}.html`, n: o.kind, t:
 function notesIndex() {
   const kinds = [['Place', 'Places'], ['People', 'People'], ['Memory', 'Memories']];
   const body = `
-${chapterHead({ n: 'Field notes', title: 'Every photo has a <em>story</em>', sub: 'Places, people and memories from the park, each told in full.', p: { l: 'Archive table with photographs', c: ['#E6E3D5', '#857A58'] } })}
+${chapterHead({ title: 'Every photo has a <em>story</em>', sub: 'Places, people and memories from the park, each told in full.', p: { l: 'Archive table with photographs', c: ['#E6E3D5', '#857A58'] } })}
 ${kinds.map(([k, label]) => `<section class="sec nidx" data-chapter="${label}">
   <div class="wrap">
     <div class="sec-head">${split(`${label}`, 'h2', 'h2')}</div>
